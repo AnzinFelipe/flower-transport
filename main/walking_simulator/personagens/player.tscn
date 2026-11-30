@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://hx015wjhos2a"]
+
+[ext_resource type="Script" uid="uid://btudghgby44kt" path="res://main/walking_simulator/personagens/player.gd" id="1_twqdo"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_4ddmj"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_qdtdx"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="4_blp2m"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yf5fn"]
+
+[sub_resource type="Resource" id="Resource_pu4q6"]
+script = ExtResource("3_qdtdx")
+
+[node name="Player" type="CharacterBody3D" unique_id=1574198351]
+script = ExtResource("1_twqdo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1391365153]
+unique_name_in_owner = true
+mesh = SubResource("CapsuleMesh_g4v7s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=961780719]
+shape = SubResource("CapsuleShape3D_yf5fn")
+
+[node name="Pivo" type="Node3D" parent="." unique_id=2048668013]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0.5, 0)
+
+[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1535922061 node_paths=PackedStringArray("follow_target")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7940953, 4.829629)
+top_level = true
+script = ExtResource("2_4ddmj")
+follow_mode = 6
+follow_target = NodePath("../Pivo")
+tween_resource = SubResource("Resource_pu4q6")
+follow_damping = true
+follow_distance = 5.0
+spring_length = 5.0
+margin = 0.3
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"
+
+[node name="Camera" type="Camera3D" parent="." unique_id=480102459]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7940953, 4.829629)
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="Camera" unique_id=1185293590]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("4_blp2m")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"

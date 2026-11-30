@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dtpxwj7161ufr"]
+
+[ext_resource type="PackedScene" uid="uid://hx015wjhos2a" path="res://main/walking_simulator/personagens/player.tscn" id="1_rtjnq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xh7ux"]
+albedo_color = Color(0.07404082, 0.2911001, 0.17274672, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d0u6y"]
+sky_top_color = Color(0.1521635, 0.42545778, 0.8534959, 1)
+sky_horizon_color = Color(0.66049683, 0.62335247, 0.8195216, 1)
+ground_bottom_color = Color(0.049082644, 0.14782271, 0.05451913, 1)
+ground_horizon_color = Color(0.4745098, 0.654902, 0.67058825, 1)
+
+[sub_resource type="Sky" id="Sky_57qmd"]
+sky_material = SubResource("ProceduralSkyMaterial_d0u6y")
+
+[sub_resource type="Environment" id="Environment_yf5fn"]
+background_mode = 2
+sky = SubResource("Sky_57qmd")
+
+[node name="Teste3D" type="Node3D" unique_id=1545187727]
+
+[node name="Player" parent="." unique_id=1574198351 instance=ExtResource("1_rtjnq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1007735069]
+material_override = SubResource("StandardMaterial3D_xh7ux")
+use_collision = true
+size = Vector3(30, 0.5, 30)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=448239079]
+transform = Transform3D(1, 0, 0, 0, 0.8160913, 0.57792294, 0, -0.57792294, 0.8160913, 0, 10.462603, 20.58127)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1635072129]
+environment = SubResource("Environment_yf5fn")
