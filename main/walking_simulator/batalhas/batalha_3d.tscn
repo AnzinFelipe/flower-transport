@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://wtwdkmphcpvq"]
+
+[ext_resource type="Script" uid="uid://bn6m6f6t4nfsv" path="res://main/walking_simulator/batalhas/batalha_3d.gd" id="1_wsfrj"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g4v7s"]
+radius = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wsfrj"]
+albedo_color = Color(0.8901961, 0.9607843, 0.14509805, 1)
+emission_enabled = true
+emission = Color(0.7483508, 0.757026, 0.6890004, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_yf5fn"]
+radius = 0.2
+height = 0.4
+
+[node name="Batalha3D" type="Area3D" unique_id=495070088]
+script = ExtResource("1_wsfrj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1448186513]
+shape = SubResource("CylinderShape3D_g4v7s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1540514215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54231715, 0)
+material_override = SubResource("StandardMaterial3D_wsfrj")
+mesh = SubResource("SphereMesh_yf5fn")
+
+[node name="Texto" type="Label3D" parent="." unique_id=1912994389]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+visible = false
+billboard = 1
+no_depth_test = true
+text = "Aperte o botão esquerdo do mouse 
+para entrar na batalha"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
