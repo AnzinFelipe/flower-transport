@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DadoItemChave" format=3 uid="uid://c5wr6ya28eew3"]
+
+[ext_resource type="Script" uid="uid://b0v04ljm2ubsl" path="res://main/itens/itens_chave/dado_item_chave.gd" id="1_xuwnu"]
+
+[resource]
+script = ExtResource("1_xuwnu")
+id = &"Item_00"
+nome = "Item chave de teste"
+metadata/_custom_type_script = "uid://b0v04ljm2ubsl"

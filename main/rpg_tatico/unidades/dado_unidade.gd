@@ -7,3 +7,4 @@ extends Resource
 @export var ataque: int = 1
 @export var defesa: int = 1
 @export var flora: int = 10 #mana
+@export var flores: Array[DadoFlor] = []

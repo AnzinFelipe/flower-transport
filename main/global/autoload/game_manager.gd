@@ -1,12 +1,15 @@
 extends Node
 
+signal inventario_mudou # para o inventário depois
 signal batalha_iniciou(dado: DadoBatalha)
 signal batalha_terminou(resultado: ResultadoBatalha)
 
 const CENA_BATALHA_2D: PackedScene = preload("res://main/rpg_tatico/batalhas/batalha_2d.tscn")
 
 var equipe: Array[DadoUnidade] = []
-var flags: Dictionary = { } # pro jogo lembrar das batalhas que já foram vencidas
+var batalhas_vencidas: Dictionary = { } # pro jogo lembrar das batalhas que já foram vencidas
+var flores: Dictionary = { } # flores que o player tem
+var itens_chave: Array[DadoItemChave] = [] # itens-chave que o player tem
 
 var cena_3d: Node
 var batalha: Batalha2D
@@ -19,12 +22,12 @@ func _ready() -> void:
 	equipe.append(preload("res://main/rpg_tatico/unidades/equipe/narciso/dados/dado_narciso.res"))
 
 
-func tem_flag(id: StringName) -> bool:
-	return flags.get(id, false)
+func foi_vencida(id: StringName) -> bool: # vê se a batalha foi vencida
+	return batalhas_vencidas.get(id, false)
 
 
-func marcar_flag(id: StringName) -> void:
-	flags[id] = true
+func marcar_como_vencida(id: StringName) -> void: # marca batalha como vencida
+	batalhas_vencidas[id] = true
 
 
 func comecar_batalha(dado: DadoBatalha):
@@ -71,15 +74,58 @@ func finalizar_batalha(resultado: ResultadoBatalha) -> void:
 	transicao_fim_batalha = false
 
 
+func calcular_recompensas(dado: DadoBatalha) -> Dictionary:
+	var primeira_vez := dado.id == &"" or not foi_vencida(dado.id)
+	var flores_dadas: Array[DadoFlor] = []
+	var itens_dados: Array[DadoItemChave] = []
+
+	if primeira_vez:
+		flores_dadas.assign(dado.flores_recompensa)
+		for item in dado.itens_chave_recompensa:
+			if not tem_item_chave(item.id):
+				itens_dados.append(item)
+
+	return { "primeira_vez": primeira_vez, "flores": flores_dadas, "itens_chave": itens_dados }
+
+
 func aplicar_resultado(resultado: ResultadoBatalha) -> void:
 	if resultado.vitoria:
+		var recompensas := calcular_recompensas(dado_atual)
+		for flor in recompensas["flores"]:
+			adicionar_flor(flor)
+		for item in recompensas["itens_chave"]:
+			adicionar_item_chave(item)
+
 		if dado_atual.id != &"":
-			marcar_flag(dado_atual.id)
+			marcar_como_vencida(dado_atual.id)
 	else:
+		#Aqui o game over
 		pass
 
 
-func suspender(no: Node, suspenso: bool) -> void:
+func adicionar_flor(flor: DadoFlor, quantidade := 1) -> void:
+	flores[flor] = flores.get(flor, 0) + quantidade
+	inventario_mudou.emit()
+
+
+func adicionar_item_chave(item: DadoItemChave) -> void:
+	if tem_item_chave(item.id):
+		return
+	itens_chave.append(item)
+	inventario_mudou.emit()
+
+
+func tem_item_chave(id: StringName) -> bool:
+	for item in itens_chave:
+		if item.id == id:
+			return true
+	return false
+
+
+func suspender(
+	no: Node,
+	suspenso: bool,
+) -> void: # pausa o 3D para voltar de onde tava depois da batalha
 	if no == null:
 		return
 	if suspenso:

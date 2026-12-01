@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DadoFlor" format=3 uid="uid://gu43bx2s6qkh"]
+
+[ext_resource type="Script" uid="uid://dqinpie0uwric" path="res://main/itens/flores/dado_flor.gd" id="1_ejlkv"]
+
+[resource]
+script = ExtResource("1_ejlkv")
+nome = "Flor de teste"
+poder = 4
+custo_flora = 4
+metadata/_custom_type_script = "uid://dqinpie0uwric"
