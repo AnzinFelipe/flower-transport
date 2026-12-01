@@ -1,0 +1,9 @@
+~ start
+if GameManager.tem_item_chave("item_00")
+	npc: Obrigado você tem o item que eu preciso!
+else
+	npc: Bom dia, você pode pegar um item ali rapidinho?
+	- Sim
+		npc: Você precisa só vencer aquela batalha ali
+	- Não
+		npc: Tudo bem, volte quando mudar de ideia.

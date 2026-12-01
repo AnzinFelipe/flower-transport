@@ -8,7 +8,8 @@ radius = 2.0
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wsfrj"]
 albedo_color = Color(0.8901961, 0.9607843, 0.14509805, 1)
 emission_enabled = true
-emission = Color(0.7483508, 0.757026, 0.6890004, 1)
+emission = Color(0.9647059, 0.96862745, 0.4627451, 1)
+emission_energy_multiplier = 4.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_yf5fn"]
 radius = 0.2
@@ -25,12 +26,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54231715, 0)
 material_override = SubResource("StandardMaterial3D_wsfrj")
 mesh = SubResource("SphereMesh_yf5fn")
 
+[node name="OmniLight3D" type="OmniLight3D" parent="MeshInstance3D" unique_id=1940112337]
+light_color = Color(0.9647059, 0.96862745, 0.4627451, 1)
+
 [node name="Texto" type="Label3D" parent="." unique_id=1912994389]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 visible = false
 billboard = 1
-no_depth_test = true
 text = "Aperte o botão esquerdo do mouse 
 para entrar na batalha"
 

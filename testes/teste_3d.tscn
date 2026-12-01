@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://dtpxwj7161ufr"]
 
 [ext_resource type="PackedScene" uid="uid://hx015wjhos2a" path="res://main/walking_simulator/personagens/player.tscn" id="1_rtjnq"]
+[ext_resource type="PackedScene" uid="uid://dg3v4bu3m7fam" path="res://main/walking_simulator/personagens/npc.tscn" id="2_3u5br"]
 [ext_resource type="PackedScene" uid="uid://wtwdkmphcpvq" path="res://main/walking_simulator/batalhas/batalha_3d.tscn" id="2_plmce"]
 [ext_resource type="Resource" uid="uid://cqekgl7pmkl8u" path="res://main/rpg_tatico/batalhas/ilha_teste/dados/dado_batalha_teste.res" id="3_2cga1"]
+[ext_resource type="Resource" uid="uid://cy8r7fboqhno2" path="res://main/dialogos/npc_teste.dialogue" id="3_utq7u"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xh7ux"]
 albedo_color = Color(0.07404082, 0.2911001, 0.17274672, 1)
@@ -23,10 +25,14 @@ sky = SubResource("Sky_57qmd")
 [node name="Teste3D" type="Node3D" unique_id=1545187727]
 
 [node name="Player" parent="." unique_id=1574198351 instance=ExtResource("1_rtjnq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="Npc" parent="." unique_id=600437360 instance=ExtResource("2_3u5br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 7.433857)
+dialogo = ExtResource("3_utq7u")
 
 [node name="Batalha3D" parent="." unique_id=495070088 instance=ExtResource("2_plmce")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3477912, -6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2500001, -6)
 batalha = ExtResource("3_2cga1")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1007735069]

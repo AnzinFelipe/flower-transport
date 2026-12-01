@@ -1,7 +1,7 @@
 class_name DadoBatalha
 extends Resource
 
-@export var id: StringName # Batalha_01 por exemplo
+@export var id: StringName # batalha_01 por exemplo
 @export var nome: String = "Batalha padrão"
 @export var inimigos: Array[DadoUnidade] = []
 

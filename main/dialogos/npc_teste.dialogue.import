@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cy8r7fboqhno2"
+path="res://.godot/imported/npc_teste.dialogue-afd5fb4201bc7382b51888dcfe120827.tres"
+
+[deps]
+
+source_file="res://main/dialogos/npc_teste.dialogue"
+dest_files=["res://.godot/imported/npc_teste.dialogue-afd5fb4201bc7382b51888dcfe120827.tres"]
+
+[params]
+
+defaults=true

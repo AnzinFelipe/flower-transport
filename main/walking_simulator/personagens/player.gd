@@ -1,6 +1,11 @@
 class_name Player
 extends CharacterBody3D
 
+enum Estado {
+	LIVRE,
+	DIALOGO,
+}
+
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 const ACELERACAO = 10.0
@@ -10,29 +15,49 @@ const VELOCIDADE_GIRO = 12.0
 @onready var pcam: PhantomCamera3D = %PhantomCamera3D
 @onready var visual: Node3D = %MeshInstance3D
 
+var estado: Estado = Estado.LIVRE
 var sensibilidade_mouse: float = 0.002
 var giro_horizontal: float = 0.0
 var giro_vertical: float = 0.0
 
 
 func _ready() -> void:
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	atualizar_camera()
+	mudar_estado(Estado.LIVRE)
+	DialogueManager.dialogue_started.connect(
+		func(_r):
+			mudar_estado(Estado.DIALOGO),
+	)
+	DialogueManager.dialogue_ended.connect(
+		func(_r):
+			mudar_estado(Estado.LIVRE),
+	)
+
+
+func mudar_estado(novo: Estado) -> void:
+	estado = novo
+	if estado == Estado.LIVRE:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif estado == Estado.DIALOGO:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	if Input.is_action_just_pressed("pular") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+	var input_dir := Vector2.ZERO
 
-	var input_dir := Input.get_vector(
-		"andar_esquerda",
-		"andar_direita",
-		"andar_frente",
-		"andar_tras",
-	)
+	if estado == Estado.LIVRE:
+		if Input.is_action_just_pressed("pular") and is_on_floor():
+			velocity.y = JUMP_VELOCITY
+
+		input_dir = Input.get_vector(
+			"andar_esquerda",
+			"andar_direita",
+			"andar_frente",
+			"andar_tras",
+		)
 
 	var giro_h_basis := Basis(Vector3.UP, giro_horizontal)
 	var direction := (giro_h_basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -51,11 +76,12 @@ func _physics_process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
-		giro_horizontal -= event.screen_relative.x * sensibilidade_mouse
-		giro_vertical -= event.screen_relative.y * sensibilidade_mouse
-		giro_vertical = clampf(giro_vertical, deg_to_rad(-35), deg_to_rad(20))
-		atualizar_camera()
+	if estado == Estado.LIVRE:
+		if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:
+			giro_horizontal -= event.screen_relative.x * sensibilidade_mouse
+			giro_vertical -= event.screen_relative.y * sensibilidade_mouse
+			giro_vertical = clampf(giro_vertical, deg_to_rad(-35), deg_to_rad(20))
+			atualizar_camera()
 
 
 func atualizar_camera() -> void:
@@ -65,8 +91,9 @@ func atualizar_camera() -> void:
 
 
 func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("ui_cancel"):
-		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	if estado == Estado.LIVRE:
+		if Input.is_action_just_pressed("ui_cancel"):
+			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
-	if Input.is_action_just_pressed("botao_esq_mouse"):
-		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+		if Input.is_action_just_pressed("botao_esq_mouse"):
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
