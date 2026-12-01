@@ -1,3 +1,4 @@
+class_name Batalha2D
 extends Node2D
 
 signal terminou(resultado: ResultadoBatalha)
