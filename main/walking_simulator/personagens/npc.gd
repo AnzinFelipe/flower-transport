@@ -3,6 +3,7 @@ extends StaticBody3D
 
 @export var dialogo: DialogueResource
 @export var inicio_dialogo: String = "start"
+@export var missao: DadoMissao
 
 @onready var texto: Label3D = %Texto
 
@@ -24,10 +25,19 @@ func iniciar_dialogo() -> void:
 	if dialogo != null:
 		falando = true
 		texto.visible = false
-		DialogueManager.show_dialogue_balloon(dialogo, inicio_dialogo)
+		DialogueManager.show_dialogue_balloon(dialogo, inicio_dialogo, [self])
 		await DialogueManager.dialogue_ended
 		falando = false
 		texto.visible = player_no_alcance
+
+
+func aceitar_missao() -> void:
+	GameManager.definir_missao(missao)
+
+
+func concluir_missao() -> void:
+	if GameManager.missao_atual == missao:
+		GameManager.tirar_missao()
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:

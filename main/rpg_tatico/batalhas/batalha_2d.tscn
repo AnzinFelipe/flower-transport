@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bkc3euf5qduoc"]
 
 [ext_resource type="Script" uid="uid://c1el1uuni2g0w" path="res://main/rpg_tatico/batalhas/batalha_2d.gd" id="1_7ub3w"]
+[ext_resource type="PackedScene" uid="uid://cmdo1qe1tieie" path="res://main/ui/menus/menu_batalha.tscn" id="2_bj6ap"]
 
 [node name="Batalha2D" type="Node2D" unique_id=1503658999]
 script = ExtResource("1_7ub3w")
@@ -42,6 +43,9 @@ visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Continuar"
+
+[node name="MenuBatalha" parent="." unique_id=1872378648 instance=ExtResource("2_bj6ap")]
+visible = false
 
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Vitoria" to="." method="_on_vitoria_pressed"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Derrota" to="." method="_on_derrota_pressed"]

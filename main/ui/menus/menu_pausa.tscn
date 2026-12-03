@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://2ttct8b16oka"]
+
+[ext_resource type="PackedScene" uid="uid://cmmv1u4w2aoyw" path="res://main/ui/menus/aba_lateral.tscn" id="1_dk0ts"]
+[ext_resource type="Script" uid="uid://bcgujlt0iet2g" path="res://main/ui/menus/menu_pausa.gd" id="1_jyce5"]
+
+[sub_resource type="Gradient" id="Gradient_jyce5"]
+colors = PackedColorArray(0, 0, 0, 0.7058824, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g4v7s"]
+gradient = SubResource("Gradient_jyce5")
+
+[node name="MenuPausa" type="CanvasLayer" unique_id=1872378648]
+layer = 50
+script = ExtResource("1_jyce5")
+
+[node name="Control" type="Control" parent="." unique_id=1376069398]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fundo" type="TextureRect" parent="Control" unique_id=1204986428]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_g4v7s")
+expand_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=29613922]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer" unique_id=627475970]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Abas" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=8075994]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="AbaContinuar" parent="Control/MarginContainer/HBoxContainer/Abas" unique_id=1342965922 instance=ExtResource("1_dk0ts")]
+unique_name_in_owner = true
+layout_mode = 2
+texto = "Continuar"
+
+[node name="AbaInventario" parent="Control/MarginContainer/HBoxContainer/Abas" unique_id=1003690763 instance=ExtResource("1_dk0ts")]
+unique_name_in_owner = true
+layout_mode = 2
+texto = "Inventário"
+
+[node name="AbaMissao" parent="Control/MarginContainer/HBoxContainer/Abas" unique_id=1751564387 instance=ExtResource("1_dk0ts")]
+unique_name_in_owner = true
+layout_mode = 2
+texto = "Missão"
+
+[node name="AbaInicio" parent="Control/MarginContainer/HBoxContainer/Abas" unique_id=498712211 instance=ExtResource("1_dk0ts")]
+unique_name_in_owner = true
+layout_mode = 2
+texto = "Voltar para tela incial"
+
+[node name="AbaSair" parent="Control/MarginContainer/HBoxContainer/Abas" unique_id=1064081778 instance=ExtResource("1_dk0ts")]
+unique_name_in_owner = true
+layout_mode = 2
+texto = "Sair do jogo"
+
+[node name="Painel" type="PanelContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=98639420]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="Inventario" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel" unique_id=137449499]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Missao" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel" unique_id=824632102]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="SemMissao" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Missao" unique_id=1899819225]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Nenhuma missão ativa"
+
+[node name="Titulo" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Missao" unique_id=152745676]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Descricao" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Missao" unique_id=168064096]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Objetivo" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Missao" unique_id=561619621]
+unique_name_in_owner = true
+layout_mode = 2

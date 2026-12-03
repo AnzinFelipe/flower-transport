@@ -3,6 +3,7 @@ extends Node
 signal inventario_mudou # para o inventário depois
 signal batalha_iniciou(dado: DadoBatalha)
 signal batalha_terminou(resultado: ResultadoBatalha)
+signal missao_mudou(missao: DadoMissao)
 
 const CENA_BATALHA_2D: PackedScene = preload("res://main/rpg_tatico/batalhas/batalha_2d.tscn")
 
@@ -16,6 +17,7 @@ var batalha: Batalha2D
 var dado_atual: DadoBatalha
 var transicao_comeco_batalha := false
 var transicao_fim_batalha := false
+var missao_atual: DadoMissao
 
 
 func _ready() -> void:
@@ -28,6 +30,15 @@ func foi_vencida(id: StringName) -> bool: # vê se a batalha foi vencida
 
 func marcar_como_vencida(id: StringName) -> void: # marca batalha como vencida
 	batalhas_vencidas[id] = true
+
+
+func criar_batalha(dado: DadoBatalha) -> Batalha2D:
+	var nova_batalha := CENA_BATALHA_2D.instantiate() as Batalha2D
+	nova_batalha.setup(dado, equipe)
+	nova_batalha.terminou.connect(finalizar_batalha)
+	nova_batalha.pedir_reinicio.connect(reiniciar_batalha)
+	get_tree().root.add_child(nova_batalha)
+	return nova_batalha
 
 
 func comecar_batalha(dado: DadoBatalha):
@@ -43,10 +54,7 @@ func comecar_batalha(dado: DadoBatalha):
 	cena_3d = get_tree().current_scene
 	suspender(cena_3d, true)
 
-	batalha = CENA_BATALHA_2D.instantiate()
-	batalha.setup(dado, equipe)
-	batalha.terminou.connect(finalizar_batalha)
-	get_tree().root.add_child(batalha)
+	batalha = criar_batalha(dado)
 
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	batalha_iniciou.emit(dado)
@@ -56,7 +64,7 @@ func comecar_batalha(dado: DadoBatalha):
 
 
 func finalizar_batalha(resultado: ResultadoBatalha) -> void:
-	if transicao_fim_batalha:
+	if transicao_fim_batalha or transicao_comeco_batalha:
 		return
 	transicao_fim_batalha = true
 	await Transicoes.escurecer()
@@ -74,6 +82,21 @@ func finalizar_batalha(resultado: ResultadoBatalha) -> void:
 	transicao_fim_batalha = false
 
 
+func reiniciar_batalha() -> void:
+	if batalha == null or transicao_comeco_batalha or transicao_fim_batalha:
+		return
+
+	transicao_comeco_batalha = true
+	await Transicoes.escurecer()
+
+	batalha.queue_free()
+	batalha = criar_batalha(dado_atual)
+
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	await Transicoes.clarear()
+	transicao_comeco_batalha = false
+
+
 func calcular_recompensas(dado: DadoBatalha) -> Dictionary:
 	var primeira_vez := dado.id == &"" or not foi_vencida(dado.id)
 	var flores_dadas: Array[DadoFlor] = []
@@ -89,6 +112,8 @@ func calcular_recompensas(dado: DadoBatalha) -> Dictionary:
 
 
 func aplicar_resultado(resultado: ResultadoBatalha) -> void:
+	if resultado.fugiu:
+		return
 	if resultado.vitoria:
 		var recompensas := calcular_recompensas(dado_atual)
 		for flor in recompensas["flores"]:
@@ -134,3 +159,16 @@ func suspender(
 		no.process_mode = Node.PROCESS_MODE_INHERIT
 	if "visible" in no:
 		no.visible = not suspenso
+
+
+func definir_missao(missao: DadoMissao) -> void:
+	missao_atual = missao
+	missao_mudou.emit(missao)
+
+
+func tirar_missao() -> void:
+	definir_missao(null)
+
+
+func pode_pausar() -> bool:
+	return batalha == null and not transicao_comeco_batalha and not transicao_fim_batalha

@@ -2,10 +2,12 @@ class_name Batalha2D
 extends Node2D
 
 signal terminou(resultado: ResultadoBatalha)
+signal pedir_reinicio
 
 var dado: DadoBatalha
 var equipe: Array[DadoUnidade]
 var venceu := false
+var resultado_mostrado := false
 
 @onready var info: Label = %Info
 @onready var botao_vitoria: Button = %Vitoria
@@ -79,6 +81,7 @@ func montar_texto_resultado(vitoria: bool) -> String:
 
 
 func mostrar_resultado(vitoria: bool) -> void:
+	resultado_mostrado = true
 	venceu = vitoria
 	info.text = montar_texto_resultado(vitoria)
 	botao_vitoria.visible = false
@@ -90,6 +93,17 @@ func terminar_batalha(vitoria: bool) -> void:
 	var resultado := ResultadoBatalha.new()
 	resultado.vitoria = vitoria
 	terminou.emit(resultado)
+
+
+func fugir() -> void:
+	var resultado := ResultadoBatalha.new()
+	resultado.vitoria = false
+	resultado.fugiu = true
+	terminou.emit(resultado)
+
+
+func reiniciar() -> void:
+	pedir_reinicio.emit()
 
 
 func _on_vitoria_pressed() -> void:

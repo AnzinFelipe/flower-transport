@@ -88,12 +88,3 @@ func atualizar_camera() -> void:
 	pcam.set_third_person_rotation_degrees(
 		Vector3(rad_to_deg(giro_vertical), rad_to_deg(giro_horizontal), 0.0)
 	)
-
-
-func _input(_event: InputEvent) -> void:
-	if estado == Estado.LIVRE:
-		if Input.is_action_just_pressed("ui_cancel"):
-			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-
-		if Input.is_action_just_pressed("botao_esq_mouse"):
-			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
