@@ -12,8 +12,8 @@ extends CanvasLayer
 
 @onready var painel: PanelContainer = %Painel
 @onready var painel_equipe: PainelEquipe = %Equipe
+@onready var painel_inventario: PainelInventario = %Inventario
 @onready var painel_missao: Control = %Missao
-@onready var painel_inventario: Control = %Inventario
 
 @onready var sem_missao: Label = %SemMissao
 @onready var titulo_missao: Label = %Titulo
@@ -61,6 +61,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func abrir() -> void:
 	atualizar_painel(GameManager.missao_atual)
 	painel_equipe.atualizar()
+	painel_inventario.atualizar()
 	painel.visible = false
 	visible = true
 	get_tree().paused = true

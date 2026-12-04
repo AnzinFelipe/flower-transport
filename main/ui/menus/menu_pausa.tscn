@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cmmv1u4w2aoyw" path="res://main/ui/menus/aba_lateral.tscn" id="1_dk0ts"]
 [ext_resource type="Script" uid="uid://bcgujlt0iet2g" path="res://main/ui/menus/menu_pausa.gd" id="1_jyce5"]
 [ext_resource type="Script" uid="uid://bc22egvnoa1gl" path="res://main/ui/menus/painel_equipe.gd" id="3_2ewo5"]
+[ext_resource type="Script" uid="uid://bpq4g5b2idilw" path="res://main/ui/menus/painel_inventario.gd" id="3_jv6en"]
 
 [sub_resource type="Gradient" id="Gradient_jyce5"]
 colors = PackedColorArray(0, 0, 0, 0.7058824, 1, 1, 1, 0)
@@ -89,10 +90,45 @@ size_flags_vertical = 4
 
 [node name="Inventario" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel" unique_id=137449499]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 0)
 layout_mode = 2
+script = ExtResource("3_jv6en")
+
+[node name="AbasInventario" type="TabContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Inventario" unique_id=593781891]
+unique_name_in_owner = true
+layout_mode = 2
+current_tab = 0
+
+[node name="Flores" type="ScrollContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Inventario/AbasInventario" unique_id=1937960299]
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="ListaFlores" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Inventario/AbasInventario/Flores" unique_id=1878059297]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ItensChave" type="ScrollContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Inventario/AbasInventario" unique_id=980826073]
+visible = false
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="ListaItens" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Inventario/AbasInventario/ItensChave" unique_id=870140382]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DetalheInventario" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Inventario" unique_id=2140435701]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+autowrap_mode = 3
 
 [node name="Missao" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel" unique_id=824632102]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 
 [node name="SemMissao" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Missao" unique_id=1899819225]
@@ -114,6 +150,7 @@ layout_mode = 2
 
 [node name="Equipe" type="HBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel" unique_id=1633059428]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 script = ExtResource("3_2ewo5")
 
@@ -135,14 +172,33 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Contador" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe" unique_id=403863748]
+[node name="PaginaSlots" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe" unique_id=543032495]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="ListaFlores" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe" unique_id=1781684141]
+[node name="Slots" type="GridContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe/PaginaSlots" unique_id=1334243780]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Aviso" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe" unique_id=1179444704]
+[node name="PaginaOpcoes" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe" unique_id=372059957]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="TituloOpcoes" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe/PaginaOpcoes" unique_id=972829217]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe/PaginaOpcoes" unique_id=738174348]
+custom_minimum_size = Vector2(0, 125)
+layout_mode = 2
+
+[node name="Opcoes" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe/PaginaOpcoes/ScrollContainer" unique_id=1810892721]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Voltar" type="Button" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe/PaginaOpcoes" unique_id=595805486]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Voltar"

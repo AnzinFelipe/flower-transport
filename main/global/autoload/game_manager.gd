@@ -27,6 +27,8 @@ func _ready() -> void:
 	equipe.append(preload("res://main/rpg_tatico/unidades/equipe/edoras/dados/dado_edoras.res"))
 	equipe.append(preload("res://main/rpg_tatico/unidades/equipe/lumenil/dados/dado_lumenil.res"))
 	equipe.append(preload("res://main/rpg_tatico/unidades/equipe/roderick/dados/dado_roderick.res"))
+	for membro in equipe:
+		slots_do_membro(membro)
 
 
 func foi_vencida(id: StringName) -> bool: # vê se a batalha foi vencida
@@ -138,26 +140,49 @@ func adicionar_flor_inv(flor: DadoFlor, quantidade := 1) -> void:
 	inventario_mudou.emit()
 
 
-func flores_do_membro(unidade: DadoUnidade) -> Array[DadoFlor]:
+func quantidade_equipada(flor: DadoFlor) -> int:
+	var total := 0
+	for unidade in equipe:
+		total += slots_do_membro(unidade).count(flor)
+	return total
+
+
+func quantidade_livre(flor: DadoFlor) -> int:
+	return flores.get(flor, 0) - quantidade_equipada(flor)
+
+
+func slots_do_membro(unidade: DadoUnidade) -> Array[DadoFlor]:
 	if not flores_equipadas.has(unidade):
-		var inicial: Array[DadoFlor] = []
-		inicial.assign(unidade.flores)
-		flores_equipadas[unidade] = inicial
-	return flores_equipadas[unidade]
+		var novos: Array[DadoFlor] = []
+		novos.resize(unidade.quantidade_flores)
+		for i in mini(unidade.flores.size(), unidade.quantidade_flores):
+			novos[i] = unidade.flores[i]
+			flores[unidade.flores[i]] = flores.get(unidade.flores[i], 0) + 1
+		flores_equipadas[unidade] = novos
+
+	var slots: Array[DadoFlor] = flores_equipadas[unidade]
+	if slots.size() != unidade.quantidade_flores:
+		slots.resize(unidade.quantidade_flores)
+	return slots
 
 
-func equipar_flor_membro(unidade: DadoUnidade, flor: DadoFlor) -> bool:
-	var lista := flores_do_membro(unidade)
-	if lista.has(flor) or lista.size() >= unidade.quantidade_flores:
+func flores_do_membro(unidade: DadoUnidade) -> Array[DadoFlor]:
+	var lista: Array[DadoFlor] = []
+	for flor in slots_do_membro(unidade):
+		if flor != null:
+			lista.append(flor)
+	return lista
+
+
+func equipar_no_slot(unidade: DadoUnidade, indice: int, flor: DadoFlor) -> bool:
+	var slots := slots_do_membro(unidade)
+	if indice < 0 or indice >= slots.size():
 		return false
-	lista.append(flor)
+	if flor != null and flor != slots[indice] and quantidade_livre(flor) <= 0:
+		return false
+	slots[indice] = flor
 	equipe_mudou.emit()
 	return true
-
-
-func desequipar_flor_membro(unidade: DadoUnidade, flor: DadoFlor) -> void:
-	flores_do_membro(unidade).erase(flor)
-	equipe_mudou.emit()
 
 
 func adicionar_item_chave(item: DadoItemChave) -> void:
