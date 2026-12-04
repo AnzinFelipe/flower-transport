@@ -34,8 +34,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
 visible = false
 billboard = 1
-text = "Aperte o botão esquerdo do mouse 
-para entrar na batalha"
+text = "Aperte E para entrar na batalha"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

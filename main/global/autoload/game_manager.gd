@@ -24,6 +24,9 @@ var missao_atual: DadoMissao
 
 func _ready() -> void:
 	equipe.append(preload("res://main/rpg_tatico/unidades/equipe/narciso/dados/dado_narciso.res"))
+	equipe.append(preload("res://main/rpg_tatico/unidades/equipe/edoras/dados/dado_edoras.res"))
+	equipe.append(preload("res://main/rpg_tatico/unidades/equipe/lumenil/dados/dado_lumenil.res"))
+	equipe.append(preload("res://main/rpg_tatico/unidades/equipe/roderick/dados/dado_roderick.res"))
 
 
 func foi_vencida(id: StringName) -> bool: # vê se a batalha foi vencida

@@ -9,7 +9,7 @@ var player_no_alcance = false
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if player_no_alcance and event.is_action_pressed("botao_esq_mouse"):
+	if player_no_alcance and event.is_action_pressed("interagir"):
 		get_viewport().set_input_as_handled()
 		GameManager.comecar_batalha(batalha)
 

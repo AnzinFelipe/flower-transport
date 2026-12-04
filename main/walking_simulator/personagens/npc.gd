@@ -16,7 +16,7 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if player_no_alcance and not falando and event.is_action_pressed("botao_esq_mouse"):
+	if player_no_alcance and not falando and event.is_action_pressed("interagir"):
 		get_viewport().set_input_as_handled()
 		iniciar_dialogo()
 
