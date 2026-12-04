@@ -4,12 +4,14 @@ extends CanvasLayer
 
 @onready var abas: VBoxContainer = %Abas
 @onready var aba_continuar: AbaLateral = %AbaContinuar
+@onready var aba_equipe: AbaLateral = %AbaEquipe
 @onready var aba_inventario: AbaLateral = %AbaInventario
 @onready var aba_missao: AbaLateral = %AbaMissao
 @onready var aba_inicio: AbaLateral = %AbaInicio
 @onready var aba_sair: AbaLateral = %AbaSair
 
 @onready var painel: PanelContainer = %Painel
+@onready var painel_equipe: PainelEquipe = %Equipe
 @onready var painel_missao: Control = %Missao
 @onready var painel_inventario: Control = %Inventario
 
@@ -26,7 +28,11 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 
-	paineis = { aba_inventario: painel_inventario, aba_missao: painel_missao }
+	paineis = {
+		aba_equipe: painel_equipe,
+		aba_inventario: painel_inventario,
+		aba_missao: painel_missao,
+	}
 
 	for aba in abas.get_children():
 		aba.focada.connect(focar_aba.bind(aba))
@@ -54,6 +60,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func abrir() -> void:
 	atualizar_painel(GameManager.missao_atual)
+	painel_equipe.atualizar()
 	painel.visible = false
 	visible = true
 	get_tree().paused = true

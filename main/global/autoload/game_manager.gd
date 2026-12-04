@@ -4,12 +4,14 @@ signal inventario_mudou # para o inventário depois
 signal batalha_iniciou(dado: DadoBatalha)
 signal batalha_terminou(resultado: ResultadoBatalha)
 signal missao_mudou(missao: DadoMissao)
+signal equipe_mudou
 
 const CENA_BATALHA_2D: PackedScene = preload("res://main/rpg_tatico/batalhas/batalha_2d.tscn")
 
 var equipe: Array[DadoUnidade] = []
 var batalhas_vencidas: Dictionary = { } # pro jogo lembrar das batalhas que já foram vencidas
 var flores: Dictionary = { } # flores que o player tem
+var flores_equipadas: Dictionary = { } # flores equipadas por cada integrante da equipe
 var itens_chave: Array[DadoItemChave] = [] # itens-chave que o player tem
 
 var cena_3d: Node
@@ -117,7 +119,7 @@ func aplicar_resultado(resultado: ResultadoBatalha) -> void:
 	if resultado.vitoria:
 		var recompensas := calcular_recompensas(dado_atual)
 		for flor in recompensas["flores"]:
-			adicionar_flor(flor)
+			adicionar_flor_inv(flor)
 		for item in recompensas["itens_chave"]:
 			adicionar_item_chave(item)
 
@@ -128,9 +130,31 @@ func aplicar_resultado(resultado: ResultadoBatalha) -> void:
 		pass
 
 
-func adicionar_flor(flor: DadoFlor, quantidade := 1) -> void:
+func adicionar_flor_inv(flor: DadoFlor, quantidade := 1) -> void:
 	flores[flor] = flores.get(flor, 0) + quantidade
 	inventario_mudou.emit()
+
+
+func flores_do_membro(unidade: DadoUnidade) -> Array[DadoFlor]:
+	if not flores_equipadas.has(unidade):
+		var inicial: Array[DadoFlor] = []
+		inicial.assign(unidade.flores)
+		flores_equipadas[unidade] = inicial
+	return flores_equipadas[unidade]
+
+
+func equipar_flor_membro(unidade: DadoUnidade, flor: DadoFlor) -> bool:
+	var lista := flores_do_membro(unidade)
+	if lista.has(flor) or lista.size() >= unidade.quantidade_flores:
+		return false
+	lista.append(flor)
+	equipe_mudou.emit()
+	return true
+
+
+func desequipar_flor_membro(unidade: DadoUnidade, flor: DadoFlor) -> void:
+	flores_do_membro(unidade).erase(flor)
+	equipe_mudou.emit()
 
 
 func adicionar_item_chave(item: DadoItemChave) -> void:

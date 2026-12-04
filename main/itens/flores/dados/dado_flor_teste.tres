@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_ejlkv")
 nome = "Flor de teste"
-poder = 4
+dano = 5
 custo_flora = 4
+elemento = 2
 metadata/_custom_type_script = "uid://dqinpie0uwric"

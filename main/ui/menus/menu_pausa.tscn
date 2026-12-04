@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cmmv1u4w2aoyw" path="res://main/ui/menus/aba_lateral.tscn" id="1_dk0ts"]
 [ext_resource type="Script" uid="uid://bcgujlt0iet2g" path="res://main/ui/menus/menu_pausa.gd" id="1_jyce5"]
+[ext_resource type="Script" uid="uid://bc22egvnoa1gl" path="res://main/ui/menus/painel_equipe.gd" id="3_2ewo5"]
 
 [sub_resource type="Gradient" id="Gradient_jyce5"]
 colors = PackedColorArray(0, 0, 0, 0.7058824, 1, 1, 1, 0)
@@ -55,6 +56,11 @@ unique_name_in_owner = true
 layout_mode = 2
 texto = "Continuar"
 
+[node name="AbaEquipe" parent="Control/MarginContainer/HBoxContainer/Abas" unique_id=2114717647 instance=ExtResource("1_dk0ts")]
+unique_name_in_owner = true
+layout_mode = 2
+texto = "Gerenciar equipe"
+
 [node name="AbaInventario" parent="Control/MarginContainer/HBoxContainer/Abas" unique_id=1003690763 instance=ExtResource("1_dk0ts")]
 unique_name_in_owner = true
 layout_mode = 2
@@ -103,5 +109,40 @@ unique_name_in_owner = true
 layout_mode = 2
 
 [node name="Objetivo" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Missao" unique_id=561619621]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Equipe" type="HBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel" unique_id=1633059428]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("3_2ewo5")
+
+[node name="Membros" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe" unique_id=158956614]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+
+[node name="Detalhe" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe" unique_id=1449096687]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+
+[node name="Nome" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe" unique_id=1613680564]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Stats" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe" unique_id=870119704]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Contador" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe" unique_id=403863748]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ListaFlores" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe" unique_id=1781684141]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Aviso" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe" unique_id=1179444704]
 unique_name_in_owner = true
 layout_mode = 2

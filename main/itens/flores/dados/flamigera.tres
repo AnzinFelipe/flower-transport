@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DadoFlor" format=3 uid="uid://dlqwi71c0yctj"]
+
+[ext_resource type="Script" uid="uid://dqinpie0uwric" path="res://main/itens/flores/dado_flor.gd" id="1_m6dev"]
+
+[resource]
+script = ExtResource("1_m6dev")
+nome = "Flamígera"
+dano = 5
+custo_flora = 4
+elemento = 1
+metadata/_custom_type_script = "uid://dqinpie0uwric"

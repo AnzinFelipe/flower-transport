@@ -6,5 +6,17 @@ extends Resource
 @export var vida: int = 100
 @export var ataque: int = 1
 @export var defesa: int = 1
+@export var elemento_1: Elementos.Tipo = Elementos.Tipo.NEUTRO
+@export var elemento_2: Elementos.Tipo = Elementos.Tipo.NEUTRO
 @export var flora: int = 10 #mana
 @export var flores: Array[DadoFlor] = []
+@export var quantidade_flores: int = 4
+@export var ataques_padroes: Array[DadoAtaque] = []
+
+
+func elementos() -> Array[Elementos.Tipo]:
+	var lista: Array[Elementos.Tipo] = []
+	lista.append(elemento_1)
+	if elemento_2 != elemento_1:
+		lista.append(elemento_2)
+	return lista

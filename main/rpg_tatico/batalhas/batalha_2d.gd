@@ -29,7 +29,7 @@ func montar_texto_inicial() -> String:
 	var linhas: PackedStringArray = ["Batalha: %s" % dado.nome, "", "Equipe:"]
 	for membro in equipe:
 		linhas.append("  - %s (HP %d)" % [membro.nome, membro.vida])
-		linhas.append("      Flores: %s" % nomes_das_flores(membro.flores))
+		linhas.append("      Flores: %s" % nomes_das_flores(GameManager.flores_do_membro(membro)))
 	linhas.append("")
 	linhas.append("Inimigos:")
 	for inimigo in dado.inimigos:
