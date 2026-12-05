@@ -72,7 +72,9 @@ func abrir() -> void:
 		aba.entrar(atraso)
 		atraso += 0.04
 
-	await get_tree().create_timer(atraso + 0.2).timeout
+	await get_tree().create_timer(atraso + 0.25).timeout
+	if visible:
+		aba_continuar.focar()
 
 
 func fechar() -> void:
@@ -83,9 +85,15 @@ func fechar() -> void:
 
 func focar_aba(aba: AbaLateral) -> void:
 	var alvo: Control = paineis.get(aba)
+	var estava_visivel := painel.visible
 	painel.visible = alvo != null
 	for p in paineis.values():
 		p.visible = (p == alvo)
+	for a in abas.get_children():
+		a.marcar_ativa(a == aba and alvo != null)
+	if alvo != null and not estava_visivel:
+		painel.modulate.a = 0.0
+		create_tween().tween_property(painel, "modulate:a", 1.0, 0.15)
 
 
 func atualizar_painel(missao: DadoMissao) -> void:

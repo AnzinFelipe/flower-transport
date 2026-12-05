@@ -36,6 +36,8 @@ func atualizar() -> void:
 		var botao := Button.new()
 		botao.text = unidade.nome
 		botao.toggle_mode = true
+		botao.theme_type_variation = &"ItemLista"
+		botao.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		botao.button_group = grupo_membros
 		botao.pressed.connect(selecionar.bind(unidade))
 		membros.add_child(botao)
@@ -54,7 +56,7 @@ func selecionar(unidade: DadoUnidade) -> void:
 	(membros.get_child(indice) as Button).set_pressed_no_signal(true)
 
 	nome_unidade.text = unidade.nome
-	stats.text = "Vida %d   Ataque %d   Defesa %d   Flora %d" % [
+	stats.text = "Vida %d    Ataque %d    Defesa %d    Flora %d" % [
 		unidade.vida,
 		unidade.ataque,
 		unidade.defesa,
@@ -70,7 +72,10 @@ func reconstruir_slots() -> void:
 
 	for i in slots.size():
 		var botao := Button.new()
-		botao.custom_minimum_size = Vector2(180, 44)
+		botao.custom_minimum_size = Vector2(180, 52)
+		botao.theme_type_variation = &"ItemLista"
+		botao.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		botao.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		botao.text = texto_slot(i, slots[i])
 		botao.pressed.connect(escolher_slot.bind(i))
 		slots_container.add_child(botao)
@@ -78,7 +83,7 @@ func reconstruir_slots() -> void:
 
 
 func texto_slot(indice: int, flor: DadoFlor) -> String:
-	return "%d. %s" % [indice + 1, flor.nome if flor != null else "(vazio)"]
+	return "%d   %s" % [indice + 1, flor.nome if flor != null else "— vazio —"]
 
 
 func escolher_slot(indice: int) -> void:
@@ -94,7 +99,10 @@ func reconstruir_opcoes() -> void:
 
 	if slots[slot_atual] != null:
 		var esvaziar := Button.new()
-		esvaziar.text = "- Esvaziar espaço -"
+		esvaziar.text = "Esvaziar espaço"
+		esvaziar.theme_type_variation = &"ItemLista"
+		esvaziar.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		esvaziar.add_theme_color_override("font_color", Color(0.949, 0.655, 0.765))
 		esvaziar.pressed.connect(equipar.bind(null))
 		opcoes.add_child(esvaziar)
 
@@ -102,13 +110,17 @@ func reconstruir_opcoes() -> void:
 	if disponiveis.is_empty():
 		var aviso := Label.new()
 		aviso.text = "Nenhuma flor no inventário."
+		aviso.theme_type_variation = &"TextoPainel"
 		opcoes.add_child(aviso)
 
 	for flor in disponiveis:
 		var total: int = GameManager.flores[flor]
 		var livres = GameManager.quantidade_livre(flor)
 		var botao := Button.new()
-		botao.text = "%s   (dano %d, custo %d)   livres: %d/%d" % [
+		botao.theme_type_variation = &"ItemLista"
+		botao.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		botao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		botao.text = "%s   ·   dano %d   ·   custo %d   ·   livres %d/%d" % [
 			flor.nome,
 			flor.dano,
 			flor.custo_flora,

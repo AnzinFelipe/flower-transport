@@ -37,7 +37,7 @@ func reconstruir_flores() -> void:
 	for flor in tipos:
 		var quantidade: int = GameManager.flores[flor]
 		var livres = GameManager.quantidade_livre(flor)
-		var linha := criar_linha("%s   x%d   (%d livres)" % [flor.nome, quantidade, livres])
+		var linha := criar_linha("%s   ×%d   ·   %d livres" % [flor.nome, quantidade, livres])
 		linha.focus_entered.connect(mostrar_detalhe_flor.bind(flor, quantidade))
 		lista_flores.add_child(linha)
 
@@ -85,6 +85,7 @@ func criar_linha(texto: String) -> Button:
 	var botao := Button.new()
 	botao.text = texto
 	botao.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	botao.theme_type_variation = &"ItemLista"
 	botao.mouse_entered.connect(botao.grab_focus)
 	return botao
 
@@ -92,6 +93,7 @@ func criar_linha(texto: String) -> Button:
 func rotulo_vazio(texto: String) -> Label:
 	var rotulo := Label.new()
 	rotulo.text = texto
+	rotulo.theme_type_variation = &"TextoPainel"
 	return rotulo
 
 
