@@ -1,0 +1,171 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://main/ui/dialogo/balao_dialogo.gd" id="1_balao"]
+[ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_label"]
+[ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_resp"]
+
+[sub_resource type="Animation" id="Animation_reset"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Progress:position:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_progress"]
+resource_name = "progress"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Progress:position:y")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 6.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_progress"]
+_data = {
+&"RESET": SubResource("Animation_reset"),
+&"progress": SubResource("Animation_progress")
+}
+
+[node name="BalaoDialogo" type="CanvasLayer"]
+layer = 90
+script = ExtResource("1_balao")
+
+[node name="Balloon" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Deslize" type="Control" parent="Balloon"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="Caixa" type="MarginContainer" parent="Balloon/Deslize"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+theme_override_constants/margin_left = 240
+theme_override_constants/margin_right = 240
+theme_override_constants/margin_bottom = 44
+
+[node name="VBox" type="VBoxContainer" parent="Balloon/Deslize/Caixa"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 18
+
+[node name="LinhaRespostas" type="HBoxContainer" parent="Balloon/Deslize/Caixa/VBox"]
+layout_mode = 2
+mouse_filter = 1
+alignment = 2
+
+[node name="ResponsesMenu" type="VBoxContainer" parent="Balloon/Deslize/Caixa/VBox/LinhaRespostas" node_paths=PackedStringArray("response_template")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+script = ExtResource("3_resp")
+response_template = NodePath("ResponseExample")
+auto_focus_first_item = false
+
+[node name="ResponseExample" type="Button" parent="Balloon/Deslize/Caixa/VBox/LinhaRespostas/ResponsesMenu"]
+layout_mode = 2
+theme_type_variation = &"RespostaDialogo"
+text = "Resposta de exemplo"
+alignment = 0
+autowrap_mode = 3
+
+[node name="Fala" type="VBoxContainer" parent="Balloon/Deslize/Caixa/VBox"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = -16
+
+[node name="LinhaNome" type="MarginContainer" parent="Balloon/Deslize/Caixa/VBox/Fala"]
+z_index = 1
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/margin_left = 40
+
+[node name="EtiquetaNome" type="PanelContainer" parent="Balloon/Deslize/Caixa/VBox/Fala/LinhaNome"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 1
+theme_type_variation = &"EtiquetaNome"
+
+[node name="CharacterLabel" type="Label" parent="Balloon/Deslize/Caixa/VBox/Fala/LinhaNome/EtiquetaNome"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NomeDialogo"
+text = "Personagem"
+
+[node name="Painel" type="PanelContainer" parent="Balloon/Deslize/Caixa/VBox/Fala"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+mouse_filter = 1
+theme_type_variation = &"PainelDialogo"
+
+[node name="HBox" type="HBoxContainer" parent="Balloon/Deslize/Caixa/VBox/Fala/Painel"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 16
+
+[node name="DialogueLabel" parent="Balloon/Deslize/Caixa/VBox/Fala/Painel/HBox" instance=ExtResource("2_label")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+theme_type_variation = &"TextoDialogo"
+text = "Fala..."
+
+[node name="IndicadorArea" type="Control" parent="Balloon/Deslize/Caixa/VBox/Fala/Painel/HBox"]
+custom_minimum_size = Vector2(28, 20)
+layout_mode = 2
+size_flags_vertical = 8
+mouse_filter = 2
+
+[node name="Progress" type="Polygon2D" parent="Balloon/Deslize/Caixa/VBox/Fala/Painel/HBox/IndicadorArea"]
+unique_name_in_owner = true
+color = Color(1, 0.851, 0.541, 1)
+polygon = PackedVector2Array(0, 0, 14, 13, 28, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/Deslize/Caixa/VBox/Fala/Painel/HBox/IndicadorArea"]
+libraries/ = SubResource("AnimationLibrary_progress")
+autoplay = &"progress"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+unique_name_in_owner = true
+
+[connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
+[connection signal="response_selected" from="Balloon/Deslize/Caixa/VBox/LinhaRespostas/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

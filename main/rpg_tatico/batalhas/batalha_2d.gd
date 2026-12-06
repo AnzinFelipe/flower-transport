@@ -23,6 +23,7 @@ func setup(novo_dado: DadoBatalha, nova_equipe: Array[DadoUnidade]) -> void:
 func _ready() -> void:
 	botao_continuar.visible = false
 	info.text = montar_texto_inicial()
+	botao_vitoria.grab_focus.call_deferred()
 
 
 func montar_texto_inicial() -> String:
@@ -87,6 +88,7 @@ func mostrar_resultado(vitoria: bool) -> void:
 	botao_vitoria.visible = false
 	botao_derrota.visible = false
 	botao_continuar.visible = true
+	botao_continuar.grab_focus()
 
 
 func terminar_batalha(vitoria: bool) -> void:

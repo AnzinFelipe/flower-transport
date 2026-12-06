@@ -35,6 +35,7 @@ texture = SubResource("GradientTexture2D_g4v7s")
 expand_mode = 1
 
 [node name="Dica" type="Label" parent="Control"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -46,7 +47,6 @@ offset_bottom = -28.0
 grow_vertical = 0
 theme_type_variation = &"TextoPainel"
 modulate = Color(1, 1, 1, 0.7)
-text = "Esc  —  voltar"
 
 [node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=29613922]
 layout_mode = 1

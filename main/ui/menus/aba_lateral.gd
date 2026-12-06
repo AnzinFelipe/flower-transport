@@ -23,7 +23,12 @@ func _ready() -> void:
 	botao.pressed.connect(ao_pressionar)
 	botao.focus_entered.connect(ao_focar)
 	botao.focus_exited.connect(ao_desfocar)
-	botao.mouse_entered.connect(botao.grab_focus)
+	botao.mouse_entered.connect(ao_passar_mouse)
+
+
+func ao_passar_mouse() -> void:
+	if botao.focus_mode != Control.FOCUS_NONE:
+		botao.grab_focus()
 
 
 func focar() -> void:

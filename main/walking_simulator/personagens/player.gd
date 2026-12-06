@@ -11,6 +11,8 @@ const JUMP_VELOCITY = 4.5
 const ACELERACAO = 10.0
 const RETARDO = 12.0
 const VELOCIDADE_GIRO = 12.0
+const GIRO_CONTROLE_H = 3.2
+const GIRO_CONTROLE_V = 2.0
 
 @onready var pcam: PhantomCamera3D = %PhantomCamera3D
 @onready var visual: Node3D = %MeshInstance3D
@@ -19,6 +21,8 @@ var estado: Estado = Estado.LIVRE
 var sensibilidade_mouse: float = 0.002
 var giro_horizontal: float = 0.0
 var giro_vertical: float = 0.0
+var inverter_y_controle := false
+var segurando_pulo := false
 
 
 func _ready() -> void:
@@ -37,6 +41,7 @@ func _ready() -> void:
 func mudar_estado(novo: Estado) -> void:
 	estado = novo
 	if estado == Estado.LIVRE:
+		segurando_pulo = Input.is_action_pressed("pular")
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif estado == Estado.DIALOGO:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -49,8 +54,12 @@ func _physics_process(delta: float) -> void:
 	var input_dir := Vector2.ZERO
 
 	if estado == Estado.LIVRE:
-		if Input.is_action_just_pressed("pular") and is_on_floor():
+		if segurando_pulo and not Input.is_action_pressed("pular"):
+			segurando_pulo = false
+		if Input.is_action_just_pressed("pular") and is_on_floor() and not segurando_pulo:
 			velocity.y = JUMP_VELOCITY
+
+		girar_camera_controle(delta)
 
 		input_dir = Input.get_vector(
 			"andar_esquerda",
@@ -82,6 +91,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			giro_vertical -= event.screen_relative.y * sensibilidade_mouse
 			giro_vertical = clampf(giro_vertical, deg_to_rad(-35), deg_to_rad(20))
 			atualizar_camera()
+
+
+func girar_camera_controle(delta: float) -> void:
+	var olhar := Input.get_vector("olhar_esquerda", "olhar_direita", "olhar_cima", "olhar_baixo")
+	if olhar == Vector2.ZERO:
+		return
+	if inverter_y_controle:
+		olhar.y = -olhar.y
+	giro_horizontal -= olhar.x * GIRO_CONTROLE_H * delta
+	giro_vertical -= olhar.y * GIRO_CONTROLE_V * delta
+	giro_vertical = clampf(giro_vertical, deg_to_rad(-35), deg_to_rad(20))
+	atualizar_camera()
 
 
 func atualizar_camera() -> void:

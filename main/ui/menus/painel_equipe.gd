@@ -40,6 +40,7 @@ func atualizar() -> void:
 		botao.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		botao.button_group = grupo_membros
 		botao.pressed.connect(selecionar.bind(unidade))
+		botao.mouse_entered.connect(focar_com_mouse.bind(botao))
 		membros.add_child(botao)
 
 	if unidade_atual == null or not unidade_atual in GameManager.equipe:
@@ -78,6 +79,7 @@ func reconstruir_slots() -> void:
 		botao.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		botao.text = texto_slot(i, slots[i])
 		botao.pressed.connect(escolher_slot.bind(i))
+		botao.mouse_entered.connect(focar_com_mouse.bind(botao))
 		slots_container.add_child(botao)
 		botoes_slots.append(botao)
 
@@ -90,6 +92,9 @@ func escolher_slot(indice: int) -> void:
 	slot_atual = indice
 	reconstruir_opcoes()
 	mostrar_pagina_opcoes()
+	var primeiro := MenuLateral.primeiro_focavel(pagina_opcoes)
+	if primeiro != null:
+		primeiro.grab_focus()
 
 
 func reconstruir_opcoes() -> void:
@@ -177,6 +182,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if escolhendo and is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
 		voltar_para_slots()
 		get_viewport().set_input_as_handled()
+
+
+func focar_com_mouse(botao: Control) -> void:
+	botao.grab_focus()
 
 
 func limpar(container: Container) -> void:
