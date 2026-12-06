@@ -4,7 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://cmmv1u4w2aoyw" path="res://main/ui/menus/aba_lateral.tscn" id="2_13vnf"]
 
 [sub_resource type="Gradient" id="Gradient_jyce5"]
-colors = PackedColorArray(0, 0, 0, 0.7058824, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.03, 0.05, 0.12, 0.85, 0.03, 0.05, 0.12, 0.55, 0.03, 0.05, 0.12, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_g4v7s"]
 gradient = SubResource("Gradient_jyce5")
@@ -31,6 +32,20 @@ grow_vertical = 2
 texture = SubResource("GradientTexture2D_g4v7s")
 expand_mode = 1
 
+[node name="Dica" type="Label" parent="Control"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -64.0
+offset_right = 600.0
+offset_bottom = -28.0
+grow_vertical = 0
+theme_type_variation = &"TextoPainel"
+modulate = Color(1, 1, 1, 0.7)
+
 [node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=29613922]
 layout_mode = 1
 anchors_preset = 15
@@ -42,13 +57,13 @@ theme_override_constants/margin_left = 48
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer" unique_id=627475970]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 40
 
 [node name="Abas" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=8075994]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 4
-theme_override_constants/separation = 8
+theme_override_constants/separation = 10
 
 [node name="AbaContinuar" parent="Control/MarginContainer/HBoxContainer/Abas" unique_id=1342965922 instance=ExtResource("2_13vnf")]
 unique_name_in_owner = true
@@ -64,15 +79,17 @@ texto = "Equipe"
 unique_name_in_owner = true
 layout_mode = 2
 texto = "Reiniciar batalha"
+destrutiva = true
 
 [node name="AbaSair" parent="Control/MarginContainer/HBoxContainer/Abas" unique_id=1064081778 instance=ExtResource("2_13vnf")]
 unique_name_in_owner = true
 layout_mode = 2
 texto = "Sair da batalha"
+destrutiva = true
 
 [node name="Painel" type="PanelContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=98639420]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(380, 0)
+custom_minimum_size = Vector2(520, 0)
 layout_mode = 2
 size_flags_vertical = 4
 
@@ -83,3 +100,5 @@ layout_mode = 2
 [node name="Membros" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe" unique_id=1444351750]
 unique_name_in_owner = true
 layout_mode = 2
+theme_type_variation = &"TextoPainel"
+autowrap_mode = 3

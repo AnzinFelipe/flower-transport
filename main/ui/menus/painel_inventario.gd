@@ -8,6 +8,7 @@ extends VBoxContainer
 
 
 func _ready() -> void:
+	abas.set_tab_title(1, "Itens-chave")
 	abas.tab_changed.connect(trocou_aba)
 	GameManager.inventario_mudou.connect(atualizar)
 	GameManager.equipe_mudou.connect(atualizar)
@@ -37,7 +38,7 @@ func reconstruir_flores() -> void:
 	for flor in tipos:
 		var quantidade: int = GameManager.flores[flor]
 		var livres = GameManager.quantidade_livre(flor)
-		var linha := criar_linha("%s   x%d   (%d livres)" % [flor.nome, quantidade, livres])
+		var linha := criar_linha("%s   ×%d   ·   %d livres" % [flor.nome, quantidade, livres])
 		linha.focus_entered.connect(mostrar_detalhe_flor.bind(flor, quantidade))
 		lista_flores.add_child(linha)
 
@@ -85,6 +86,7 @@ func criar_linha(texto: String) -> Button:
 	var botao := Button.new()
 	botao.text = texto
 	botao.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	botao.theme_type_variation = &"ItemLista"
 	botao.mouse_entered.connect(botao.grab_focus)
 	return botao
 
@@ -92,11 +94,33 @@ func criar_linha(texto: String) -> Button:
 func rotulo_vazio(texto: String) -> Label:
 	var rotulo := Label.new()
 	rotulo.text = texto
+	rotulo.theme_type_variation = &"TextoPainel"
 	return rotulo
 
 
 func trocou_aba(_indice: int) -> void:
 	detalhe.text = ""
+
+
+## LB / RB (ou Q / E) trocam entre Flores e Itens-chave
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+	var direcao := 0
+	if event.is_action_pressed("aba_anterior"):
+		direcao = -1
+	elif event.is_action_pressed("aba_proxima"):
+		direcao = 1
+	if direcao == 0:
+		return
+	get_viewport().set_input_as_handled()
+	var tinha_foco_na_lista := is_ancestor_of(get_viewport().gui_get_focus_owner()) if get_viewport().gui_get_focus_owner() else false
+	abas.current_tab = wrapi(abas.current_tab + direcao, 0, abas.get_tab_count())
+	if tinha_foco_na_lista:
+		var lista := lista_flores if abas.current_tab == 0 else lista_itens
+		var primeiro := MenuLateral.primeiro_focavel(lista)
+		if primeiro != null:
+			primeiro.grab_focus()
 
 
 func limpar(container: Container) -> void:

@@ -3,15 +3,20 @@
 [ext_resource type="Script" uid="uid://dxfbfoeoqp7l0" path="res://main/ui/menus/aba_lateral.gd" id="1_r8b32"]
 
 [node name="AbaLateral" type="Control" unique_id=1342965922]
-custom_minimum_size = Vector2(280, 56)
+custom_minimum_size = Vector2(420, 60)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 420.0
+offset_bottom = 60.0
 script = ExtResource("1_r8b32")
 
 [node name="Botao" type="Button" parent="." unique_id=785476282]
 unique_name_in_owner = true
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"AbaMenu"
+alignment = 0

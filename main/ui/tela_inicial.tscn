@@ -1,6 +1,16 @@
 [gd_scene format=3 uid="uid://btq3altn7r2ud"]
 
 [ext_resource type="Script" uid="uid://rjo7ih6sh5xv" path="res://main/ui/tela_inicial.gd" id="1_ef4we"]
+[ext_resource type="PackedScene" path="res://main/ui/menus/menu_configuracoes.tscn" id="2_cfg"]
+
+[sub_resource type="Gradient" id="Gradient_fundo"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.69, 0.58, 0.84, 1, 0.53, 0.64, 0.83, 1, 0.2, 0.3, 0.55, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fundo"]
+gradient = SubResource("Gradient_fundo")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
 
 [node name="TelaInicial" type="Control" unique_id=1414858031]
 layout_mode = 3
@@ -12,14 +22,15 @@ grow_vertical = 2
 script = ExtResource("1_ef4we")
 caminho_jogo = "uid://dtpxwj7161ufr"
 
-[node name="Fundo" type="ColorRect" parent="." unique_id=1884166478]
+[node name="Fundo" type="TextureRect" parent="." unique_id=1884166478]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.530905, 0.6392693, 0.8264096, 1)
+texture = SubResource("GradientTexture2D_fundo")
+expand_mode = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=166080815]
 layout_mode = 1
@@ -31,26 +42,45 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2080407444]
 layout_mode = 2
+theme_override_constants/separation = 56
 
 [node name="Titulo" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1642542399]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 100
+theme_type_variation = &"Titulo"
+theme_override_font_sizes/font_size = 110
 text = "Flower Transport"
+horizontal_alignment = 1
 
-[node name="Iniciar" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1063265297]
+[node name="Botoes" type="VBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=685347159]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="Iniciar" type="Button" parent="CenterContainer/VBoxContainer/Botoes" unique_id=1063265297]
+unique_name_in_owner = true
+layout_mode = 2
 text = "Iniciar"
 
-[node name="Configs" type="Button" parent="CenterContainer/VBoxContainer" unique_id=392344882]
+[node name="Configs" type="Button" parent="CenterContainer/VBoxContainer/Botoes" unique_id=392344882]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_type_variation = &"BotaoSecundario"
 text = "Configurações"
 
-[node name="Sair" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1952277204]
+[node name="Sair" type="Button" parent="CenterContainer/VBoxContainer/Botoes" unique_id=1952277204]
+unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_type_variation = &"BotaoSecundario"
 text = "Sair do jogo"
 
-[connection signal="pressed" from="CenterContainer/VBoxContainer/Iniciar" to="." method="_on_iniciar_pressed"]
-[connection signal="pressed" from="CenterContainer/VBoxContainer/Sair" to="." method="_on_sair_pressed"]
+[node name="MenuConfiguracoes" parent="CenterContainer/VBoxContainer" unique_id=1739227864 instance=ExtResource("2_cfg")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Botoes/Iniciar" to="." method="_on_iniciar_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Botoes/Configs" to="." method="_on_configs_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Botoes/Sair" to="." method="_on_sair_pressed"]

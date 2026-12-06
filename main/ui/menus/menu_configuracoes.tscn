@@ -1,0 +1,57 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://main/ui/menus/menu_configuracoes.gd" id="1_cfg"]
+
+[node name="MenuConfiguracoes" type="PanelContainer"]
+custom_minimum_size = Vector2(620, 0)
+size_flags_horizontal = 4
+script = ExtResource("1_cfg")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Titulo" type="Label" parent="VBox"]
+layout_mode = 2
+theme_type_variation = &"TituloPainel"
+text = "Configurações"
+
+[node name="HSeparator" type="HSeparator" parent="VBox"]
+layout_mode = 2
+
+[node name="LinhaVolume" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Rotulo" type="Label" parent="VBox/LinhaVolume"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+text = "Volume geral"
+
+[node name="Volume" type="HSlider" parent="VBox/LinhaVolume"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 5.0
+value = 100.0
+
+[node name="ValorVolume" type="Label" parent="VBox/LinhaVolume"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_type_variation = &"TextoPainel"
+text = "100%"
+horizontal_alignment = 2
+
+[node name="TelaCheia" type="CheckButton" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tela cheia"
+
+[node name="Voltar" type="Button" parent="VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_type_variation = &"BotaoSecundario"
+text = "Voltar"

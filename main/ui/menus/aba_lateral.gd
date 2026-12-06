@@ -6,18 +6,29 @@ signal focada
 
 @export var texto: String = "Aba"
 @export var recuo_foco: float = 24.0
+@export var destrutiva := false
+@export var texto_confirmacao: String = "Tem certeza? Confirme"
 
 @onready var botao: Button = %Botao
 
 var tween: Tween
+var ativa := false
+var confirmando := false
 
 
 func _ready() -> void:
 	botao.text = texto
-	botao.pressed.connect(selecionada.emit)
+	if destrutiva:
+		botao.add_theme_color_override("font_color", Color(0.949, 0.655, 0.765))
+	botao.pressed.connect(ao_pressionar)
 	botao.focus_entered.connect(ao_focar)
-	botao.focus_exited.connect(mover.bind(0.0))
-	botao.mouse_entered.connect(botao.grab_focus)
+	botao.focus_exited.connect(ao_desfocar)
+	botao.mouse_entered.connect(ao_passar_mouse)
+
+
+func ao_passar_mouse() -> void:
+	if botao.focus_mode != Control.FOCUS_NONE:
+		botao.grab_focus()
 
 
 func focar() -> void:
@@ -25,18 +36,47 @@ func focar() -> void:
 
 
 func entrar(atraso: float) -> void:
+	marcar_ativa(false)
+	cancelar_confirmacao()
 	botao.position.x = -size.x
 	botao.modulate.a = 0.0
 	if tween:
 		tween.kill()
-	tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_property(botao, "position:x", 0.0, 0.2).set_delay(atraso)
+	tween = create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(botao, "position:x", 0.0, 0.28).set_delay(atraso)
 	tween.tween_property(botao, "modulate:a", 1.0, 0.2).set_delay(atraso)
+
+
+func marcar_ativa(valor: bool) -> void:
+	ativa = valor
+	botao.theme_type_variation = &"AbaMenuAtiva" if ativa else &"AbaMenu"
+	if not botao.has_focus():
+		mover(recuo_foco if ativa else 0.0)
+
+
+func ao_pressionar() -> void:
+	if destrutiva and not confirmando:
+		confirmando = true
+		botao.text = texto_confirmacao
+		return
+	cancelar_confirmacao()
+	selecionada.emit()
+
+
+func cancelar_confirmacao() -> void:
+	confirmando = false
+	botao.text = texto
 
 
 func ao_focar() -> void:
 	mover(recuo_foco)
 	focada.emit()
+
+
+func ao_desfocar() -> void:
+	cancelar_confirmacao()
+	if not ativa:
+		mover(0.0)
 
 
 func mover(destino: float) -> void:
