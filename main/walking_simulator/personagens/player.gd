@@ -109,3 +109,18 @@ func atualizar_camera() -> void:
 	pcam.set_third_person_rotation_degrees(
 		Vector3(rad_to_deg(giro_vertical), rad_to_deg(giro_horizontal), 0.0)
 	)
+
+
+func virar_para(ponto: Vector3, duracao := 0.25) -> void:
+	var direcao := to_local(ponto)
+	direcao.y = 0.0
+	if direcao.length_squared() < 0.0001:
+		return
+	var angulo := atan2(-direcao.x, -direcao.z)
+	var destino := visual.rotation.y + wrapf(angulo - visual.rotation.y, -PI, PI)
+	create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT).tween_property(
+		visual,
+		"rotation:y",
+		destino,
+		duracao,
+	)
