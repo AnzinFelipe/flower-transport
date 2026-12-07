@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DadoMissao" format=3 uid="uid://dy3dy25v1arl5"]
+
+[ext_resource type="Script" uid="uid://cvmw730rsdbv8" path="res://main/walking_simulator/missoes/dado_missao.gd" id="1_hpv0p"]
+[ext_resource type="Resource" uid="uid://rwiss5qmhj00" path="res://main/itens/itens_chave/dados/dado_tulipa_amarela.tres" id="1_icmaa"]
+
+[resource]
+script = ExtResource("1_hpv0p")
+id = &"missao_01"
+titulo = "Resgate da Tulipa"
+descricao = "Um bando de animais selvagens afujentou a Magólia da trilha, ela correu para longe e deixou o presente de sua mãe, uma Tulipa Amarela, cair no chão perto dos animais. Ajude-a a recuperar sua flor."
+objetivo = "Procure por uma luz amarela no meio da floresta"
+item_necessario = ExtResource("1_icmaa")
+metadata/_custom_type_script = "uid://cvmw730rsdbv8"

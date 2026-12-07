@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DadoAtaque" format=3 uid="uid://1x3lj0x7w51h"]
+
+[ext_resource type="Script" uid="uid://qxgtx356bb8g" path="res://main/rpg_tatico/ataques/dado_ataque.gd" id="1_18s4y"]
+
+[resource]
+script = ExtResource("1_18s4y")
+nome = "Cauda de metal"
+elemento = 6
+descricao = "Utiliza sua calda como porrete contra seu inimigo"
+metadata/_custom_type_script = "uid://qxgtx356bb8g"

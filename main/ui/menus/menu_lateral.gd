@@ -19,13 +19,20 @@ func _ready() -> void:
 	for aba in abas.get_children():
 		aba.focada.connect(focar_aba.bind(aba))
 	Controles.dispositivo_mudou.connect(atualizar_dica.unbind(1))
+	Controles.dispositivo_mudou.connect(ao_mudar_dispositivo)
 	atualizar_dica()
 
 
 func registrar_paineis(novos: Dictionary) -> void:
 	paineis = novos
 	for aba in paineis:
-		aba.selecionada.connect(entrar_no_painel)
+		aba.selecionada.connect(ao_selecionar_aba_com_painel)
+
+
+func ao_selecionar_aba_com_painel() -> void:
+	if Controles.ultimo_foi_mouse:
+		return
+	entrar_no_painel()
 
 
 #region Para sobrescrever
@@ -45,11 +52,15 @@ func ao_abrir() -> void:
 func _input(event: InputEvent) -> void:
 	if not aberto:
 		return
-	if dentro_do_painel and event is InputEventMouseMotion:
+	if dentro_do_painel and not Controles.usando_controle \
+			and (event is InputEventMouseMotion or event is InputEventMouseButton):
 		liberar_abas()
-	elif not dentro_do_painel and event.is_action_pressed("ui_right") and aba_com_foco() != null:
-		if entrar_no_painel():
-			get_viewport().set_input_as_handled()
+	conter_navegacao(event)
+
+
+func conter_navegacao(event: InputEvent) -> void:
+	if not prender_foco(abas, event, true):
+		prender_foco(painel, event)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -84,7 +95,7 @@ func abrir() -> void:
 	aberto = true
 	visible = true
 	get_tree().paused = true
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Controles.liberar_mouse()
 
 	var atraso := 0.0
 	for aba in abas.get_children():
@@ -101,8 +112,10 @@ func fechar() -> void:
 	visible = false
 	liberar_abas()
 	get_tree().paused = false
-	Input.mouse_mode = mouse_anterior
-	# devolve o foco para quem tinha antes (ex.: botões da batalha)
+	if mouse_anterior == Input.MOUSE_MODE_CAPTURED:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	else:
+		Controles.liberar_mouse()
 	if is_instance_valid(foco_anterior) and foco_anterior.is_visible_in_tree():
 		foco_anterior.grab_focus()
 	foco_anterior = null
@@ -119,7 +132,6 @@ func focar_aba(aba: AbaLateral) -> void:
 	for p in paineis.values():
 		p.visible = (p == alvo)
 	aba_ativa = aba if alvo != null else null
-	# a aba do painel aberto fica destacada mesmo com o foco dentro do painel
 	for a in abas.get_children():
 		a.marcar_ativa(a == aba_ativa)
 	if alvo != null and not estava_visivel:
@@ -167,6 +179,33 @@ func foco_no_painel() -> bool:
 	return foco != null and painel.is_ancestor_of(foco)
 
 
+static func direcao_do_evento(event: InputEvent) -> int:
+	if event.is_action_pressed("ui_up", true):
+		return SIDE_TOP
+	if event.is_action_pressed("ui_down", true):
+		return SIDE_BOTTOM
+	if event.is_action_pressed("ui_left", true):
+		return SIDE_LEFT
+	if event.is_action_pressed("ui_right", true):
+		return SIDE_RIGHT
+	return -1
+
+
+static func prender_foco(area: Control, event: InputEvent, so_vertical := false) -> bool:
+	var lado := direcao_do_evento(event)
+	if lado == -1:
+		return false
+	var foco := area.get_viewport().gui_get_focus_owner()
+	if foco == null or not area.is_ancestor_of(foco):
+		return false
+	if not (so_vertical and (lado == SIDE_LEFT or lado == SIDE_RIGHT)):
+		var proximo := foco.find_valid_focus_neighbor(lado as Side)
+		if proximo != null and area.is_ancestor_of(proximo):
+			return false # anda normalmente dentro da área
+	area.get_viewport().set_input_as_handled()
+	return true
+
+
 static func primeiro_focavel(no: Node) -> Control:
 	var reserva: Control = null
 	for filho in no.get_children():
@@ -188,8 +227,13 @@ static func primeiro_focavel(no: Node) -> Control:
 #endregion
 
 
+func ao_mudar_dispositivo(usando_controle: bool) -> void:
+	if aberto and dentro_do_painel and not usando_controle:
+		liberar_abas()
+
+
 func atualizar_dica() -> void:
 	if Controles.usando_controle:
-		dica.text = "B  voltar      Start  fechar"
+		dica.text = "B  voltar   X  ver detalhes   Start  fechar"
 	else:
-		dica.text = "Esc  voltar"
+		dica.text = "E  ver detalhes   Esc  voltar"

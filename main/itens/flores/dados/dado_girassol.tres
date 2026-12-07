@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DadoFlor" format=3 uid="uid://b8ft3xcvtj5ue"]
+
+[ext_resource type="Script" uid="uid://dqinpie0uwric" path="res://main/itens/flores/dado_flor.gd" id="1_08qe6"]
+
+[resource]
+script = ExtResource("1_08qe6")
+nome = "Girassol"
+elemento = 9
+descricao = "Flor grande e amarelada que acompanha a luz da Sol. Pode canalizar a luz armazenada para atacar o inimigo"
+metadata/_custom_type_script = "uid://dqinpie0uwric"

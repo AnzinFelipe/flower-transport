@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DadoAtaque" format=3 uid="uid://btpv3e8kmy3k7"]
+
+[ext_resource type="Script" uid="uid://qxgtx356bb8g" path="res://main/rpg_tatico/ataques/dado_ataque.gd" id="1_rqnea"]
+
+[resource]
+script = ExtResource("1_rqnea")
+nome = "Giro com a cauda"
+alvo = 2
+elemento = 6
+descricao = "Gira sua cauda quebrando tudo ao seu redor"
+metadata/_custom_type_script = "uid://qxgtx356bb8g"

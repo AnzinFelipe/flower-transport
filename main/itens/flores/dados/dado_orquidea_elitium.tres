@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DadoFlor" format=3 uid="uid://clnvsaj64pnsn"]
+
+[ext_resource type="Script" uid="uid://dqinpie0uwric" path="res://main/itens/flores/dado_flor.gd" id="1_aafbp"]
+
+[resource]
+script = ExtResource("1_aafbp")
+nome = "Orquídea Elitium"
+elemento = 4
+descricao = "Orquídea amarela que conduz eletricidade. Eletriculta um alvo em média distância"
+metadata/_custom_type_script = "uid://dqinpie0uwric"

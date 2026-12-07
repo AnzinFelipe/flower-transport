@@ -12,6 +12,9 @@ signal focada
 @onready var botao: Button = %Botao
 
 var tween: Tween
+var tween_entrada: Tween
+var entrando := false
+var destino_x := 0.0
 var ativa := false
 var confirmando := false
 
@@ -27,8 +30,7 @@ func _ready() -> void:
 
 
 func ao_passar_mouse() -> void:
-	if botao.focus_mode != Control.FOCUS_NONE:
-		botao.grab_focus()
+	Controles.focar_por_mouse(botao)
 
 
 func focar() -> void:
@@ -38,13 +40,26 @@ func focar() -> void:
 func entrar(atraso: float) -> void:
 	marcar_ativa(false)
 	cancelar_confirmacao()
-	botao.position.x = -size.x
-	botao.modulate.a = 0.0
 	if tween:
 		tween.kill()
-	tween = create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tween.tween_property(botao, "position:x", 0.0, 0.28).set_delay(atraso)
-	tween.tween_property(botao, "modulate:a", 1.0, 0.2).set_delay(atraso)
+	if tween_entrada:
+		tween_entrada.kill()
+	entrando = true
+	destino_x = 0.0
+	botao.position.x = -size.x
+	botao.modulate.a = 0.0
+	tween_entrada = create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(
+		Tween.EASE_OUT
+	)
+	tween_entrada.tween_property(botao, "position:x", 0.0, 0.28).set_delay(atraso)
+	tween_entrada.tween_property(botao, "modulate:a", 1.0, 0.2).set_delay(atraso)
+	tween_entrada.finished.connect(terminar_entrada)
+
+
+func terminar_entrada() -> void:
+	entrando = false
+	if destino_x != botao.position.x:
+		mover(destino_x)
 
 
 func marcar_ativa(valor: bool) -> void:
@@ -80,6 +95,9 @@ func ao_desfocar() -> void:
 
 
 func mover(destino: float) -> void:
+	destino_x = destino
+	if entrando:
+		return
 	if tween:
 		tween.kill()
 	tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

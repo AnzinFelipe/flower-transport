@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DadoFlor" format=3 uid="uid://cw6su3oq8222h"]
+
+[ext_resource type="Script" uid="uid://dqinpie0uwric" path="res://main/itens/flores/dado_flor.gd" id="1_r5aqt"]
+
+[resource]
+script = ExtResource("1_r5aqt")
+nome = "Giralua"
+elemento = 8
+descricao = "Flor grande e escura que acompanha a luz do Lua. Pode canalizar a luz armazenada para atacar o inimigo"
+metadata/_custom_type_script = "uid://dqinpie0uwric"

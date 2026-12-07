@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DadoAtaque" format=3 uid="uid://cmn11ein4bvr1"]
+
+[ext_resource type="Script" uid="uid://qxgtx356bb8g" path="res://main/rpg_tatico/ataques/dado_ataque.gd" id="1_64pnc"]
+
+[resource]
+script = ExtResource("1_64pnc")
+nome = "Fumaça venenosa"
+alvo = 2
+elemento = 7
+descricao = "Esquenta a substância venenosa armazenada em suas ombreiras para formar uma área com fumaça ao redor"
+metadata/_custom_type_script = "uid://qxgtx356bb8g"

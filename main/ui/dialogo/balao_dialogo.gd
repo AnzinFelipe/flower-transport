@@ -139,9 +139,13 @@ func apply_dialogue_line() -> void:
 		balloon.focus_mode = Control.FOCUS_NONE
 		mostrar_respostas()
 	elif dialogue_line.time != "":
-		var time: float = dialogue_line.text.length() * 0.02 if dialogue_line.time == "auto" else dialogue_line \
-				.time \
-				.to_float()
+		var time: float = (
+			dialogue_line.text.length() * 0.02
+			if dialogue_line.time == "auto"
+			else dialogue_line \
+					.time \
+					.to_float()
+		)
 		await get_tree().create_timer(time).timeout
 		next(dialogue_line.next_id)
 	else:
@@ -175,6 +179,10 @@ func mostrar_respostas() -> void:
 	responses_menu.show()
 	var atraso := 0.0
 	for item in responses_menu.get_menu_items():
+		for conexao in item.mouse_entered.get_connections():
+			item.mouse_entered.disconnect(conexao.callable)
+		if not "Disallowed" in item.name:
+			item.mouse_entered.connect(Controles.focar_por_mouse.bind(item))
 		item.modulate.a = 0.0
 		create_tween().tween_property(item, "modulate:a", 1.0, 0.15).set_delay(atraso)
 		atraso += 0.05
