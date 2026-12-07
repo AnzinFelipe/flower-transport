@@ -120,6 +120,7 @@ current_tab = 0
 [node name="Flores" type="ScrollContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Inventario/AbasInventario" unique_id=1937960299]
 custom_minimum_size = Vector2(0, 360)
 layout_mode = 2
+follow_focus = true
 horizontal_scroll_mode = 0
 metadata/_tab_index = 0
 
@@ -133,6 +134,7 @@ theme_override_constants/separation = 6
 visible = false
 custom_minimum_size = Vector2(0, 360)
 layout_mode = 2
+follow_focus = true
 horizontal_scroll_mode = 0
 metadata/_tab_index = 1
 
@@ -242,6 +244,7 @@ theme_type_variation = &"TextoPainel"
 [node name="ScrollContainer" type="ScrollContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe/PaginaOpcoes" unique_id=738174348]
 custom_minimum_size = Vector2(0, 340)
 layout_mode = 2
+follow_focus = true
 horizontal_scroll_mode = 0
 
 [node name="Opcoes" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe/PaginaOpcoes/ScrollContainer" unique_id=1810892721]

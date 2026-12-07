@@ -4,7 +4,8 @@
 
 [resource]
 script = ExtResource("1_64pnc")
-nome = "Aura de calor"
+nome = "Fumaça venenosa"
 alvo = 2
-elemento = 1
+elemento = 7
+descricao = "Esquenta a substância venenosa armazenada em suas ombreiras para formar uma área com fumaça ao redor"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

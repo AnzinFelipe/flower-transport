@@ -6,4 +6,5 @@
 script = ExtResource("1_1ipum")
 nome = "Raio solar"
 elemento = 9
+descricao = "Cria um raio com poder solar a partir de seus dedos"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

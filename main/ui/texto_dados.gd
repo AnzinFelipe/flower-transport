@@ -47,13 +47,33 @@ static func info(rotulo: String, valor: String) -> String:
 	return "[color=%s]%s:[/color]  %s" % [COR_ROTULO, rotulo, valor]
 
 
+static func e_cura(dado: Resource) -> bool:
+	if dado is DadoFlor:
+		return dado.alvo == DadoFlor.Alvo.ALIADO
+	if dado is DadoAtaque:
+		return dado.alvo == DadoAtaque.Alvo.ALIADO
+	return false
+
+
+static func rotulo_efeito(dado: Resource) -> String:
+	return "Cura" if e_cura(dado) else "Dano"
+
+
+static func nome_com_elemento(dado: Resource) -> String:
+	return "[color=#%s]●[/color] [b]%s[/b]" % [
+		Elementos.cor(dado.elemento).to_html(false),
+		dado.nome,
+	]
+
+
 static func golpe(dado: Resource) -> String:
 	var linhas: PackedStringArray = [
 		"[font_size=28][b][color=%s]%s[/color][/b][/font_size]" % [COR_NOME, dado.nome],
 		elemento(dado.elemento),
 		"",
 		info("Alvo", dado.nome_alvo()),
-		info("Dano", str(dado.dano)) + "        " + info("Custo", str(dado.custo_flora)),
+		info(rotulo_efeito(dado), str(dado.dano))
+		+ "        " + info("Custo", str(dado.custo_flora)),
 	]
 	if not dado.descricao.is_empty():
 		linhas.append("")
@@ -61,21 +81,41 @@ static func golpe(dado: Resource) -> String:
 	return "\n".join(linhas)
 
 
-static func golpe_cartao(dado: Resource) -> String:
-	return "[b]%s[/b]\n%s   ·   %s\n%s   ·   %s" % [
-		dado.nome,
-		elemento(dado.elemento),
+static func golpe_cartao(dado: Resource, extra := "", prefixo := "") -> String:
+	var primeira := prefixo + nome_com_elemento(dado)
+	if not extra.is_empty():
+		primeira += "   " + extra
+	return "%s\n[font_size=19]%s   ·   %s\n%s   ·   %s[/font_size]" % [
+		primeira,
+		info("Elemento", Elementos.nome(dado.elemento)),
 		info("Alvo", dado.nome_alvo()),
-		info("Dano", str(dado.dano)),
+		info(rotulo_efeito(dado), str(dado.dano)),
 		info("Custo", str(dado.custo_flora)),
 	]
 
 
-static func flor_opcao(flor: DadoFlor, disponiveis: int) -> String:
-	return "%s   ·   Elemento: %s   ·   Dano %d   ·   Custo %d   ·   ×%d" % [
-		flor.nome,
-		Elementos.nome(flor.elemento),
-		flor.dano,
-		flor.custo_flora,
-		disponiveis,
-	]
+static func slot_cartao(indice: int, flor: DadoFlor) -> String:
+	var numero := "[color=%s]%d[/color]   " % [COR_ROTULO, indice + 1]
+	if flor == null:
+		return numero + "[color=%s]— vazio —[/color]" % COR_ROTULO
+	return golpe_cartao(flor, "", numero)
+
+
+static func apagado(texto: String) -> String:
+	return "[font_size=19][color=%s]%s[/color][/font_size]" % [COR_ROTULO, texto]
+
+
+static func quebrar_linhas(texto: String, limite := 48) -> String:
+	var linhas: PackedStringArray = []
+	for paragrafo in texto.split("\n"):
+		var atual := ""
+		for palavra in paragrafo.split(" ", false):
+			if atual.is_empty():
+				atual = palavra
+			elif atual.length() + 1 + palavra.length() > limite:
+				linhas.append(atual)
+				atual = palavra
+			else:
+				atual += " " + palavra
+		linhas.append(atual)
+	return "\n".join(linhas)

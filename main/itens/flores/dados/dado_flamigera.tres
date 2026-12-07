@@ -5,8 +5,9 @@
 [resource]
 script = ExtResource("1_m6dev")
 nome = "Flamígera"
+alvo = 2
 dano = 5
 custo_flora = 4
 elemento = 1
-descricao = "Uma flor que gera um lança-chamas"
+descricao = "Flor alaranjada com formato de labareda. Quando seu poder é extraído gera uma parede de fogo em linha reta"
 metadata/_custom_type_script = "uid://dqinpie0uwric"

@@ -6,4 +6,5 @@
 script = ExtResource("1_yh3ya")
 nome = "Chifrada"
 elemento = 8
+descricao = "Usa seus chifres para avançar até o inimigo"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

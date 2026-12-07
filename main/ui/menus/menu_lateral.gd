@@ -234,6 +234,6 @@ func ao_mudar_dispositivo(usando_controle: bool) -> void:
 
 func atualizar_dica() -> void:
 	if Controles.usando_controle:
-		dica.text = "B  voltar      Start  fechar"
+		dica.text = "B  voltar   X  ver detalhes   Start  fechar"
 	else:
-		dica.text = "Esc  voltar"
+		dica.text = "E  ver detalhes   Esc  voltar"

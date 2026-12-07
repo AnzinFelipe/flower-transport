@@ -7,4 +7,5 @@ script = ExtResource("1_plej5")
 nome = "Regar"
 alvo = 2
 elemento = 2
+descricao = "Rega uma área ao seu redor dando pouco dano de água"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

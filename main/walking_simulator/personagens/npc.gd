@@ -5,7 +5,7 @@ extends StaticBody3D
 @export var inicio_dialogo: String = "start"
 @export var missao: DadoMissao
 
-@export var dica: String = "Aperte {interagir} para começar o diálogo"
+@export var dica: String = "Aperte {interagir} para conversar"
 
 @onready var texto: Label3D = %Texto
 

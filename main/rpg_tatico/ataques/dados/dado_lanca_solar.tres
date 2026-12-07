@@ -6,4 +6,5 @@
 script = ExtResource("1_j0nsw")
 nome = "Lança solar"
 elemento = 9
+descricao = "Cria uma lança com poder solar capaz de perfurar seus inimigos de longe"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

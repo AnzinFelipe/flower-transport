@@ -6,4 +6,5 @@
 script = ExtResource("1_aafbp")
 nome = "Orquídea Elitium"
 elemento = 4
+descricao = "Orquídea amarela que conduz eletricidade. Eletriculta um alvo em média distância"
 metadata/_custom_type_script = "uid://dqinpie0uwric"

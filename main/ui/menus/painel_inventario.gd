@@ -54,11 +54,8 @@ func mostrar_detalhe_flor(flor: DadoFlor, quantidade: int) -> void:
 	var linhas: PackedStringArray = [
 		TextoDados.golpe(flor),
 		"",
-		TextoDados.info(
-			"Quantidade",
-			"%d   (%d em uso, %d livres)" % [quantidade, em_uso, quantidade - em_uso],
-		),
-		TextoDados.info("Equipada em", texto_equipada_em(flor)),
+		TextoDados.info("Quantidade", "%d" % quantidade),
+		TextoDados.info("Armazenada por", texto_equipada_em(flor)),
 	]
 	detalhe.text = "\n".join(linhas)
 

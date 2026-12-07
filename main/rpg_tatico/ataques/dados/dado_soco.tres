@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_e86hk")
 nome = "Soco"
+descricao = "Soca com força um inimigo perto"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

@@ -5,4 +5,5 @@
 [resource]
 script = ExtResource("1_mhnrh")
 nome = "Investida"
+descricao = "Corre até um inimigo para dar um empurrão"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"
