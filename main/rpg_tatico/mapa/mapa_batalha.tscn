@@ -28,12 +28,12 @@ mesh = SubResource("PlaneMesh_wp5od")
 surface_material_override/0 = SubResource("StandardMaterial3D_k56px")
 
 [node name="PivoCamera" type="Node3D" parent="." unique_id=358180062]
-transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 10, 0, 10)
+transform = Transform3D(0.70710677, -0.70710677, 0, 0.45451948, 0.45451948, 0.76604444, -0.5416752, -0.5416752, 0.64278764, 10, 0, 10)
 
 [node name="Camera3D" type="Camera3D" parent="PivoCamera" unique_id=1816074675]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
 projection = 1
-size = 16.0
+size = 10.0
 far = 100.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=223964640]
