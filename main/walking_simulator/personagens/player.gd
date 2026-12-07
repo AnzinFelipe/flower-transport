@@ -44,7 +44,7 @@ func mudar_estado(novo: Estado) -> void:
 		segurando_pulo = Input.is_action_pressed("pular")
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif estado == Estado.DIALOGO:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		Controles.liberar_mouse()
 
 
 func _physics_process(delta: float) -> void:

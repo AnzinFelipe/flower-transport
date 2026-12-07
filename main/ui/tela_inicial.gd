@@ -12,10 +12,10 @@ var carregando := false
 
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Controles.liberar_mouse()
 	menu_configuracoes.fechado.connect(fechar_configuracoes)
 	for botao: Button in botoes.get_children():
-		botao.mouse_entered.connect(botao.grab_focus)
+		botao.mouse_entered.connect(Controles.focar_por_mouse.bind(botao))
 	animar_entrada()
 
 

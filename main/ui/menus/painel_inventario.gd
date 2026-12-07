@@ -1,13 +1,18 @@
 class_name PainelInventario
-extends VBoxContainer
+extends HBoxContainer
 
 @onready var abas: TabContainer = %AbasInventario
 @onready var lista_flores: VBoxContainer = %ListaFlores
 @onready var lista_itens: VBoxContainer = %ListaItens
-@onready var detalhe: Label = %DetalheInventario
+@onready var detalhe: RichTextLabel = %DetalheInventario
+
+const TEXTO_VAZIO := "[color=%s][i]Selecione um item para ver os detalhes.[/i][/color]"
 
 
 func _ready() -> void:
+	abas.get_tab_bar().focus_mode = Control.FOCUS_NONE
+	detalhe.add_theme_stylebox_override("normal", TextoDados.fundo_cartao(24.0, 0.06))
+	detalhe.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	abas.set_tab_title(1, "Itens-chave")
 	abas.tab_changed.connect(trocou_aba)
 	GameManager.inventario_mudou.connect(atualizar)
@@ -17,7 +22,7 @@ func _ready() -> void:
 func atualizar() -> void:
 	reconstruir_flores()
 	reconstruir_itens()
-	detalhe.text = ""
+	limpar_detalhe()
 
 
 func reconstruir_flores() -> void:
@@ -39,6 +44,7 @@ func reconstruir_flores() -> void:
 		var quantidade: int = GameManager.flores[flor]
 		var livres = GameManager.quantidade_livre(flor)
 		var linha := criar_linha("%s   ×%d   ·   %d livres" % [flor.nome, quantidade, livres])
+		linha.icon = TextoDados.icone_elemento(flor.elemento)
 		linha.focus_entered.connect(mostrar_detalhe_flor.bind(flor, quantidade))
 		lista_flores.add_child(linha)
 
@@ -46,10 +52,13 @@ func reconstruir_flores() -> void:
 func mostrar_detalhe_flor(flor: DadoFlor, quantidade: int) -> void:
 	var em_uso = GameManager.quantidade_equipada(flor)
 	var linhas: PackedStringArray = [
-		flor.nome,
-		"Quantidade: %d  (%d em uso, %d livres)" % [quantidade, em_uso, quantidade - em_uso],
-		"Dano %d   Custo %d" % [flor.dano, flor.custo_flora],
-		texto_equipada_em(flor),
+		TextoDados.golpe(flor),
+		"",
+		TextoDados.info(
+			"Quantidade",
+			"%d   (%d em uso, %d livres)" % [quantidade, em_uso, quantidade - em_uso],
+		),
+		TextoDados.info("Equipada em", texto_equipada_em(flor)),
 	]
 	detalhe.text = "\n".join(linhas)
 
@@ -61,8 +70,8 @@ func texto_equipada_em(flor: DadoFlor) -> String:
 		if n > 0:
 			usuarios.append("%s x%d" % [membro.nome, n] if n > 1 else membro.nome)
 	if usuarios.is_empty():
-		return "Não equipada."
-	return "Equipada em: " + ", ".join(usuarios)
+		return "ninguém"
+	return ", ".join(usuarios)
 
 
 func reconstruir_itens() -> void:
@@ -79,7 +88,11 @@ func reconstruir_itens() -> void:
 
 
 func mostrar_detalhe_item(item: DadoItemChave) -> void:
-	detalhe.text = "%s\n%s" % [item.nome, item.descricao]
+	detalhe.text = "[font_size=28][b][color=%s]%s[/color][/b][/font_size]\n\n%s" % [
+		TextoDados.COR_NOME,
+		item.nome,
+		item.descricao,
+	]
 
 
 func criar_linha(texto: String) -> Button:
@@ -87,7 +100,7 @@ func criar_linha(texto: String) -> Button:
 	botao.text = texto
 	botao.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	botao.theme_type_variation = &"ItemLista"
-	botao.mouse_entered.connect(botao.grab_focus)
+	botao.mouse_entered.connect(Controles.focar_por_mouse.bind(botao))
 	return botao
 
 
@@ -98,11 +111,14 @@ func rotulo_vazio(texto: String) -> Label:
 	return rotulo
 
 
+func limpar_detalhe() -> void:
+	detalhe.text = TEXTO_VAZIO % TextoDados.COR_ROTULO
+
+
 func trocou_aba(_indice: int) -> void:
-	detalhe.text = ""
+	limpar_detalhe()
 
 
-## LB / RB (ou Q / E) trocam entre Flores e Itens-chave
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
@@ -114,13 +130,22 @@ func _unhandled_input(event: InputEvent) -> void:
 	if direcao == 0:
 		return
 	get_viewport().set_input_as_handled()
-	var tinha_foco_na_lista := is_ancestor_of(get_viewport().gui_get_focus_owner()) if get_viewport().gui_get_focus_owner() else false
+	var foco := get_viewport().gui_get_focus_owner()
+	var foco_aqui := foco == null or is_ancestor_of(foco)
 	abas.current_tab = wrapi(abas.current_tab + direcao, 0, abas.get_tab_count())
-	if tinha_foco_na_lista:
-		var lista := lista_flores if abas.current_tab == 0 else lista_itens
-		var primeiro := MenuLateral.primeiro_focavel(lista)
-		if primeiro != null:
-			primeiro.grab_focus()
+	if foco_aqui:
+		focar_lista_atual()
+
+
+func focar_lista_atual() -> void:
+	var lista := lista_flores if abas.current_tab == 0 else lista_itens
+	var primeiro := MenuLateral.primeiro_focavel(lista)
+	if primeiro != null:
+		primeiro.grab_focus()
+	else:
+		var foco := get_viewport().gui_get_focus_owner()
+		if foco != null:
+			foco.release_focus()
 
 
 func limpar(container: Container) -> void:

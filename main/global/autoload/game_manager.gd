@@ -63,7 +63,7 @@ func comecar_batalha(dado: DadoBatalha):
 
 	batalha = criar_batalha(dado)
 
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Controles.liberar_mouse()
 	batalha_iniciou.emit(dado)
 
 	await Transicoes.clarear()
@@ -99,7 +99,7 @@ func reiniciar_batalha() -> void:
 	batalha.queue_free()
 	batalha = criar_batalha(dado_atual)
 
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Controles.liberar_mouse()
 	await Transicoes.clarear()
 	transicao_comeco_batalha = false
 

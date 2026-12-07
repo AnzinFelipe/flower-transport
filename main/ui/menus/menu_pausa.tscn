@@ -34,8 +34,9 @@ grow_vertical = 2
 texture = SubResource("GradientTexture2D_g4v7s")
 expand_mode = 1
 
-[node name="Dica" type="Label" parent="Control"]
+[node name="Dica" type="Label" parent="Control" unique_id=817256809]
 unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.7)
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -46,7 +47,6 @@ offset_right = 600.0
 offset_bottom = -28.0
 grow_vertical = 0
 theme_type_variation = &"TextoPainel"
-modulate = Color(1, 1, 1, 0.7)
 
 [node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=29613922]
 layout_mode = 1
@@ -105,7 +105,7 @@ custom_minimum_size = Vector2(1040, 620)
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="Inventario" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel" unique_id=137449499]
+[node name="Inventario" type="HBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel" unique_id=1097771084]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(440, 0)
 layout_mode = 2
@@ -114,6 +114,7 @@ script = ExtResource("3_jv6en")
 [node name="AbasInventario" type="TabContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Inventario" unique_id=593781891]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 current_tab = 0
 
 [node name="Flores" type="ScrollContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Inventario/AbasInventario" unique_id=1937960299]
@@ -141,12 +142,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="DetalheInventario" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Inventario" unique_id=2140435701]
+[node name="DetalheInventario" type="RichTextLabel" parent="Control/MarginContainer/HBoxContainer/Painel/Inventario" unique_id=1130221005]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 110)
+custom_minimum_size = Vector2(380, 0)
 layout_mode = 2
-theme_type_variation = &"TextoPainel"
-autowrap_mode = 3
+bbcode_enabled = true
+scroll_active = false
 
 [node name="Missao" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel" unique_id=824632102]
 unique_name_in_owner = true
@@ -202,10 +203,12 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"TituloPainel"
 
-[node name="Stats" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe" unique_id=870119704]
+[node name="Stats" type="RichTextLabel" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe" unique_id=730416013]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"TextoPainel"
+bbcode_enabled = true
+fit_content = true
 
 [node name="PaginaSlots" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe" unique_id=543032495]
 unique_name_in_owner = true
@@ -216,6 +219,14 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
+columns = 2
+
+[node name="AtaquesPadrao" type="Label" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe/PaginaSlots" unique_id=1009851298]
+layout_mode = 2
+
+[node name="Ataques" type="GridContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe/PaginaSlots" unique_id=605520585]
+unique_name_in_owner = true
+layout_mode = 2
 columns = 2
 
 [node name="PaginaOpcoes" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/Painel/Equipe/Detalhe" unique_id=372059957]

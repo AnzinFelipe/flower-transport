@@ -3,7 +3,9 @@ extends HBoxContainer
 
 @onready var membros: VBoxContainer = %Membros
 @onready var nome_unidade: Label = %Nome
-@onready var stats: Label = %Stats
+@onready var stats: RichTextLabel = %Stats
+@onready var ataques: GridContainer = %Ataques
+@onready var detalhe: Control = %Detalhe
 @onready var pagina_slots: VBoxContainer = %PaginaSlots
 @onready var slots_container: GridContainer = %Slots
 @onready var pagina_opcoes: VBoxContainer = %PaginaOpcoes
@@ -20,6 +22,41 @@ var botoes_slots: Array[Button] = []
 
 func _ready() -> void:
 	botao_voltar.pressed.connect(voltar_para_slots)
+	montar_secoes()
+
+
+func montar_secoes() -> void:
+	if ataques.get_parent() != pagina_slots:
+		ataques.reparent(pagina_slots)
+	var ordem: Array[Control] = [
+		criar_secao("Ataques padrão"),
+		ataques,
+		criar_secao("Flores equipadas"),
+		slots_container,
+	]
+	for no in ordem:
+		if no.get_parent() == null:
+			pagina_slots.add_child(no)
+		pagina_slots.move_child(no, -1)
+	titulo_opcoes.theme_type_variation = &"TituloPainel"
+	titulo_opcoes.add_theme_font_size_override("font_size", 22)
+
+
+func criar_secao(texto: String) -> HBoxContainer:
+	var linha := HBoxContainer.new()
+	linha.custom_minimum_size.y = 40
+	linha.add_theme_constant_override("separation", 12)
+	var titulo := Label.new()
+	titulo.text = texto
+	titulo.theme_type_variation = &"TituloPainel"
+	titulo.add_theme_font_size_override("font_size", 22)
+	titulo.size_flags_vertical = Control.SIZE_SHRINK_END
+	var separador := HSeparator.new()
+	separador.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	separador.size_flags_vertical = Control.SIZE_SHRINK_END
+	linha.add_child(titulo)
+	linha.add_child(separador)
+	return linha
 
 
 func atualizar() -> void:
@@ -30,6 +67,7 @@ func atualizar() -> void:
 		nome_unidade.text = "Nenhum membro na equipe."
 		stats.text = ""
 		limpar(slots_container)
+		limpar(ataques)
 		return
 
 	for unidade in GameManager.equipe:
@@ -39,7 +77,7 @@ func atualizar() -> void:
 		botao.theme_type_variation = &"ItemLista"
 		botao.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		botao.button_group = grupo_membros
-		botao.pressed.connect(selecionar.bind(unidade))
+		botao.pressed.connect(escolher_membro.bind(unidade))
 		botao.mouse_entered.connect(focar_com_mouse.bind(botao))
 		membros.add_child(botao)
 
@@ -57,13 +95,27 @@ func selecionar(unidade: DadoUnidade) -> void:
 	(membros.get_child(indice) as Button).set_pressed_no_signal(true)
 
 	nome_unidade.text = unidade.nome
-	stats.text = "Vida %d    Ataque %d    Defesa %d    Flora %d" % [
+	stats.text = "%s\nVida %d    Ataque %d    Defesa %d    Flora %d" % [
+		TextoDados.elementos_unidade(unidade),
 		unidade.vida,
 		unidade.ataque,
 		unidade.defesa,
 		unidade.flora,
 	]
 	reconstruir_slots()
+	reconstruir_ataques()
+
+
+func escolher_membro(unidade: DadoUnidade) -> void:
+	selecionar(unidade)
+	if not Controles.ultimo_foi_mouse and not botoes_slots.is_empty():
+		botoes_slots[0].grab_focus()
+
+
+func focar_membro_atual() -> void:
+	var indice := GameManager.equipe.find(unidade_atual)
+	if indice >= 0 and indice < membros.get_child_count():
+		(membros.get_child(indice) as Control).grab_focus()
 
 
 func reconstruir_slots() -> void:
@@ -84,6 +136,36 @@ func reconstruir_slots() -> void:
 		botoes_slots.append(botao)
 
 
+func reconstruir_ataques() -> void:
+	limpar(ataques)
+	if unidade_atual.ataques_padroes.is_empty():
+		var aviso := Label.new()
+		aviso.text = "Nenhum ataque padrão."
+		aviso.theme_type_variation = &"TextoPainel"
+		ataques.add_child(aviso)
+		return
+	for ataque in unidade_atual.ataques_padroes:
+		if ataque != null:
+			var cartao := criar_cartao(TextoDados.golpe_cartao(ataque))
+			cartao.tooltip_text = ataque.descricao
+			ataques.add_child(cartao)
+
+
+func criar_cartao(bbcode: String) -> PanelContainer:
+	var cartao := PanelContainer.new()
+	cartao.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cartao.add_theme_stylebox_override("panel", TextoDados.fundo_cartao(12.0))
+
+	var texto := RichTextLabel.new()
+	texto.bbcode_enabled = true
+	texto.fit_content = true
+	texto.scroll_active = false
+	texto.text = bbcode
+	texto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cartao.add_child(texto)
+	return cartao
+
+
 func texto_slot(indice: int, flor: DadoFlor) -> String:
 	return "%d   %s" % [indice + 1, flor.nome if flor != null else "— vazio —"]
 
@@ -100,7 +182,7 @@ func escolher_slot(indice: int) -> void:
 func reconstruir_opcoes() -> void:
 	limpar(opcoes)
 	var slots = GameManager.slots_do_membro(unidade_atual)
-	titulo_opcoes.text = "Flores para o espaço %d:" % (slot_atual + 1)
+	titulo_opcoes.text = "Escolha uma flor para o espaço %d" % (slot_atual + 1)
 
 	if slots[slot_atual] != null:
 		var esvaziar := Button.new()
@@ -119,19 +201,14 @@ func reconstruir_opcoes() -> void:
 		opcoes.add_child(aviso)
 
 	for flor in disponiveis:
-		var total: int = GameManager.flores[flor]
-		var livres = GameManager.quantidade_livre(flor)
+		var livres: int = GameManager.quantidade_livre(flor)
 		var botao := Button.new()
 		botao.theme_type_variation = &"ItemLista"
 		botao.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		botao.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		botao.text = "%s   ·   dano %d   ·   custo %d   ·   livres %d/%d" % [
-			flor.nome,
-			flor.dano,
-			flor.custo_flora,
-			livres,
-			total,
-		]
+		botao.text = TextoDados.flor_opcao(flor, livres)
+		botao.tooltip_text = flor.descricao
+		botao.icon = TextoDados.icone_elemento(flor.elemento)
 		if flor == slots[slot_atual]:
 			botao.text += "   [neste espaço]"
 			botao.disabled = true
@@ -178,14 +255,28 @@ func voltar_para_slots() -> void:
 	botoes_slots[slot_atual].grab_focus()
 
 
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree():
+		return
+	if not MenuLateral.prender_foco(membros, event, true):
+		MenuLateral.prender_foco(detalhe, event)
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if escolhendo and is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
+	if not is_visible_in_tree() or not event.is_action_pressed("ui_cancel"):
+		return
+	var foco := get_viewport().gui_get_focus_owner()
+	if escolhendo:
 		voltar_para_slots()
-		get_viewport().set_input_as_handled()
+	elif foco != null and pagina_slots.is_ancestor_of(foco):
+		focar_membro_atual()
+	else:
+		return
+	get_viewport().set_input_as_handled()
 
 
 func focar_com_mouse(botao: Control) -> void:
-	botao.grab_focus()
+	Controles.focar_por_mouse(botao)
 
 
 func limpar(container: Container) -> void:

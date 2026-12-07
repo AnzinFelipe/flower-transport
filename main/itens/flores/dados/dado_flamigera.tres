@@ -8,4 +8,5 @@ nome = "Flamígera"
 dano = 5
 custo_flora = 4
 elemento = 1
+descricao = "Uma flor que gera um lança-chamas"
 metadata/_custom_type_script = "uid://dqinpie0uwric"

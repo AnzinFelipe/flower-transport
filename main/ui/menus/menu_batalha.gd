@@ -1,5 +1,4 @@
 extends MenuLateral
-## Menu aberto durante a batalha 2D. Navegação/controle ficam em MenuLateral.
 
 @onready var batalha: Batalha2D = get_parent()
 
