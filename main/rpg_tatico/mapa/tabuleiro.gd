@@ -34,28 +34,17 @@ const CELULA_INVALIDA := Vector2i(-1, -1)
 
 @export var altura_grid := 0.02 # um pouco acima do chão para não piscar (z-fighting)
 
-var celula_mouse := CELULA_INVALIDA
-
 @onready var celulas: MultiMeshInstance3D = $Celulas
-@onready var cursor: MeshInstance3D = $Cursor
-
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_reconstruir()
-	cursor.visible = false
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Engine.is_editor_hint():
-		return
-	var nova := celula_sob_mouse()
-	if nova != celula_mouse:
-		celula_mouse = nova
-		cursor.visible = esta_dentro(nova)
-		if cursor.visible:
-			cursor.position = celula_para_local(nova) + Vector3.UP * 0.01
+	pass
+
+#--- Conversões ---------
 
 func esta_dentro(celula: Vector2i) -> bool:
 	return celula.x >= 0 and celula.y >= 0 and celula.x < colunas and celula.y < linhas
@@ -88,6 +77,24 @@ func celula_sob_mouse() -> Vector2i:
 	if ponto == null:
 		return CELULA_INVALIDA
 	return mundo_para_celula(ponto)
+
+## Converte uma direção da TELA (W = (0,-1), D = (1,0)...) em um passo na GRADE,
+## levando em conta para onde a câmera está olhando.
+func direcao_da_tela(entrada: Vector2i) -> Vector2i:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or entrada == Vector2i.ZERO:
+		return entrada
+	var direita := camera.global_basis.x
+	var frente := -camera.global_basis.z # "para dentro da tela" = cima da tela no chão
+	var mundo := direita * entrada.x - frente * entrada.y
+	var local := global_basis.inverse() * mundo
+	# Ignora a altura e gira um tiquinho para desempatar quando a câmera está a 45° exatos.
+	var plano := Vector2(local.x, local.z).rotated(0.01)
+	if absf(plano.x) > absf(plano.y):
+		return Vector2i(int(signf(plano.x)), 0)
+	return Vector2i(0, int(signf(plano.y)))
+
+#--- Visual -----------
 
 func _reconstruir() -> void:
 	if not is_node_ready():
