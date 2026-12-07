@@ -1,10 +1,16 @@
 extends Node
 
-signal inventario_mudou # para o inventário depois
+signal inventario_mudou
 signal batalha_iniciou(dado: DadoBatalha)
 signal batalha_terminou(resultado: ResultadoBatalha)
 signal missao_mudou(missao: DadoMissao)
 signal equipe_mudou
+
+enum EstadoMissao {
+	NAO_INICIADA,
+	ATIVA,
+	CONCLUIDA,
+}
 
 const CENA_BATALHA_2D: PackedScene = preload("res://main/rpg_tatico/batalhas/batalha_2d.tscn")
 
@@ -20,6 +26,8 @@ var dado_atual: DadoBatalha
 var transicao_comeco_batalha := false
 var transicao_fim_batalha := false
 var missao_atual: DadoMissao
+var estado_missoes: Dictionary = { }
+var conversas: Dictionary = { } # pro jogo lembrar se já conversou ou não com o npc
 
 
 func _ready() -> void:
@@ -199,6 +207,14 @@ func tem_item_chave(id: StringName) -> bool:
 	return false
 
 
+func remover_item_chave(id: StringName) -> void:
+	for i in itens_chave.size():
+		if itens_chave[i].id == id:
+			itens_chave.remove_at(i)
+			inventario_mudou.emit()
+			return
+
+
 func suspender(
 	no: Node,
 	suspenso: bool,
@@ -220,6 +236,49 @@ func definir_missao(missao: DadoMissao) -> void:
 
 func tirar_missao() -> void:
 	definir_missao(null)
+
+
+func estado_missao(id: StringName) -> EstadoMissao:
+	return estado_missoes.get(id, EstadoMissao.NAO_INICIADA)
+
+
+func missao_ativa(id: StringName) -> bool:
+	return estado_missao(id) == EstadoMissao.ATIVA
+
+
+func missao_concluida(id: StringName) -> bool:
+	return estado_missao(id) == EstadoMissao.CONCLUIDA
+
+
+func aceitar_missao(missao: DadoMissao) -> void:
+	if missao == null or estado_missao(missao.id) != EstadoMissao.NAO_INICIADA:
+		return
+	estado_missoes[missao.id] = EstadoMissao.ATIVA
+	definir_missao(missao)
+
+
+func pode_concluir(missao: DadoMissao) -> bool:
+	if missao == null or not missao_ativa(missao.id):
+		return false
+	return missao.item_necessario == null or tem_item_chave(missao.item_necessario.id)
+
+
+func concluir_missao(missao: DadoMissao) -> void:
+	if not pode_concluir(missao):
+		return
+	if missao.item_necessario != null:
+		remover_item_chave(missao.item_necessario.id)
+	estado_missoes[missao.id] = EstadoMissao.CONCLUIDA
+	if missao_atual == missao:
+		tirar_missao()
+
+
+func ja_conversou(id_npc: StringName) -> bool:
+	return conversas.get(id_npc, false)
+
+
+func marcar_conversa(id_npc: StringName) -> void:
+	conversas[id_npc] = true
 
 
 func pode_pausar() -> bool:

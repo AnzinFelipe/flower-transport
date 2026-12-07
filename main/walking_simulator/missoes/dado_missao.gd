@@ -5,3 +5,4 @@ extends Resource
 @export var titulo: String = "Missão padrão"
 @export_multiline var descricao: String = ""
 @export var objetivo: String = ""
+@export var item_necessario: DadoItemChave

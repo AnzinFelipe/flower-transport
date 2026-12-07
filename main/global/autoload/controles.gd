@@ -26,7 +26,7 @@ var _ignorar_mouse_ate := 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	usando_controle = not Input.get_connected_joypads().is_empty()
+	usando_controle = false
 
 
 func liberar_mouse() -> void:
@@ -42,7 +42,7 @@ func mandar_cursor_pro_canto() -> void:
 		return
 	_ignorar_mouse_ate = Time.get_ticks_msec() + IGNORAR_MOUSE_MS
 	var viewport := get_viewport()
-	viewport.warp_mouse(viewport.get_visible_rect().size - Vector2(2, 2))
+	viewport.warp_mouse(viewport.get_visible_rect().size - Vector2(24, 24))
 
 
 func _process(_delta: float) -> void:

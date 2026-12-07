@@ -1,6 +1,8 @@
 class_name Npc
 extends StaticBody3D
 
+@export var id: StringName
+
 @export var dialogo: DialogueResource
 @export var inicio_dialogo: String = "start"
 @export var missao: DadoMissao
@@ -35,13 +37,32 @@ func iniciar_dialogo() -> void:
 		texto.visible = player_no_alcance
 
 
+func primeira_conversa() -> bool:
+	return not GameManager.ja_conversou(id)
+
+
+func marcar_conversa() -> void:
+	GameManager.marcar_conversa(id)
+
+
+func missao_ativa() -> bool:
+	return missao != null and GameManager.missao_ativa(missao.id)
+
+
+func missao_concluida() -> bool:
+	return missao != null and GameManager.missao_concluida(missao.id)
+
+
+func pode_entregar() -> bool:
+	return GameManager.pode_concluir(missao)
+
+
 func aceitar_missao() -> void:
-	GameManager.definir_missao(missao)
+	GameManager.aceitar_missao(missao)
 
 
 func concluir_missao() -> void:
-	if GameManager.missao_atual == missao:
-		GameManager.tirar_missao()
+	GameManager.concluir_missao(missao)
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:

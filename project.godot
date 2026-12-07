@@ -149,7 +149,7 @@ aba_proxima={
 
 [internationalization]
 
-locale/translations_pot_files=PackedStringArray("res://main/dialogos/npc_teste.dialogue")
+locale/translations_pot_files=PackedStringArray("res://main/dialogos/npc_teste.dialogue", "res://main/dialogos/resgate_tulipa.dialogue")
 
 [physics]
 
