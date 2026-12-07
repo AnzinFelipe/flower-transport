@@ -40,9 +40,15 @@ const CELULA_INVALIDA := Vector2i(-1, -1)
 func _ready() -> void:
 	_reconstruir()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _notification(what: int) -> void:
+	if not is_node_ready():
+		return
+	if what == NOTIFICATION_EDITOR_PRE_SAVE:
+		# A grade é gerada por código: não precisa (nem deve) ir para o .tscn.
+		celulas.multimesh = null
+		celulas.material_override = null
+	elif what == NOTIFICATION_EDITOR_POST_SAVE:
+		_reconstruir()
 
 #--- Conversões ---------
 
@@ -126,3 +132,31 @@ func _criar_material() -> StandardMaterial3D:
 	mat.vertex_color_use_as_albedo = true # usa a cor de cada instância
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	return mat
+
+#--- Marcadores ---------
+
+## Todos os marcadores de um lado, incluindo os que estão dentro de pastas.
+func marcadores_unidade(lado: MarcadorUnidade.Lado) -> Array[MarcadorUnidade]:
+	var lista: Array[MarcadorUnidade] = []
+	for no in find_children("*", "", true, false):
+		if no is MarcadorUnidade and no.lado == lado:
+			lista.append(no)
+	return lista
+
+## Triângulo amarelo no editor se dois marcadores dividirem uma casa
+## ou se dois aliados usarem o mesmo membro da equipe.
+func _get_configuration_warnings() -> PackedStringArray:
+	var avisos: PackedStringArray = []
+	var casas := {}
+	var membros := {}
+	for no in find_children("*", "", true, false):
+		if not no is MarcadorUnidade:
+			continue
+		if casas.has(no.celula):
+			avisos.append("%s e %s estão na mesma casa %s." % [casas[no.celula].name, no.name, no.celula])
+		casas[no.celula] = no
+		if no.lado == MarcadorUnidade.Lado.ALIADO:
+			if membros.has(no.indice_equipe):
+				avisos.append("%s e %s usam o mesmo membro da equipe (%d)." % [membros[no.indice_equipe].name, no.name, no.indice_equipe])
+			membros[no.indice_equipe] = no
+	return avisos
