@@ -2,9 +2,29 @@
 
 [ext_resource type="Script" uid="uid://c1el1uuni2g0w" path="res://main/rpg_tatico/batalhas/batalha_2d.gd" id="1_7ub3w"]
 [ext_resource type="PackedScene" uid="uid://cmdo1qe1tieie" path="res://main/ui/menus/menu_batalha.tscn" id="2_bj6ap"]
+[ext_resource type="PackedScene" uid="uid://djle5khqofiob" path="res://main/rpg_tatico/mapa/mapa_batalha.tscn" id="2_wc3er"]
 
 [node name="Batalha2D" type="Node2D" unique_id=1503658999]
 script = ExtResource("1_7ub3w")
+
+[node name="Fundo3d" type="CanvasLayer" parent="." unique_id=2044484402]
+layer = -1
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Fundo3d" unique_id=2002762566]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 4
+
+[node name="SubViewport" type="SubViewport" parent="Fundo3d/SubViewportContainer" unique_id=847025377]
+own_world_3d = true
+size = Vector2i(480, 270)
+
+[node name="MapaBatalha" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=70640882 instance=ExtResource("2_wc3er")]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=255862631]
 
