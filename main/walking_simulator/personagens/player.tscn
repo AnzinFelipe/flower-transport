@@ -30,6 +30,7 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7940953, 4.829629)
 top_level = true
 script = ExtResource("2_4ddmj")
+priority = 5
 follow_mode = 6
 follow_target = NodePath("../Pivo")
 tween_resource = SubResource("Resource_pu4q6")

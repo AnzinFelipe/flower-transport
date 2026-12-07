@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DadoFlor" format=3 uid="uid://b7heka3lfucbs"]
+
+[ext_resource type="Script" uid="uid://dqinpie0uwric" path="res://main/itens/flores/dado_flor.gd" id="1_80a02"]
+
+[resource]
+script = ExtResource("1_80a02")
+nome = "Escudeira"
+alvo = 1
+elemento = 6
+metadata/_custom_type_script = "uid://dqinpie0uwric"

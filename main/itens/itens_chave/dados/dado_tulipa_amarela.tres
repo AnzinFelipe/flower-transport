@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DadoItemChave" format=3 uid="uid://rwiss5qmhj00"]
+
+[ext_resource type="Script" uid="uid://b0v04ljm2ubsl" path="res://main/itens/itens_chave/dado_item_chave.gd" id="1_q1182"]
+
+[resource]
+script = ExtResource("1_q1182")
+id = &"tulipa"
+nome = "Tulipa Amarela"
+descricao = "Um presente para Magnólia de sua amada mãe"
+metadata/_custom_type_script = "uid://b0v04ljm2ubsl"

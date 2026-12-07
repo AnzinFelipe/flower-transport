@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DadoAtaque" format=3 uid="uid://blkfsye1ypyke"]
+
+[ext_resource type="Script" uid="uid://qxgtx356bb8g" path="res://main/rpg_tatico/ataques/dado_ataque.gd" id="1_8bfm5"]
+
+[resource]
+script = ExtResource("1_8bfm5")
+nome = "Mergulho noturno"
+elemento = 8
+descricao = "Mergulha em direção ao seu alvo penetrando a noite"
+metadata/_custom_type_script = "uid://qxgtx356bb8g"

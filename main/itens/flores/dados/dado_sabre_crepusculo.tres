@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DadoFlor" format=3 uid="uid://hgtbg8e1vegs"]
+
+[ext_resource type="Script" uid="uid://dqinpie0uwric" path="res://main/itens/flores/dado_flor.gd" id="1_pxe0m"]
+
+[resource]
+script = ExtResource("1_pxe0m")
+nome = "Sabre-do-crepúsculo"
+elemento = 6
+descricao = "Flor com formato de lâmina em cor do crepúsculo. Sabres temporários são criados com o seu poder"
+metadata/_custom_type_script = "uid://dqinpie0uwric"

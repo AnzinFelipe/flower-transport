@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DadoFlor" format=3 uid="uid://cp5p18crxrpfg"]
+
+[ext_resource type="Script" uid="uid://dqinpie0uwric" path="res://main/itens/flores/dado_flor.gd" id="1_56n25"]
+
+[resource]
+script = ExtResource("1_56n25")
+nome = "Flor-de-lótus"
+elemento = 2
+descricao = "Flor cheirosa que repele a água. Faz bolhas de água voarem até o inimigo"
+metadata/_custom_type_script = "uid://dqinpie0uwric"

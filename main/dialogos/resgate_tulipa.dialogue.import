@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dwge3k7grlyma"
+path="res://.godot/imported/resgate_tulipa.dialogue-5b0c3670ceb8cb7d95d78ccd0c6b2490.tres"
+
+[deps]
+
+source_file="res://main/dialogos/resgate_tulipa.dialogue"
+dest_files=["res://.godot/imported/resgate_tulipa.dialogue-5b0c3670ceb8cb7d95d78ccd0c6b2490.tres"]
+
+[params]
+
+defaults=true

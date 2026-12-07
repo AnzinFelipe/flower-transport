@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DadoAtaque" format=3 uid="uid://ddlh5pw6oa8bu"]
+
+[ext_resource type="Script" uid="uid://qxgtx356bb8g" path="res://main/rpg_tatico/ataques/dado_ataque.gd" id="1_ylyxq"]
+
+[resource]
+script = ExtResource("1_ylyxq")
+nome = "Arranhar"
+descricao = "Usa suas unhas par arranhar o inimigo"
+metadata/_custom_type_script = "uid://qxgtx356bb8g"
