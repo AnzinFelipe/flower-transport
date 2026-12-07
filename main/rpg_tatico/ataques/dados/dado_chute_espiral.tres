@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DadoAtaque" format=3 uid="uid://wuhtky53y5l5"]
+
+[ext_resource type="Script" uid="uid://qxgtx356bb8g" path="res://main/rpg_tatico/ataques/dado_ataque.gd" id="1_2lhv2"]
+
+[resource]
+script = ExtResource("1_2lhv2")
+nome = "Chute em espiral"
+elemento = 8
+metadata/_custom_type_script = "uid://qxgtx356bb8g"

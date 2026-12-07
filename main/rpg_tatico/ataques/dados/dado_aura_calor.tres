@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DadoAtaque" format=3 uid="uid://cmn11ein4bvr1"]
+
+[ext_resource type="Script" uid="uid://qxgtx356bb8g" path="res://main/rpg_tatico/ataques/dado_ataque.gd" id="1_64pnc"]
+
+[resource]
+script = ExtResource("1_64pnc")
+nome = "Aura de calor"
+alvo = 2
+elemento = 1
+metadata/_custom_type_script = "uid://qxgtx356bb8g"

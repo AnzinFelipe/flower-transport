@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DadoFlor" format=3 uid="uid://ds2d01v82q7hr"]
+
+[ext_resource type="Script" uid="uid://dqinpie0uwric" path="res://main/itens/flores/dado_flor.gd" id="1_wqdlh"]
+
+[resource]
+script = ExtResource("1_wqdlh")
+nome = "Epilóbio"
+elemento = 1
+metadata/_custom_type_script = "uid://dqinpie0uwric"

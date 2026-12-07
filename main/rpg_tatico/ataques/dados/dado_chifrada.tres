@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DadoAtaque" format=3 uid="uid://br5kgifn17308"]
+
+[ext_resource type="Script" uid="uid://qxgtx356bb8g" path="res://main/rpg_tatico/ataques/dado_ataque.gd" id="1_yh3ya"]
+
+[resource]
+script = ExtResource("1_yh3ya")
+nome = "Chifrada"
+elemento = 8
+metadata/_custom_type_script = "uid://qxgtx356bb8g"

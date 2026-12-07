@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DadoFlor" format=3 uid="uid://cp0paipnhcx"]
+
+[ext_resource type="Script" uid="uid://dqinpie0uwric" path="res://main/itens/flores/dado_flor.gd" id="1_rmpbk"]
+
+[resource]
+script = ExtResource("1_rmpbk")
+nome = "Coração-sangrento"
+alvo = 1
+metadata/_custom_type_script = "uid://dqinpie0uwric"

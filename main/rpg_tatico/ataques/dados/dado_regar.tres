@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DadoAtaque" format=3 uid="uid://dijigpeh6vii2"]
+
+[ext_resource type="Script" uid="uid://qxgtx356bb8g" path="res://main/rpg_tatico/ataques/dado_ataque.gd" id="1_plej5"]
+
+[resource]
+script = ExtResource("1_plej5")
+nome = "Regar"
+alvo = 2
+elemento = 2
+metadata/_custom_type_script = "uid://qxgtx356bb8g"

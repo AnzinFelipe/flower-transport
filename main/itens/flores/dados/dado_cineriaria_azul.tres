@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DadoFlor" format=3 uid="uid://chv57orts6h2a"]
+
+[ext_resource type="Script" uid="uid://dqinpie0uwric" path="res://main/itens/flores/dado_flor.gd" id="1_u0mcu"]
+
+[resource]
+script = ExtResource("1_u0mcu")
+nome = "Cinerária azul"
+elemento = 3
+metadata/_custom_type_script = "uid://dqinpie0uwric"
