@@ -9,11 +9,29 @@ radius = 2.0
 albedo_color = Color(0.8901961, 0.9607843, 0.14509805, 1)
 emission_enabled = true
 emission = Color(0.9647059, 0.96862745, 0.4627451, 1)
-emission_energy_multiplier = 4.0
+emission_energy_multiplier = 8.0
 
 [sub_resource type="SphereMesh" id="SphereMesh_yf5fn"]
-radius = 0.2
-height = 0.4
+radius = 0.06
+height = 0.12
+
+[sub_resource type="Gradient" id="Gradient_wsfrj"]
+colors = PackedColorArray(1, 0.8862745, 0.47843137, 1, 1, 0.8862745, 0.47843137, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g4v7s"]
+gradient = SubResource("Gradient_wsfrj")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_djiym"]
+colors = PackedColorArray(0.96141595, 0.87878793, 2.3102762e-06, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wsfrj"]
+gradient = SubResource("Gradient_djiym")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="Batalha3D" type="Area3D" unique_id=495070088]
 script = ExtResource("1_wsfrj")
@@ -22,19 +40,31 @@ script = ExtResource("1_wsfrj")
 shape = SubResource("CylinderShape3D_g4v7s")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1540514215]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54231715, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 material_override = SubResource("StandardMaterial3D_wsfrj")
 mesh = SubResource("SphereMesh_yf5fn")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="MeshInstance3D" unique_id=1940112337]
+[node name="Luz" type="OmniLight3D" parent="." unique_id=1940112337]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 light_color = Color(0.9647059, 0.96862745, 0.4627451, 1)
+light_energy = 1.5
+omni_range = 3.5
+omni_attenuation = 1.5
 
 [node name="Texto" type="Label3D" parent="." unique_id=1912994389]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 visible = false
 billboard = 1
 text = "Aperte E para entrar na batalha"
+
+[node name="Decal" type="Decal" parent="." unique_id=1126762296]
+size = Vector3(1.2, 1, 1.2)
+texture_albedo = SubResource("GradientTexture2D_g4v7s")
+texture_emission = SubResource("GradientTexture2D_wsfrj")
+emission_energy = 1.2
+modulate = Color(1, 1, 0, 1)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

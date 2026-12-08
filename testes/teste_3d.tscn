@@ -23,6 +23,10 @@ sky_material = SubResource("ProceduralSkyMaterial_d0u6y")
 [sub_resource type="Environment" id="Environment_yf5fn"]
 background_mode = 2
 sky = SubResource("Sky_57qmd")
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.05
+glow_blend_mode = 0
 
 [node name="Teste3D" type="Node3D" unique_id=1545187727]
 
@@ -36,7 +40,7 @@ dialogo = ExtResource("5_jha4w")
 missao = ExtResource("6_db0x1")
 
 [node name="Batalha3D" parent="." unique_id=495070088 instance=ExtResource("2_plmce")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2500001, -6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
 batalha = ExtResource("3_2cga1")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1007735069]
