@@ -18,13 +18,18 @@ albedo_color = Color(0.5847179, 0.8548469, 1, 0.6)
 material = SubResource("StandardMaterial3D_vkdpk")
 size = Vector2(0.8, 0.8)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xhcx7"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_petmw"]
 transparency = 1
 shading_mode = 0
 albedo_color = Color(0.3, 0.6, 1, 0.7)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_xhcx7"]
 size = Vector2(0.8, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xhcx7"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.3, 0.6, 1, 0.7)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vw07x"]
 transparency = 1
@@ -39,17 +44,12 @@ albedo_color = Color(0.3, 0.6, 1, 0.7)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1vjak"]
 transparency = 1
 shading_mode = 0
-albedo_color = Color(0.3, 0.6, 1, 0.7)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nhtex"]
-transparency = 1
-shading_mode = 0
 albedo_color = Color(1, 0.3, 0.3, 0.7)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_03pfu"]
 size = Vector2(0.8, 0.8)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_03pfu"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nhtex"]
 transparency = 1
 shading_mode = 0
 albedo_color = Color(0.4, 0.4, 0.4, 0.8)
@@ -57,7 +57,7 @@ albedo_color = Color(0.4, 0.4, 0.4, 0.8)
 [sub_resource type="PlaneMesh" id="PlaneMesh_ax8iy"]
 size = Vector2(0.8, 0.8)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq1iv"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_03pfu"]
 transparency = 1
 shading_mode = 0
 albedo_color = Color(0.4, 0.4, 0.4, 0.8)
@@ -94,7 +94,7 @@ celula = Vector2i(4, 2)
 
 [node name="Narciso" type="MeshInstance3D" parent="Tabuleiro/Aliados" unique_id=712438997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.024999999, 0.5)
-material_override = SubResource("StandardMaterial3D_xhcx7")
+material_override = SubResource("StandardMaterial3D_petmw")
 mesh = SubResource("PlaneMesh_xhcx7")
 script = ExtResource("3_7xwyq")
 visivel_no_jogo = true
@@ -102,7 +102,7 @@ metadata/_custom_type_script = "uid://d7vcb44r4jsp"
 
 [node name="Edoras" type="MeshInstance3D" parent="Tabuleiro/Aliados" unique_id=19598676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.024999999, 0.5)
-material_override = SubResource("StandardMaterial3D_vw07x")
+material_override = SubResource("StandardMaterial3D_xhcx7")
 mesh = SubResource("PlaneMesh_xhcx7")
 script = ExtResource("3_7xwyq")
 indice_equipe = 1
@@ -112,7 +112,7 @@ metadata/_custom_type_script = "uid://d7vcb44r4jsp"
 
 [node name="Lumenil" type="MeshInstance3D" parent="Tabuleiro/Aliados" unique_id=440020011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.024999999, 0.5)
-material_override = SubResource("StandardMaterial3D_uvyyn")
+material_override = SubResource("StandardMaterial3D_vw07x")
 mesh = SubResource("PlaneMesh_xhcx7")
 script = ExtResource("3_7xwyq")
 indice_equipe = 2
@@ -122,7 +122,7 @@ metadata/_custom_type_script = "uid://d7vcb44r4jsp"
 
 [node name="Roderick" type="MeshInstance3D" parent="Tabuleiro/Aliados" unique_id=1800849340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.024999999, 0.5)
-material_override = SubResource("StandardMaterial3D_1vjak")
+material_override = SubResource("StandardMaterial3D_uvyyn")
 mesh = SubResource("PlaneMesh_xhcx7")
 script = ExtResource("3_7xwyq")
 indice_equipe = 3
@@ -134,7 +134,7 @@ metadata/_custom_type_script = "uid://d7vcb44r4jsp"
 
 [node name="InimigoTeste" type="MeshInstance3D" parent="Tabuleiro/Inimigos" unique_id=1004065353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.024999999, 2.5)
-material_override = SubResource("StandardMaterial3D_nhtex")
+material_override = SubResource("StandardMaterial3D_1vjak")
 mesh = SubResource("PlaneMesh_03pfu")
 script = ExtResource("3_7xwyq")
 lado = 1
@@ -147,7 +147,7 @@ metadata/_custom_type_script = "uid://d7vcb44r4jsp"
 
 [node name="Parede" type="MeshInstance3D" parent="Tabuleiro/Obstaculos" unique_id=1786287369]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.024999999, 2.5)
-material_override = SubResource("StandardMaterial3D_03pfu")
+material_override = SubResource("StandardMaterial3D_nhtex")
 mesh = SubResource("PlaneMesh_ax8iy")
 script = ExtResource("6_petmw")
 celula = Vector2i(2, 2)
@@ -155,7 +155,7 @@ metadata/_custom_type_script = "uid://bbsh16mu13ou1"
 
 [node name="Parede2" type="MeshInstance3D" parent="Tabuleiro/Obstaculos" unique_id=319612407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.024999999, 2.5)
-material_override = SubResource("StandardMaterial3D_pq1iv")
+material_override = SubResource("StandardMaterial3D_03pfu")
 mesh = SubResource("PlaneMesh_ax8iy")
 script = ExtResource("6_petmw")
 celula = Vector2i(3, 2)
