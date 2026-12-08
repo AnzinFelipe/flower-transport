@@ -14,6 +14,12 @@ var celula := Vector2i.ZERO
 var _entrada_anterior := Vector2i.ZERO
 var _tempo_repeticao := 0.0
 
+var ativo := true:
+	set(valor):
+		ativo = valor
+		set_process(valor) # desligado = não lê mais o teclado
+		_entrada_anterior = Vector2i.ZERO
+
 @onready var tabuleiro: Tabuleiro = get_parent()
 
 # Called when the node enters the scene tree for the first time.

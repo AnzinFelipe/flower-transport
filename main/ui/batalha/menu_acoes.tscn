@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://db1w0d24u26j7"]
+
+[ext_resource type="Script" uid="uid://wmr3pu38lwxh" path="res://main/ui/batalha/menu_acoes.gd" id="1_ji774"]
+
+[node name="MenuAcoes" type="PanelContainer" unique_id=1582893579]
+custom_minimum_size = Vector2(320, 0)
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -22.0
+offset_right = -200.0
+offset_bottom = 22.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("1_ji774")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=493517909]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Lista" type="VBoxContainer" parent="MarginContainer" unique_id=2032806252]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="MarginContainer/Lista" unique_id=374196851]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NomeDialogo"
+text = "Personagem"
+
+[node name="Mover" type="Button" parent="MarginContainer/Lista" unique_id=1133031389]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AbaMenu"
+text = "Mover"
+
+[node name="Ataque" type="Button" parent="MarginContainer/Lista" unique_id=1055451428]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AbaMenu"
+text = "Ataque"
+
+[node name="Flor" type="Button" parent="MarginContainer/Lista" unique_id=543688281]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AbaMenu"
+text = "Flor"
+
+[node name="Item" type="Button" parent="MarginContainer/Lista" unique_id=431723157]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"AbaMenu"
+text = "Item"

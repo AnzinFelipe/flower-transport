@@ -10,6 +10,8 @@ const NOMES := {
 	&"pular": ["Espaço", "A"],
 	&"aba_anterior": ["Q", "LB"],
 	&"aba_proxima": ["E", "RB"],
+	&"confirmar": ["Clique esq.", "A"],
+	&"cancelar": ["Clique dir.", "B"],
 }
 
 const LIMITE_ANALOGICO := 0.5

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://djle5khqofiob"]
 
 [ext_resource type="Script" uid="uid://d0t4k8045gkx3" path="res://main/rpg_tatico/mapa/tabuleiro.gd" id="1_mjsxu"]
+[ext_resource type="Script" uid="uid://djmfnblgyuhvo" path="res://main/rpg_tatico/mapa/mapa_batalha.gd" id="1_whbsm"]
 [ext_resource type="Script" uid="uid://cjfx00q6cbtij" path="res://main/rpg_tatico/mapa/marcador_celula.gd" id="2_07g7t"]
 [ext_resource type="Script" uid="uid://d7vcb44r4jsp" path="res://main/rpg_tatico/mapa/marcador_unidade.gd" id="3_7xwyq"]
 [ext_resource type="Script" uid="uid://71v5wrk2qm8v" path="res://main/rpg_tatico/mapa/cursor_grid.gd" id="3_y102d"]
@@ -16,7 +17,7 @@ albedo_color = Color(0.5847179, 0.8548469, 1, 0.6)
 material = SubResource("StandardMaterial3D_vkdpk")
 size = Vector2(0.8, 0.8)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xwyq"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_petmw"]
 transparency = 1
 shading_mode = 0
 albedo_color = Color(0.3, 0.6, 1, 0.7)
@@ -24,22 +25,22 @@ albedo_color = Color(0.3, 0.6, 1, 0.7)
 [sub_resource type="PlaneMesh" id="PlaneMesh_xhcx7"]
 size = Vector2(0.8, 0.8)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_whbsm"]
-transparency = 1
-shading_mode = 0
-albedo_color = Color(0.3, 0.6, 1, 0.7)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_petmw"]
-transparency = 1
-shading_mode = 0
-albedo_color = Color(0.3, 0.6, 1, 0.7)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xhcx7"]
 transparency = 1
 shading_mode = 0
 albedo_color = Color(0.3, 0.6, 1, 0.7)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vw07x"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.3, 0.6, 1, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uvyyn"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.3, 0.6, 1, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1vjak"]
 transparency = 1
 shading_mode = 0
 albedo_color = Color(1, 0.3, 0.3, 0.7)
@@ -56,6 +57,7 @@ shading_mode = 0
 albedo_color = Color(1, 1, 0.2509804, 1)
 
 [node name="MapaBatalha" type="Node3D" unique_id=70640882]
+script = ExtResource("1_whbsm")
 
 [node name="Cenario" type="Node3D" parent="." unique_id=1132341088]
 
@@ -78,7 +80,7 @@ celula = Vector2i(4, 2)
 
 [node name="Narciso" type="MeshInstance3D" parent="Tabuleiro/Aliados" unique_id=712438997]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.024999999, 0.5)
-material_override = SubResource("StandardMaterial3D_7xwyq")
+material_override = SubResource("StandardMaterial3D_petmw")
 mesh = SubResource("PlaneMesh_xhcx7")
 script = ExtResource("3_7xwyq")
 visivel_no_jogo = true
@@ -86,7 +88,7 @@ metadata/_custom_type_script = "uid://d7vcb44r4jsp"
 
 [node name="Edoras" type="MeshInstance3D" parent="Tabuleiro/Aliados" unique_id=19598676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.024999999, 0.5)
-material_override = SubResource("StandardMaterial3D_whbsm")
+material_override = SubResource("StandardMaterial3D_xhcx7")
 mesh = SubResource("PlaneMesh_xhcx7")
 script = ExtResource("3_7xwyq")
 indice_equipe = 1
@@ -96,7 +98,7 @@ metadata/_custom_type_script = "uid://d7vcb44r4jsp"
 
 [node name="Lumenil" type="MeshInstance3D" parent="Tabuleiro/Aliados" unique_id=440020011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.024999999, 0.5)
-material_override = SubResource("StandardMaterial3D_petmw")
+material_override = SubResource("StandardMaterial3D_vw07x")
 mesh = SubResource("PlaneMesh_xhcx7")
 script = ExtResource("3_7xwyq")
 indice_equipe = 2
@@ -106,7 +108,7 @@ metadata/_custom_type_script = "uid://d7vcb44r4jsp"
 
 [node name="Roderick" type="MeshInstance3D" parent="Tabuleiro/Aliados" unique_id=1800849340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.024999999, 0.5)
-material_override = SubResource("StandardMaterial3D_xhcx7")
+material_override = SubResource("StandardMaterial3D_uvyyn")
 mesh = SubResource("PlaneMesh_xhcx7")
 script = ExtResource("3_7xwyq")
 indice_equipe = 3
@@ -118,7 +120,7 @@ metadata/_custom_type_script = "uid://d7vcb44r4jsp"
 
 [node name="InimigoTeste" type="MeshInstance3D" parent="Tabuleiro/Inimigos" unique_id=1004065353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.024999999, 2.5)
-material_override = SubResource("StandardMaterial3D_vw07x")
+material_override = SubResource("StandardMaterial3D_1vjak")
 mesh = SubResource("PlaneMesh_03pfu")
 script = ExtResource("3_7xwyq")
 lado = 1
