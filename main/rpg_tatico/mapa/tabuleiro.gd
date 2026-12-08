@@ -36,6 +36,17 @@ const CELULA_INVALIDA := Vector2i(-1, -1)
 
 @onready var celulas: MultiMeshInstance3D = $Celulas
 
+const COR_MOVIMENTO := Color(0.3, 0.6, 1.0, 0.45)
+const DIRECOES: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
+
+var _destacadas: Array[Vector2i] = []
+
+## Resultado de um cálculo de alcance.
+class Alcance:
+	var origem: Vector2i
+	var destinos: Array[Vector2i] = [] # casas onde a unidade pode PARAR
+	var veio_de := {} # rastro { casa: casa_anterior } — vai montar o caminho no próximo passo
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_reconstruir()
@@ -150,12 +161,12 @@ func _get_configuration_warnings() -> PackedStringArray:
 	var casas := {}
 	var membros := {}
 	for no in find_children("*", "", true, false):
-		if not no is MarcadorUnidade:
+		if not (no is MarcadorUnidade or no is MarcadorObstaculo):
 			continue
 		if casas.has(no.celula):
 			avisos.append("%s e %s estão na mesma casa %s." % [casas[no.celula].name, no.name, no.celula])
 		casas[no.celula] = no
-		if no.lado == MarcadorUnidade.Lado.ALIADO:
+		if no is MarcadorUnidade and no.lado == MarcadorUnidade.Lado.ALIADO:
 			if membros.has(no.indice_equipe):
 				avisos.append("%s e %s usam o mesmo membro da equipe (%d)." % [membros[no.indice_equipe].name, no.name, no.indice_equipe])
 			membros[no.indice_equipe] = no
@@ -166,3 +177,67 @@ func marcador_em(celula: Vector2i) -> MarcadorUnidade:
 		if no is MarcadorUnidade and no.celula == celula:
 			return no
 	return null
+
+#--- Movimento ---------
+
+## Busca em largura (BFS): espalha a partir da origem, um passo por vez,
+## até gastar todo o movimento ou dar de cara com bloqueios.
+func calcular_alcance(unidade: MarcadorUnidade, movimento: int) -> Alcance:
+	var ocupacao := _ocupacao()
+	var alcance := Alcance.new()
+	alcance.origem = unidade.celula
+
+	var passos := { unidade.celula: 0 }
+	alcance.veio_de[unidade.celula] = unidade.celula
+	var fila: Array[Vector2i] = [unidade.celula]
+
+	while not fila.is_empty():
+		var atual: Vector2i = fila.pop_front()
+		if passos[atual] >= movimento:
+			continue # acabou o movimento por este caminho
+		for direcao in DIRECOES:
+			var vizinha := atual + direcao
+			if passos.has(vizinha) or not esta_dentro(vizinha):
+				continue # já visitada ou fora do mapa
+			if not _pode_passar(vizinha, unidade, ocupacao):
+				continue
+			passos[vizinha] = passos[atual] + 1
+			alcance.veio_de[vizinha] = atual
+			fila.append(vizinha)
+
+	for casa in passos:
+		if casa != unidade.celula and not ocupacao.has(casa): # só para em casa livre
+			alcance.destinos.append(casa)
+	return alcance
+
+
+## Quem está em cada casa: { casa: marcador }.
+func _ocupacao() -> Dictionary:
+	var ocupacao := {}
+	for no in find_children("*", "", true, false):
+		if no is MarcadorUnidade or no is MarcadorObstaculo:
+			ocupacao[no.celula] = no
+	return ocupacao
+
+
+func _pode_passar(casa: Vector2i, unidade: MarcadorUnidade, ocupacao: Dictionary) -> bool:
+	if not ocupacao.has(casa):
+		return true
+	var outro: Node = ocupacao[casa]
+	if outro is MarcadorObstaculo:
+		return false
+	return outro.lado == unidade.lado # aliado: passa por cima · inimigo: bloqueia
+
+
+#--- Destaques ---------
+
+func destacar(casas: Array[Vector2i], cor: Color) -> void:
+	for casa in casas:
+		celulas.multimesh.set_instance_color(indice(casa), cor)
+		_destacadas.append(casa)
+
+
+func limpar_destaques() -> void:
+	for casa in _destacadas:
+		celulas.multimesh.set_instance_color(indice(casa), cor_celula)
+	_destacadas.clear()

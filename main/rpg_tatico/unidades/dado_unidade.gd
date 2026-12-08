@@ -6,6 +6,7 @@ extends Resource
 @export var vida: int = 100
 @export var ataque: int = 1
 @export var defesa: int = 1
+@export_range(1, 10) var movimento: int = 4
 @export var elemento_1: Elementos.Tipo = Elementos.Tipo.NEUTRO
 @export var elemento_2: Elementos.Tipo = Elementos.Tipo.NEUTRO
 @export var flora: int = 10 #mana

@@ -31,6 +31,13 @@ const CORES := {
 		unidade = valor
 		update_configuration_warnings()
 
+func dado() -> DadoUnidade:
+	if lado == Lado.INIMIGO:
+		return unidade
+	var equipe := GameManager.equipe
+	if indice_equipe < equipe.size():
+		return equipe[indice_equipe]
+	return null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
