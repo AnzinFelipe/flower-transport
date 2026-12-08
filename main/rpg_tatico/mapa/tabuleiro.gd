@@ -160,3 +160,9 @@ func _get_configuration_warnings() -> PackedStringArray:
 				avisos.append("%s e %s usam o mesmo membro da equipe (%d)." % [membros[no.indice_equipe].name, no.name, no.indice_equipe])
 			membros[no.indice_equipe] = no
 	return avisos
+
+func marcador_em(celula: Vector2i) -> MarcadorUnidade:
+	for no in find_children("*", "", true, false):
+		if no is MarcadorUnidade and no.celula == celula:
+			return no
+	return null
