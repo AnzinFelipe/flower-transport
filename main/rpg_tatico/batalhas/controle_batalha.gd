@@ -3,7 +3,7 @@ extends Node
 
 ## Decide o que cada tecla faz em cada momento da batalha.
 
-enum Estado { NAVEGANDO, MENU_ACOES, ESCOLHENDO_DESTINO }
+enum Estado { NAVEGANDO, MENU_ACOES, ESCOLHENDO_DESTINO, MOVENDO }
 
 @export var mapa: MapaBatalha
 @export var menu_acoes: MenuAcoes
@@ -25,6 +25,8 @@ func _process(_delta: float) -> void:
 			_processar_menu()
 		Estado.ESCOLHENDO_DESTINO:
 			_processar_destino()
+		Estado.MOVENDO:
+			pass # animação rodando: ignora todos os controles
 
 
 # --- Estados ----------
@@ -50,7 +52,7 @@ func _processar_destino() -> void:
 	if Input.is_action_just_pressed(&"confirmar"):
 		var casa := mapa.cursor.celula
 		if casa in alcance.destinos:
-			print("%s vai para %s" % [_nome_do_aliado(selecionado), casa]) # próximo passo: andar
+			_mover_para(casa)
 	elif Input.is_action_just_pressed(&"cancelar"):
 		_cancelar_movimento()
 
@@ -60,7 +62,7 @@ func _selecionar(marcador: MarcadorUnidade) -> void:
 	selecionado = marcador
 	estado = Estado.MENU_ACOES
 	mapa.cursor.ativo = false
-	menu_acoes.abrir(_nome_do_aliado(marcador))
+	_abrir_menu()
 
 func _ao_escolher_acao(acao: StringName) -> void:
 	match acao:
@@ -95,4 +97,38 @@ func _cancelar_movimento() -> void:
 	mapa.cursor.ir_para(selecionado.celula) # cursor volta para o personagem
 	mapa.cursor.ativo = false
 	estado = Estado.MENU_ACOES
-	menu_acoes.abrir(_nome_do_aliado(selecionado))
+	_abrir_menu()
+
+func _mover_para(destino: Vector2i) -> void:
+	var caminho := alcance.caminho_ate(destino)
+	mapa.tabuleiro.limpar_destaques()
+	alcance = null
+	estado = Estado.MOVENDO
+	mapa.cursor.ativo = false
+
+	selecionado.passo_dado.connect(mapa.cursor.ir_para) # cursor (e câmera) acompanham
+	await selecionado.andar(caminho)
+	selecionado.passo_dado.disconnect(mapa.cursor.ir_para)
+	
+	_verificar_fim_da_fase()
+	if estado == Estado.MOVENDO: # a fase não acabou: volta ao menu do personagem
+		estado = Estado.MENU_ACOES
+		_abrir_menu()
+
+func _abrir_menu() -> void:
+	var bloqueadas: Array[StringName] = []
+	if selecionado.ja_moveu:
+		bloqueadas.append(&"mover")
+	menu_acoes.abrir(_nome_do_aliado(selecionado), bloqueadas)
+
+## PROVISÓRIO: quando todos os aliados já andaram, começa uma nova rodada.
+## Quando existir o turno dos inimigos, é aqui que ele vai entrar.
+func _verificar_fim_da_fase() -> void:
+	var aliados := mapa.tabuleiro.marcadores_unidade(MarcadorUnidade.Lado.ALIADO)
+	for aliado in aliados:
+		if not aliado.ja_moveu:
+			return
+	print("--- Todos os aliados se moveram: nova rodada ---")
+	for aliado in aliados:
+		aliado.ja_moveu = false
+	_voltar_para_navegacao()

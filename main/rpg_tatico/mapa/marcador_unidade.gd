@@ -31,6 +31,16 @@ const CORES := {
 		unidade = valor
 		update_configuration_warnings()
 
+signal passo_dado(casa: Vector2i)
+
+const TEMPO_POR_CASA := 0.12 # segundos para atravessar uma casa
+
+var ja_moveu := false: # só existe durante a batalha (não é @export)
+	set(valor):
+		ja_moveu = valor
+		if is_node_ready():
+			_atualizar_visual()
+
 func dado() -> DadoUnidade:
 	if lado == Lado.INIMIGO:
 		return unidade
@@ -38,6 +48,19 @@ func dado() -> DadoUnidade:
 	if indice_equipe < equipe.size():
 		return equipe[indice_equipe]
 	return null
+
+## Anda pelo caminho, uma casa por vez, e só termina quando chegar.
+## Quem chama pode esperar com: await marcador.andar(caminho)
+func andar(caminho: Array[Vector2i]) -> void:
+	var tabuleiro := _tabuleiro()
+	for casa in caminho:
+		passo_dado.emit(casa)
+		var alvo := tabuleiro.celula_para_mundo(casa) + tabuleiro.global_basis.y * 0.005
+		var tween := create_tween()
+		tween.tween_property(self, "global_position", alvo, TEMPO_POR_CASA)
+		await tween.finished
+	celula = caminho.back() # atualiza a casa lógica só no fim
+	ja_moveu = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -52,7 +75,7 @@ func _atualizar_visual() -> void:
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = CORES[lado]
+	mat.albedo_color = CORES[lado].darkened(0.5) if ja_moveu else CORES[lado]
 	material_override = mat
 
 ## Esconde do Inspector o campo que não faz sentido para o lado escolhido.
