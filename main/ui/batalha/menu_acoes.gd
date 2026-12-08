@@ -19,19 +19,28 @@ func _ready() -> void:
 		botao.focus_mode = Control.FOCUS_NONE # destaque é manual, não por foco
 		botao.mouse_filter = Control.MOUSE_FILTER_IGNORE # mouse não destaca nem clica
 
-func abrir(nome_unidade: String) -> void:
+func abrir(nome_unidade: String, bloqueadas: Array[StringName] = []) -> void:
 	titulo.text = nome_unidade
-	_destacar(0)
+	for i in botoes.size():
+		botoes[i].disabled = ACOES[i] in bloqueadas
+	indice = botoes.size() - 1 # assim o próximo passo cai na posição 0
+	mover_selecao(1) # destaca a primeira opção disponível
 	show()
 
 func fechar() -> void:
 	hide()
 
 func mover_selecao(passo: int) -> void:
-	_destacar(wrapi(indice + passo, 0, botoes.size())) # dá a volta no fim/início
+	var i := indice
+	for _tentativa in botoes.size():
+		i = wrapi(i + passo, 0, botoes.size())
+		if not botoes[i].disabled:
+			_destacar(i)
+			return
 
 func confirmar() -> void:
-	acao_escolhida.emit(ACOES[indice])
+	if not botoes[indice].disabled:
+		acao_escolhida.emit(ACOES[indice])
 
 func _destacar(i: int) -> void:
 	indice = i

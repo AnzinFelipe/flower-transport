@@ -45,7 +45,18 @@ var _destacadas: Array[Vector2i] = []
 class Alcance:
 	var origem: Vector2i
 	var destinos: Array[Vector2i] = [] # casas onde a unidade pode PARAR
-	var veio_de := {} # rastro { casa: casa_anterior } — vai montar o caminho no próximo passo
+	var veio_de := {} # rastro { casa: casa_anterior } - vai montar o caminho
+	
+	## Refaz o caminho de trás para frente: destino -> ... -> origem,
+	## depois inverte. Não inclui a origem (a unidade já está lá).
+	func caminho_ate(destino: Vector2i) -> Array[Vector2i]:
+		var caminho: Array[Vector2i] = []
+		var casa := destino
+		while casa != origem:
+			caminho.append(casa)
+			casa = veio_de[casa]
+		caminho.reverse()
+		return caminho
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
