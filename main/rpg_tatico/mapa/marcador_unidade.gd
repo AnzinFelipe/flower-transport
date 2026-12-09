@@ -37,14 +37,15 @@ signal passo_dado(casa: Vector2i)
 
 const TEMPO_POR_CASA := 0.12 # segundos para atravessar uma casa
 
-var ja_moveu := false:
-	# só existe durante a batalha (não é @export)
+var ja_moveu := false
+var ja_agiu := false
+
+var vez_encerrada := false: # só existe durante a batalha (não é @export)
 	set(valor):
 		vez_encerrada = valor
 		if is_node_ready():
 			_atualizar_visual()
 
-var ja_agiu := false
 var vida_atual := 0
 var flora_atual := 0
 
