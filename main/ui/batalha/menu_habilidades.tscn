@@ -36,3 +36,11 @@ text = "Personagem"
 [node name="Opcoes" type="VBoxContainer" parent="MarginContainer/Lista" unique_id=2027885409]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="Detalhe" type="RichTextLabel" parent="MarginContainer/Lista" unique_id=1074944466]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+fit_content = true

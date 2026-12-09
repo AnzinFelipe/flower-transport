@@ -9,14 +9,18 @@ var indice := 0
 
 @onready var titulo: Label = %Titulo
 @onready var opcoes: VBoxContainer = %Opcoes
+@onready var detalhe: RichTextLabel = %Detalhe
+var flora := 0
 
 
 func _ready() -> void:
 	hide()
+	detalhe.add_theme_stylebox_override("normal", TextoDados.fundo_cartao(16.0, 0.06))
 
 
 func abrir(texto_titulo: String, lista: Array[DadoHabilidade], flora_disponivel: int) -> void:
 	titulo.text = texto_titulo
+	flora = flora_disponivel
 	for botao in botoes:
 		botao.queue_free()
 	botoes.clear()
@@ -24,12 +28,13 @@ func abrir(texto_titulo: String, lista: Array[DadoHabilidade], flora_disponivel:
 
 	for habilidade in habilidades:
 		var botao := _criar_botao("%s  ·  %d flora" % [habilidade.nome, habilidade.custo_flora])
-		botao.disabled = habilidade.custo_flora > flora_disponivel # sem flora suficiente
+		botao.icon = TextoDados.icone_elemento(habilidade.elemento)
+		botao.disabled = habilidade.custo_flora > flora
 	if habilidades.is_empty():
-		_criar_botao("(nenhuma)").disabled = true
+		_criar_botao("").disabled = true
 
-	indice = botoes.size() - 1
-	mover_selecao(1)
+	detalhe.visible = not habilidades.is_empty()
+	_destacar(0)
 	show()
 
 
@@ -38,12 +43,7 @@ func fechar() -> void:
 
 
 func mover_selecao(passo: int) -> void:
-	var i := indice
-	for _tentativa in botoes.size():
-		i = wrapi(i + passo, 0, botoes.size())
-		if not botoes[i].disabled:
-			_destacar(i)
-			return
+	_destacar(wrapi(indice + passo, 0, botoes.size()))
 
 
 func confirmar() -> void:
@@ -67,3 +67,5 @@ func _destacar(i: int) -> void:
 	indice = i
 	for j in botoes.size():
 		botoes[j].theme_type_variation = &"AbaMenuAtiva" if j == i else &"AbaMenu"
+	if i < habilidades.size():
+		detalhe.text = TextoDados.golpe_batalha(habilidades[i], flora)
