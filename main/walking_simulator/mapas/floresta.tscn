@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://hx015wjhos2a" path="res://main/walking_simulator/personagens/player.tscn" id="7_lwswe"]
 [ext_resource type="PackedScene" uid="uid://2ttct8b16oka" path="res://main/ui/menus/menu_pausa.tscn" id="8_ltvga"]
 [ext_resource type="Script" uid="uid://ddsvdymxqh6gw" path="res://main/walking_simulator/mapas/borda_neblina.gd" id="9_7dney"]
+[ext_resource type="AudioStream" uid="uid://bs6mb6veh3pqh" path="res://assets/musicas/back-to-you.mp3" id="10_k3sfm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eeq0j"]
 sky_top_color = Color(0.06903166, 0.32621044, 0.5305869, 1)
@@ -84,7 +85,6 @@ environment = SubResource("Environment_qjqdg")
 
 [node name="BordaNeblina" type="Node3D" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1814120488]
 script = ExtResource("9_7dney")
-altura = 25.0
 cor = Color(0.4392157, 0.5568628, 0.827451, 1)
 brilho = Color(0.2879551, 0.40300003, 0.68085533, 1)
 suavidade_bordas = 1.5
@@ -92,3 +92,8 @@ queda_com_altura = 0.08
 
 [node name="MenuPausa" parent="." unique_id=1872378648 instance=ExtResource("8_ltvga")]
 caminho_inicio = "uid://btq3altn7r2ud"
+
+[node name="Musica" type="AudioStreamPlayer" parent="." unique_id=1376294462]
+stream = ExtResource("10_k3sfm")
+volume_db = -3.0
+autoplay = true

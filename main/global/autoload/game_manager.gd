@@ -31,6 +31,31 @@ var conversas: Dictionary = { } # pro jogo lembrar se já conversou ou não com 
 
 
 func _ready() -> void:
+	criar_equipe()
+
+
+func novo_jogo() -> void:
+	if batalha != null:
+		batalha.queue_free()
+	batalha = null
+	cena_3d = null
+	dado_atual = null
+	transicao_comeco_batalha = false
+	transicao_fim_batalha = false
+
+	batalhas_vencidas.clear()
+	flores.clear()
+	flores_equipadas.clear()
+	itens_chave.clear()
+	estado_missoes.clear()
+	conversas.clear()
+	missao_atual = null
+
+	equipe.clear()
+	criar_equipe()
+
+
+func criar_equipe() -> void:
 	equipe.append(preload("res://main/rpg_tatico/unidades/equipe/narciso/dados/dado_narciso.res"))
 	equipe.append(preload("res://main/rpg_tatico/unidades/equipe/edoras/dados/dado_edoras.res"))
 	equipe.append(preload("res://main/rpg_tatico/unidades/equipe/lumenil/dados/dado_lumenil.res"))

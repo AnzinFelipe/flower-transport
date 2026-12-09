@@ -79,6 +79,4 @@ func ir_menu_inicial() -> void:
 	aberto = false
 	get_tree().paused = false
 	visible = false
-	await Transicoes.escurecer()
-	get_tree().change_scene_to_file(caminho_inicio)
-	Transicoes.clarear()
+	Transicoes.trocar_cena(caminho_inicio)

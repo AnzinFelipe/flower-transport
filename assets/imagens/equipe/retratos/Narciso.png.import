@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8fkq550yseii"
-path="res://.godot/imported/Roderick.png-f9e9d32d6b632d098de27d202f0e4cc6.ctex"
+uid="uid://ddavtwf8n0pf0"
+path="res://.godot/imported/Narciso.png-8e62e165d0a5d47e3c9658d6c4fa9f17.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/equipe/retratos/Roderick.png"
-dest_files=["res://.godot/imported/Roderick.png-f9e9d32d6b632d098de27d202f0e4cc6.ctex"]
+source_file="res://assets/imagens/equipe/retratos/Narciso.png"
+dest_files=["res://.godot/imported/Narciso.png-8e62e165d0a5d47e3c9658d6c4fa9f17.ctex"]
 
 [params]
 
