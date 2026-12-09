@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://djle5khqofiob" path="res://main/rpg_tatico/mapa/mapa_batalha.tscn" id="2_wc3er"]
 [ext_resource type="PackedScene" uid="uid://db1w0d24u26j7" path="res://main/ui/batalha/menu_acoes.tscn" id="3_v0rag"]
 [ext_resource type="Script" uid="uid://cyaddbi4l0imt" path="res://main/rpg_tatico/batalhas/controle_batalha.gd" id="4_drl2o"]
+[ext_resource type="PackedScene" uid="uid://d4cafteuqlppb" path="res://main/ui/batalha/menu_habilidades.tscn" id="4_sx2ax"]
 
 [node name="Batalha2D" type="Node2D" unique_id=1503658999]
 script = ExtResource("1_7ub3w")
@@ -67,10 +68,13 @@ text = "Continuar"
 
 [node name="MenuAcoes" parent="CanvasLayer" unique_id=1582893579 instance=ExtResource("3_v0rag")]
 
-[node name="ControleBatalha" type="Node" parent="." unique_id=95833092 node_paths=PackedStringArray("mapa", "menu_acoes")]
+[node name="MenuHabilidades" parent="CanvasLayer" unique_id=732750558 instance=ExtResource("4_sx2ax")]
+
+[node name="ControleBatalha" type="Node" parent="." unique_id=95833092 node_paths=PackedStringArray("mapa", "menu_acoes", "menu_habilidades")]
 script = ExtResource("4_drl2o")
 mapa = NodePath("../Fundo3d/SubViewportContainer/SubViewport/MapaBatalha")
 menu_acoes = NodePath("../CanvasLayer/MenuAcoes")
+menu_habilidades = NodePath("../CanvasLayer/MenuHabilidades")
 
 [node name="MenuBatalha" parent="." unique_id=1872378648 instance=ExtResource("2_bj6ap")]
 visible = false

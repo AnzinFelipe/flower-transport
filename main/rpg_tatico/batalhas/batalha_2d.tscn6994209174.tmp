@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bkc3euf5qduoc"]
+
+[ext_resource type="Script" uid="uid://c1el1uuni2g0w" path="res://main/rpg_tatico/batalhas/batalha_2d.gd" id="1_7ub3w"]
+[ext_resource type="PackedScene" uid="uid://cmdo1qe1tieie" path="res://main/ui/menus/menu_batalha.tscn" id="2_bj6ap"]
+[ext_resource type="PackedScene" uid="uid://djle5khqofiob" path="res://main/rpg_tatico/mapa/mapa_batalha.tscn" id="2_wc3er"]
+[ext_resource type="PackedScene" uid="uid://db1w0d24u26j7" path="res://main/ui/batalha/menu_acoes.tscn" id="3_v0rag"]
+[ext_resource type="Script" uid="uid://cyaddbi4l0imt" path="res://main/rpg_tatico/batalhas/controle_batalha.gd" id="4_drl2o"]
+[ext_resource type="PackedScene" uid="uid://d4cafteuqlppb" path="res://main/ui/batalha/menu_habilidades.tscn" id="4_sx2ax"]
+
+[node name="Batalha2D" type="Node2D" unique_id=1503658999]
+script = ExtResource("1_7ub3w")
+
+[node name="Fundo3d" type="CanvasLayer" parent="." unique_id=2044484402]
+layer = -1
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Fundo3d" unique_id=2002762566]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 4
+
+[node name="SubViewport" type="SubViewport" parent="Fundo3d/SubViewportContainer" unique_id=847025377]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(480, 270)
+render_target_update_mode = 4
+
+[node name="MapaBatalha" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=70640882 instance=ExtResource("2_wc3er")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=255862631]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1197524158]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Info" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1540231861]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Vitoria" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1837237988]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Vencer"
+
+[node name="Derrota" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1115383277]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Perder"
+
+[node name="Continuar" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1161857207]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "Continuar"
+
+[node name="MenuAcoes" parent="CanvasLayer" unique_id=1582893579 instance=ExtResource("3_v0rag")]
+
+[node name="MenuHabilidades" parent="CanvasLayer" unique_id=732750558 instance=ExtResource("4_sx2ax")]
+
+[node name="ControleBatalha" type="Node" parent="." unique_id=95833092 node_paths=PackedStringArray("mapa", "menu_acoes", "menu_habilidades")]
+script = ExtResource("4_drl2o")
+mapa = NodePath("../Fundo3d/SubViewportContainer/SubViewport/MapaBatalha")
+menu_acoes = NodePath("../CanvasLayer/MenuAcoes")
+menu_habilidades = NodePath("../CanvasLayer/MenuHabilidades")
+
+[node name="MenuBatalha" parent="." unique_id=1872378648 instance=ExtResource("2_bj6ap")]
+visible = false
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Vitoria" to="." method="_on_vitoria_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Derrota" to="." method="_on_derrota_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Continuar" to="." method="_on_continuar_pressed"]

@@ -48,11 +48,7 @@ static func info(rotulo: String, valor: String) -> String:
 
 
 static func e_cura(dado: Resource) -> bool:
-	if dado is DadoFlor:
-		return dado.alvo == DadoFlor.Alvo.ALIADO
-	if dado is DadoAtaque:
-		return dado.alvo == DadoAtaque.Alvo.ALIADO
-	return false
+	return dado is DadoHabilidade and dado.alvo == DadoHabilidade.Alvo.ALIADO
 
 
 static func rotulo_efeito(dado: Resource) -> String:
@@ -118,4 +114,34 @@ static func quebrar_linhas(texto: String, limite := 48) -> String:
 			else:
 				atual += " " + palavra
 		linhas.append(atual)
+	return "\n".join(linhas)
+
+
+static func alcance(dado: DadoHabilidade) -> String:
+	if dado.alcance_max == 0:
+		return "Si mesmo"
+	if dado.alcance_min == dado.alcance_max:
+		return "%d" % dado.alcance_max
+	return "%d a %d" % [dado.alcance_min, dado.alcance_max]
+
+
+static func golpe_batalha(dado: DadoHabilidade, flora_disponivel: int) -> String:
+	var linha_alcance := info("Alcance", alcance(dado))
+	if dado.alvo == DadoHabilidade.Alvo.AREA:
+		linha_alcance += "        " + info("Raio", "%d" % dado.raio_area)
+
+	var linhas: PackedStringArray = [
+		"[b][color=%s]%s[/color][/b]    %s" % [COR_NOME, dado.nome, elemento(dado.elemento)],
+		info("Alvo", dado.nome_alvo()) + "        " + info(rotulo_efeito(dado), "%d" % dado.dano),
+		linha_alcance,
+		info("Custo", "%d flora" % dado.custo_flora),
+	]
+	if dado.custo_flora > flora_disponivel:
+		linhas.append(
+			"[color=#f2a7c3]Flora insuficiente (%d de %d)[/color]"
+			% [flora_disponivel, dado.custo_flora]
+		)
+	if not dado.descricao.is_empty():
+		linhas.append("")
+		linhas.append("[i][color=%s]%s[/color][/i]" % [COR_DESCRICAO, dado.descricao])
 	return "\n".join(linhas)
