@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://1hewswt13dae"]
+
+[ext_resource type="Script" uid="uid://b6iue5nfbrixf" path="res://main/ui/batalha/painel_unidade.gd" id="1_y0e42"]
+
+[node name="PainelUnidade" type="PanelContainer" unique_id=307158345]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = -380.0
+offset_right = 664.0
+offset_bottom = -95.99951
+grow_vertical = 0
+script = ExtResource("1_y0e42")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2088411677]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1568418270]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Retrato" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1825974344]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 320)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=279295914]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="Nome" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=675799637]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+
+[node name="Elementos" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=110689103]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="TextoVida" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1284735248]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BarraVida" type="ProgressBar" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=2064450610]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TextoFlora" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1639778603]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="BarraFlora" type="ProgressBar" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=2133677966]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Atributos" type="RichTextLabel" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=2102400482]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true

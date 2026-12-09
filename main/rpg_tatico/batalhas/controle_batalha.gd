@@ -16,6 +16,7 @@ enum Estado {
 @export var mapa: MapaBatalha
 @export var menu_acoes: MenuAcoes
 @export var menu_habilidades: MenuHabilidades
+@export var painel_unidade: PainelUnidade
 
 var estado := Estado.NAVEGANDO
 var selecionado: MarcadorUnidade
@@ -28,6 +29,7 @@ func _ready() -> void:
 	menu_acoes.acao_escolhida.connect(_ao_escolher_acao)
 	menu_habilidades.habilidade_escolhida.connect(_ao_escolher_habilidade)
 	mapa.cursor.celula_mudou.connect(_ao_mover_cursor)
+	_atualizar_painel()
 
 
 func _process(_delta: float) -> void:
@@ -100,6 +102,16 @@ func _processar_alvo() -> void:
 			_usar_habilidade(alvos)
 	elif Input.is_action_just_pressed(&"cancelar"):
 		_cancelar_alvo()
+
+
+func _atualizar_painel() -> void:
+	var marcador := mapa.tabuleiro.marcador_em(mapa.cursor.celula)
+	if marcador == null:
+		marcador = selecionado
+	if marcador == null:
+		painel_unidade.hide()
+	else:
+		painel_unidade.mostrar(marcador)
 
 # --- Transições ---------
 
@@ -222,6 +234,7 @@ func _pintar_mira() -> void:
 
 
 func _ao_mover_cursor(_casa: Vector2i) -> void:
+	_atualizar_painel()
 	if (
 		estado == Estado.ESCOLHENDO_ALVO and habilidade != null
 		and habilidade.alvo == DadoHabilidade.Alvo.AREA
@@ -250,6 +263,7 @@ func _usar_habilidade(alvos: Array[MarcadorUnidade]) -> void:
 			_aplicar_cura(alvo)
 		else:
 			_aplicar_dano(usuario, alvo)
+	_atualizar_painel()
 
 	mapa.tabuleiro.limpar_destaques()
 	casas_alvo.clear()
