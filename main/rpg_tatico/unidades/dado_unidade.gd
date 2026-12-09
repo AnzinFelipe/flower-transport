@@ -1,6 +1,7 @@
 class_name DadoUnidade
 extends Resource
 
+@export var retrato: Texture2D
 @export var nome: String = "Unidade padrão"
 @export var descricao: String = "Descrição padrão"
 @export var vida: int = 100
