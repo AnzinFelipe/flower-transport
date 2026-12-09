@@ -20,7 +20,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ef4we")
-caminho_jogo = "uid://dtpxwj7161ufr"
+caminho_jogo = "uid://ta16ddkdbxwt"
 
 [node name="Fundo" type="TextureRect" parent="." unique_id=1884166478]
 layout_mode = 1

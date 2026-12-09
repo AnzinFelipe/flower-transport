@@ -41,35 +41,54 @@ volumetric_fog_sky_affect = 0.5
 
 [node name="Floresta" type="Node3D" unique_id=201800746]
 
-[node name="Terreno" parent="." unique_id=1997345239 instance=ExtResource("1_igv3k")]
+[node name="Fundo3d" type="CanvasLayer" parent="." unique_id=954646916]
+layer = -1
 
-[node name="Magnolia" parent="." unique_id=600437360 instance=ExtResource("2_eyom8")]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Fundo3d" unique_id=1407327763]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 4
+
+[node name="SubViewport" type="SubViewport" parent="Fundo3d/SubViewportContainer" unique_id=1713536465]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(480, 270)
+render_target_update_mode = 4
+
+[node name="Terreno" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1997345239 instance=ExtResource("1_igv3k")]
+
+[node name="Magnolia" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=600437360 instance=ExtResource("2_eyom8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.522253, 0.97033834, 6.4065437)
 id = &"magnolia"
 dialogo = ExtResource("3_ift0y")
 missao = ExtResource("4_eltwj")
 
-[node name="Batalha3D" parent="." unique_id=495070088 instance=ExtResource("5_7b3s7")]
+[node name="Batalha3D" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=495070088 instance=ExtResource("5_7b3s7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.565544, -0.07466793, -23.447569)
 batalha = ExtResource("6_5wtiv")
 
-[node name="Player" parent="." unique_id=1574198351 instance=ExtResource("7_lwswe")]
+[node name="Player" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1574198351 instance=ExtResource("7_lwswe")]
 transform = Transform3D(0.48049355, 0, -0.87699836, 0, 1, 0, 0.87699836, 0, 0.48049355, -45.307896, -0.19989109, 28.610722)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=789279715]
-transform = Transform3D(1, 0, 0, 0, 0.77609503, -0.630616, 0, 0.630616, 0.77609503, 0, 115.403824, 92.50141)
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=789279715]
+transform = Transform3D(1, 0, 0, 0, 0.77609503, -0.63061607, 0, 0.63061607, 0.77609503, 0, 115.403824, 92.50142)
 light_color = Color(0.8288673, 0.9830468, 0.98705035, 1)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1022973665]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1022973665]
 environment = SubResource("Environment_qjqdg")
 
-[node name="MenuPausa" parent="." unique_id=1872378648 instance=ExtResource("8_ltvga")]
-caminho_inicio = "uid://btq3altn7r2ud"
-
-[node name="BordaNeblina" type="Node3D" parent="." unique_id=1814120488]
+[node name="BordaNeblina" type="Node3D" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1814120488]
 script = ExtResource("9_7dney")
 altura = 25.0
 cor = Color(0.4392157, 0.5568628, 0.827451, 1)
 brilho = Color(0.2879551, 0.40300003, 0.68085533, 1)
 suavidade_bordas = 1.5
 queda_com_altura = 0.08
+
+[node name="MenuPausa" parent="." unique_id=1872378648 instance=ExtResource("8_ltvga")]
+caminho_inicio = "uid://btq3altn7r2ud"
