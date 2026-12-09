@@ -77,16 +77,20 @@ func _ready() -> void:
 	super() # roda o _ready do MarcadorCelula (encaixe, visibilidade)
 	_atualizar_visual()
 	if not Engine.is_editor_hint():
-		var dado := dado()
-		if dado != null:
-			vida_atual = dado.vida
-			flora_atual = dado.flora
+		var d := dado()
+		if d != null:
+			vida_atual = d.vida
+			flora_atual = d.flora
 
 
 func receber_dano(valor: int) -> void:
 	vida_atual = maxi(vida_atual - valor, 0)
 	if vida_atual == 0:
 		ser_derrotado()
+
+
+func curar(valor: int) -> void:
+	vida_atual = mini(vida_atual + valor, dado().vida)
 
 
 func ser_derrotado() -> void:

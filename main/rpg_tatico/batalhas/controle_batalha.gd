@@ -27,6 +27,7 @@ var casas_alvo: Array[Vector2i] = []
 func _ready() -> void:
 	menu_acoes.acao_escolhida.connect(_ao_escolher_acao)
 	menu_habilidades.habilidade_escolhida.connect(_ao_escolher_habilidade)
+	mapa.cursor.celula_mudou.connect(_ao_mover_cursor)
 
 
 func _process(_delta: float) -> void:
@@ -94,9 +95,9 @@ func _processar_habilidades() -> void:
 func _processar_alvo() -> void:
 	if Input.is_action_just_pressed(&"confirmar"):
 		var casa := mapa.cursor.celula
-		var alvo := mapa.tabuleiro.marcador_em(casa)
-		if casa in casas_alvo and alvo != null and alvo.lado == MarcadorUnidade.Lado.INIMIGO:
-			_executar_ataque(alvo)
+		var alvos := _alvos_em(casa)
+		if casa in casas_alvo and not alvos.is_empty():
+			_usar_habilidade(alvos)
 	elif Input.is_action_just_pressed(&"cancelar"):
 		_cancelar_alvo()
 
@@ -196,9 +197,6 @@ func _abrir_habilidades(titulo: String, lista: Array) -> void:
 
 
 func _ao_escolher_habilidade(escolhida: DadoHabilidade) -> void:
-	if escolhida.alvo != DadoHabilidade.Alvo.INIMIGO:
-		print("Alvo '%s' ainda não implementado." % escolhida.nome_alvo())
-		return
 	habilidade = escolhida
 	menu_habilidades.fechar()
 	casas_alvo = mapa.tabuleiro.casas_no_alcance(
@@ -206,9 +204,9 @@ func _ao_escolher_habilidade(escolhida: DadoHabilidade) -> void:
 		habilidade.alcance_min,
 		habilidade.alcance_max,
 	)
-	mapa.tabuleiro.destacar(casas_alvo, Tabuleiro.COR_ATAQUE)
 	estado = Estado.ESCOLHENDO_ALVO
 	mapa.cursor.ativo = true
+	_pintar_mira()
 
 
 func _cancelar_alvo() -> void:
@@ -221,29 +219,42 @@ func _cancelar_alvo() -> void:
 	menu_habilidades.show()
 
 
-func _executar_ataque(alvo: MarcadorUnidade) -> void:
-	var atacante := selecionado.dado()
-	var defensor := alvo.dado()
-	var mult := Combate.multiplicador(habilidade, defensor)
-	var dano := Combate.calcular_dano(habilidade, atacante, defensor)
+func _pintar_mira() -> void:
+	mapa.tabuleiro.limpar_destaques()
+	mapa.tabuleiro.destacar(casas_alvo, _cor_da_mira())
+	if habilidade.alvo == DadoHabilidade.Alvo.AREA and mapa.cursor.celula in casas_alvo:
+		mapa.tabuleiro.destacar(_area_em(mapa.cursor.celula), Tabuleiro.COR_AREA)
 
+
+func _ao_mover_cursor(_casa: Vector2i) -> void:
+	if (
+		estado == Estado.ESCOLHENDO_ALVO and habilidade != null
+		and habilidade.alvo == DadoHabilidade.Alvo.AREA
+	):
+		_pintar_mira()
+
+
+func _cor_da_mira() -> Color:
+	if habilidade.alvo == DadoHabilidade.Alvo.ALIADO:
+		return Tabuleiro.COR_CURA
+	return Tabuleiro.COR_ATAQUE
+
+
+func _area_em(centro: Vector2i) -> Array[Vector2i]:
+	return mapa.tabuleiro.casas_no_alcance(centro, 0, habilidade.raio_area)
+
+
+func _usar_habilidade(alvos: Array[MarcadorUnidade]) -> void:
+	var usuario := selecionado.dado()
 	selecionado.flora_atual -= habilidade.custo_flora
 	selecionado.ja_agiu = true
-	print(
-		"%s usou %s (%s, x%.1f) em %s: %d de dano. Vida: %d → %d/%d"
-		% [
-			atacante.nome,
-			habilidade.nome,
-			Elementos.nome(habilidade.elemento),
-			mult,
-			defensor.nome,
-			dano,
-			alvo.vida_atual,
-			maxi(alvo.vida_atual - dano, 0),
-			defensor.vida,
-		]
-	)
-	alvo.receber_dano(dano)
+	print("%s usou %s (%s)" % [usuario.nome, habilidade.nome, Elementos.nome(habilidade.elemento)])
+
+	for alvo in alvos:
+		if habilidade.alvo == DadoHabilidade.Alvo.ALIADO:
+			_aplicar_cura(alvo)
+		else:
+			_aplicar_dano(usuario, alvo)
 
 	mapa.tabuleiro.limpar_destaques()
 	casas_alvo.clear()
@@ -256,6 +267,53 @@ func _executar_ataque(alvo: MarcadorUnidade) -> void:
 	mapa.cursor.ir_para(selecionado.celula)
 	mapa.cursor.ativo = false
 	_depois_da_acao()
+
+
+func _aplicar_dano(usuario: DadoUnidade, alvo: MarcadorUnidade) -> void:
+	var defensor := alvo.dado()
+	var mult := Combate.multiplicador(habilidade, defensor)
+	var dano := Combate.calcular_dano(habilidade, usuario, defensor)
+	print(
+		"  → %s: %d de dano (x%.1f). Vida: %d → %d/%d"
+		% [
+			defensor.nome,
+			dano,
+			mult,
+			alvo.vida_atual,
+			maxi(alvo.vida_atual - dano, 0),
+			defensor.vida,
+		]
+	)
+	alvo.receber_dano(dano)
+
+
+func _aplicar_cura(alvo: MarcadorUnidade) -> void:
+	var cura := Combate.calcular_cura(habilidade)
+	var antes := alvo.vida_atual
+	alvo.curar(cura)
+	print(
+		"  → %s: +%d de vida. Vida: %d → %d/%d"
+		% [alvo.dado().nome, alvo.vida_atual - antes, antes, alvo.vida_atual, alvo.dado().vida]
+	)
+
+
+func _alvos_em(casa: Vector2i) -> Array[MarcadorUnidade]:
+	var alvos: Array[MarcadorUnidade] = []
+	match habilidade.alvo:
+		DadoHabilidade.Alvo.INIMIGO:
+			var marcador := mapa.tabuleiro.marcador_em(casa)
+			if marcador != null and marcador.lado == MarcadorUnidade.Lado.INIMIGO:
+				alvos.append(marcador)
+		DadoHabilidade.Alvo.ALIADO:
+			var marcador := mapa.tabuleiro.marcador_em(casa)
+			if marcador != null and marcador.lado == MarcadorUnidade.Lado.ALIADO:
+				alvos.append(marcador)
+		DadoHabilidade.Alvo.AREA:
+			for casa_area in _area_em(casa):
+				var marcador := mapa.tabuleiro.marcador_em(casa_area)
+				if marcador != null and marcador.lado == MarcadorUnidade.Lado.INIMIGO:
+					alvos.append(marcador)
+	return alvos
 
 
 func _depois_da_acao() -> void:

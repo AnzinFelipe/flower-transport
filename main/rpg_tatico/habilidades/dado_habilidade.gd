@@ -18,6 +18,7 @@ const NOMES_ALVO := ["Inimigo", "Aliado", "Área"]
 @export var elemento: Elementos.Tipo = Elementos.Tipo.NEUTRO
 @export_range(0, 10) var alcance_min: int = 1
 @export_range(0, 10) var alcance_max: int = 1
+@export_range(0, 5) var raio_area: int = 1 # Se o alvo for área
 
 @export_multiline var descricao: String = ""
 

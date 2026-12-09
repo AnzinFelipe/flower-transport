@@ -16,3 +16,7 @@ static func calcular_dano(
 		return 0
 	var base := habilidade.dano + atacante.ataque - defensor.defesa
 	return maxi(1, roundi(base * mult))
+
+
+static func calcular_cura(habilidade: DadoHabilidade) -> int:
+	return maxi(0, habilidade.dano)

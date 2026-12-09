@@ -38,6 +38,8 @@ const CELULA_INVALIDA := Vector2i(-1, -1)
 
 const COR_MOVIMENTO := Color(0.3, 0.6, 1.0, 0.45)
 const COR_ATAQUE := Color(1.0, 0.35, 0.3, 0.45)
+const COR_AREA := Color(1.0, 0.6, 0.2, 0.6)
+const COR_CURA := Color(0.3, 0.9, 0.4, 0.45)
 const DIRECOES: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 
 var _destacadas: Array[Vector2i] = []
