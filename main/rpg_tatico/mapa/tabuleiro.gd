@@ -37,16 +37,18 @@ const CELULA_INVALIDA := Vector2i(-1, -1)
 @onready var celulas: MultiMeshInstance3D = $Celulas
 
 const COR_MOVIMENTO := Color(0.3, 0.6, 1.0, 0.45)
+const COR_ATAQUE := Color(1.0, 0.35, 0.3, 0.45)
 const DIRECOES: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 
 var _destacadas: Array[Vector2i] = []
+
 
 ## Resultado de um cálculo de alcance.
 class Alcance:
 	var origem: Vector2i
 	var destinos: Array[Vector2i] = [] # casas onde a unidade pode PARAR
-	var veio_de := {} # rastro { casa: casa_anterior } - vai montar o caminho
-	
+	var veio_de := { } # rastro { casa: casa_anterior } - vai montar o caminho
+
 	## Refaz o caminho de trás para frente: destino -> ... -> origem,
 	## depois inverte. Não inclui a origem (a unidade já está lá).
 	func caminho_ate(destino: Vector2i) -> Array[Vector2i]:
@@ -58,9 +60,11 @@ class Alcance:
 		caminho.reverse()
 		return caminho
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_reconstruir()
+
 
 func _notification(what: int) -> void:
 	if not is_node_ready():
@@ -74,11 +78,14 @@ func _notification(what: int) -> void:
 
 #--- Conversões ---------
 
+
 func esta_dentro(celula: Vector2i) -> bool:
 	return celula.x >= 0 and celula.y >= 0 and celula.x < colunas and celula.y < linhas
 
+
 func indice(celula: Vector2i) -> int:
 	return celula.y * colunas + celula.x
+
 
 func celula_para_local(celula: Vector2i) -> Vector3:
 	return Vector3(
@@ -86,14 +93,17 @@ func celula_para_local(celula: Vector2i) -> Vector3:
 		altura_grid,
 		(celula.y + 0.5) * tamanho_celula,
 	)
-	
+
+
 func celula_para_mundo(celula: Vector2i) -> Vector3:
 	return to_global(celula_para_local(celula))
+
 
 func mundo_para_celula(ponto: Vector3) -> Vector2i:
 	var local := to_local(ponto)
 	var celula := Vector2i(floori(local.x / tamanho_celula), floori(local.z / tamanho_celula))
 	return celula if esta_dentro(celula) else CELULA_INVALIDA
+
 
 func celula_sob_mouse() -> Vector2i:
 	var camera := get_viewport().get_camera_3d()
@@ -101,10 +111,14 @@ func celula_sob_mouse() -> Vector2i:
 		return CELULA_INVALIDA
 	var mouse := get_viewport().get_mouse_position()
 	var plano := Plane(global_basis.y, global_position)
-	var ponto = plano.intersects_ray(camera.project_ray_origin(mouse), camera.project_ray_normal(mouse))
+	var ponto = plano.intersects_ray(
+		camera.project_ray_origin(mouse),
+		camera.project_ray_normal(mouse),
+	)
 	if ponto == null:
 		return CELULA_INVALIDA
 	return mundo_para_celula(ponto)
+
 
 ## Converte uma direção da TELA (W = (0,-1), D = (1,0)...) em um passo na GRADE,
 ## levando em conta para onde a câmera está olhando.
@@ -123,6 +137,7 @@ func direcao_da_tela(entrada: Vector2i) -> Vector2i:
 	return Vector2i(0, int(signf(plano.y)))
 
 #--- Visual -----------
+
 
 func _reconstruir() -> void:
 	if not is_node_ready():
@@ -147,6 +162,7 @@ func _reconstruir() -> void:
 	celulas.multimesh = mm
 	celulas.material_override = _criar_material()
 
+
 func _criar_material() -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -157,6 +173,7 @@ func _criar_material() -> StandardMaterial3D:
 
 #--- Marcadores ---------
 
+
 ## Todos os marcadores de um lado, incluindo os que estão dentro de pastas.
 func marcadores_unidade(lado: MarcadorUnidade.Lado) -> Array[MarcadorUnidade]:
 	var lista: Array[MarcadorUnidade] = []
@@ -165,23 +182,30 @@ func marcadores_unidade(lado: MarcadorUnidade.Lado) -> Array[MarcadorUnidade]:
 			lista.append(no)
 	return lista
 
+
 ## Triângulo amarelo no editor se dois marcadores dividirem uma casa
 ## ou se dois aliados usarem o mesmo membro da equipe.
 func _get_configuration_warnings() -> PackedStringArray:
 	var avisos: PackedStringArray = []
-	var casas := {}
-	var membros := {}
+	var casas := { }
+	var membros := { }
 	for no in find_children("*", "", true, false):
 		if not (no is MarcadorUnidade or no is MarcadorObstaculo):
 			continue
 		if casas.has(no.celula):
-			avisos.append("%s e %s estão na mesma casa %s." % [casas[no.celula].name, no.name, no.celula])
+			avisos.append(
+				"%s e %s estão na mesma casa %s." % [casas[no.celula].name, no.name, no.celula]
+			)
 		casas[no.celula] = no
 		if no is MarcadorUnidade and no.lado == MarcadorUnidade.Lado.ALIADO:
 			if membros.has(no.indice_equipe):
-				avisos.append("%s e %s usam o mesmo membro da equipe (%d)." % [membros[no.indice_equipe].name, no.name, no.indice_equipe])
+				avisos.append(
+					"%s e %s usam o mesmo membro da equipe (%d)."
+					% [membros[no.indice_equipe].name, no.name, no.indice_equipe]
+				)
 			membros[no.indice_equipe] = no
 	return avisos
+
 
 func marcador_em(celula: Vector2i) -> MarcadorUnidade:
 	for no in find_children("*", "", true, false):
@@ -190,6 +214,7 @@ func marcador_em(celula: Vector2i) -> MarcadorUnidade:
 	return null
 
 #--- Movimento ---------
+
 
 ## Busca em largura (BFS): espalha a partir da origem, um passo por vez,
 ## até gastar todo o movimento ou dar de cara com bloqueios.
@@ -224,7 +249,7 @@ func calcular_alcance(unidade: MarcadorUnidade, movimento: int) -> Alcance:
 
 ## Quem está em cada casa: { casa: marcador }.
 func _ocupacao() -> Dictionary:
-	var ocupacao := {}
+	var ocupacao := { }
 	for no in find_children("*", "", true, false):
 		if no is MarcadorUnidade or no is MarcadorObstaculo:
 			ocupacao[no.celula] = no
@@ -240,7 +265,20 @@ func _pode_passar(casa: Vector2i, unidade: MarcadorUnidade, ocupacao: Dictionary
 	return outro.lado == unidade.lado # aliado: passa por cima · inimigo: bloqueia
 
 
+func casas_no_alcance(origem: Vector2i, minimo: int, maximo: int) -> Array[Vector2i]:
+	var casas: Array[Vector2i] = []
+	for dy in range(-maximo, maximo + 1):
+		for dx in range(-maximo, maximo + 1):
+			var distancia := absi(dx) + absi(dy)
+			if distancia < minimo or distancia > maximo:
+				continue
+			var casa := origem + Vector2i(dx, dy)
+			if esta_dentro(casa):
+				casas.append(casa)
+	return casas
+
 #--- Destaques ---------
+
 
 func destacar(casas: Array[Vector2i], cor: Color) -> void:
 	for casa in casas:

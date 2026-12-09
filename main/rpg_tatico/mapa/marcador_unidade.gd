@@ -6,12 +6,12 @@ extends MarcadorCelula
 ## Aliado: escolhe o membro da equipe pela posição em GameManager.equipe.
 ## Inimigo: escolhe o DadoUnidade do inimigo.
 
-enum Lado { ALIADO, INIMIGO }
-
-const CORES := {
-	Lado.ALIADO: Color(0.3, 0.6, 1.0, 0.7),
-	Lado.INIMIGO: Color(1.0, 0.3, 0.3, 0.7),
+enum Lado {
+	ALIADO,
+	INIMIGO,
 }
+
+const CORES := { Lado.ALIADO: Color(0.3, 0.6, 1.0, 0.7), Lado.INIMIGO: Color(1.0, 0.3, 0.3, 0.7) }
 
 @export var lado := Lado.ALIADO:
 	set(valor):
@@ -21,12 +21,14 @@ const CORES := {
 		notify_property_list_changed() # mostra/esconde campos no Inspector
 		update_configuration_warnings()
 
-@export_range(0, 3) var indice_equipe := 0: # só para ALIADO
+@export_range(0, 3) var indice_equipe := 0:
+	# só para ALIADO
 	set(valor):
 		indice_equipe = valor
 		_avisar_tabuleiro()
 
-@export var unidade: DadoUnidade: # só para INIMIGO
+@export var unidade: DadoUnidade:
+	# só para INIMIGO
 	set(valor):
 		unidade = valor
 		update_configuration_warnings()
@@ -35,11 +37,17 @@ signal passo_dado(casa: Vector2i)
 
 const TEMPO_POR_CASA := 0.12 # segundos para atravessar uma casa
 
-var ja_moveu := false: # só existe durante a batalha (não é @export)
+var ja_moveu := false:
+	# só existe durante a batalha (não é @export)
 	set(valor):
 		ja_moveu = valor
 		if is_node_ready():
 			_atualizar_visual()
+
+var ja_agiu := false
+var vida_atual := 0
+var flora_atual := 0
+
 
 func dado() -> DadoUnidade:
 	if lado == Lado.INIMIGO:
@@ -48,6 +56,7 @@ func dado() -> DadoUnidade:
 	if indice_equipe < equipe.size():
 		return equipe[indice_equipe]
 	return null
+
 
 ## Anda pelo caminho, uma casa por vez, e só termina quando chegar.
 ## Quem chama pode esperar com: await marcador.andar(caminho)
@@ -62,10 +71,29 @@ func andar(caminho: Array[Vector2i]) -> void:
 	celula = caminho.back() # atualiza a casa lógica só no fim
 	ja_moveu = true
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super() # roda o _ready do MarcadorCelula (encaixe, visibilidade)
 	_atualizar_visual()
+	if not Engine.is_editor_hint():
+		var dado := dado()
+		if dado != null:
+			vida_atual = dado.vida
+			flora_atual = dado.flora
+
+
+func receber_dano(valor: int) -> void:
+	vida_atual = maxi(vida_atual - valor, 0)
+	if vida_atual == 0:
+		ser_derrotado()
+
+
+func ser_derrotado() -> void:
+	print("%s foi derrotado!" % dado().nome)
+	get_parent().remove_child(self)
+	queue_free()
+
 
 func _atualizar_visual() -> void:
 	if mesh == null:
@@ -78,6 +106,7 @@ func _atualizar_visual() -> void:
 	mat.albedo_color = CORES[lado].darkened(0.5) if ja_moveu else CORES[lado]
 	material_override = mat
 
+
 ## Esconde do Inspector o campo que não faz sentido para o lado escolhido.
 func _validate_property(property: Dictionary) -> void:
 	if property.name == "indice_equipe" and lado != Lado.ALIADO:
@@ -85,9 +114,11 @@ func _validate_property(property: Dictionary) -> void:
 	elif property.name == "unidade" and lado != Lado.INIMIGO:
 		property.usage = PROPERTY_USAGE_NO_EDITOR
 
+
 func _avisar_tabuleiro() -> void:
 	if Engine.is_editor_hint() and is_inside_tree() and _tabuleiro() != null:
 		_tabuleiro().update_configuration_warnings()
+
 
 func _get_configuration_warnings() -> PackedStringArray:
 	var avisos: PackedStringArray = super()

@@ -48,11 +48,7 @@ static func info(rotulo: String, valor: String) -> String:
 
 
 static func e_cura(dado: Resource) -> bool:
-	if dado is DadoFlor:
-		return dado.alvo == DadoFlor.Alvo.ALIADO
-	if dado is DadoAtaque:
-		return dado.alvo == DadoAtaque.Alvo.ALIADO
-	return false
+	return dado is DadoHabilidade and dado.alvo == DadoHabilidade.Alvo.ALIADO
 
 
 static func rotulo_efeito(dado: Resource) -> String:

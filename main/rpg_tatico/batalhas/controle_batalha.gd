@@ -3,18 +3,30 @@ extends Node
 
 ## Decide o que cada tecla faz em cada momento da batalha.
 
-enum Estado { NAVEGANDO, MENU_ACOES, ESCOLHENDO_DESTINO, MOVENDO }
+enum Estado {
+	NAVEGANDO,
+	MENU_ACOES,
+	ESCOLHENDO_DESTINO,
+	MOVENDO,
+	ESCOLHENDO_HABILIDADE,
+	ESCOLHENDO_ALVO,
+	FIM,
+}
 
 @export var mapa: MapaBatalha
 @export var menu_acoes: MenuAcoes
+@export var menu_habilidades: MenuHabilidades
 
 var estado := Estado.NAVEGANDO
 var selecionado: MarcadorUnidade
 var alcance: Tabuleiro.Alcance
+var habilidade: DadoHabilidade
+var casas_alvo: Array[Vector2i] = []
 
 
 func _ready() -> void:
 	menu_acoes.acao_escolhida.connect(_ao_escolher_acao)
+	menu_habilidades.habilidade_escolhida.connect(_ao_escolher_habilidade)
 
 
 func _process(_delta: float) -> void:
@@ -25,18 +37,26 @@ func _process(_delta: float) -> void:
 			_processar_menu()
 		Estado.ESCOLHENDO_DESTINO:
 			_processar_destino()
-		Estado.MOVENDO:
-			pass # animação rodando: ignora todos os controles
-
+		Estado.ESCOLHENDO_HABILIDADE:
+			_processar_habilidades()
+		Estado.ESCOLHENDO_ALVO:
+			_processar_alvo()
+		_:
+			pass
 
 # --- Estados ----------
+
 
 func _processar_navegacao() -> void:
 	if not Input.is_action_just_pressed(&"confirmar"):
 		return
 	var marcador := mapa.tabuleiro.marcador_em(mapa.cursor.celula)
-	if marcador != null and marcador.lado == MarcadorUnidade.Lado.ALIADO:
+	if (
+		marcador != null and marcador.lado == MarcadorUnidade.Lado.ALIADO
+		and not (marcador.ja_moveu and marcador.ja_agiu)
+	):
 		_selecionar(marcador)
+
 
 func _processar_menu() -> void:
 	if Input.is_action_just_pressed(&"andar_frente"):
@@ -48,6 +68,7 @@ func _processar_menu() -> void:
 	elif Input.is_action_just_pressed(&"cancelar"):
 		_voltar_para_navegacao()
 
+
 func _processar_destino() -> void:
 	if Input.is_action_just_pressed(&"confirmar"):
 		var casa := mapa.cursor.celula
@@ -56,7 +77,31 @@ func _processar_destino() -> void:
 	elif Input.is_action_just_pressed(&"cancelar"):
 		_cancelar_movimento()
 
+
+func _processar_habilidades() -> void:
+	if Input.is_action_just_pressed(&"andar_frente"):
+		menu_habilidades.mover_selecao(-1)
+	elif Input.is_action_just_pressed(&"andar_tras"):
+		menu_habilidades.mover_selecao(1)
+	elif Input.is_action_just_pressed(&"confirmar"):
+		menu_habilidades.confirmar()
+	elif Input.is_action_just_pressed(&"cancelar"):
+		menu_habilidades.fechar()
+		estado = Estado.MENU_ACOES
+		_abrir_menu()
+
+
+func _processar_alvo() -> void:
+	if Input.is_action_just_pressed(&"confirmar"):
+		var casa := mapa.cursor.celula
+		var alvo := mapa.tabuleiro.marcador_em(casa)
+		if casa in casas_alvo and alvo != null and alvo.lado == MarcadorUnidade.Lado.INIMIGO:
+			_executar_ataque(alvo)
+	elif Input.is_action_just_pressed(&"cancelar"):
+		_cancelar_alvo()
+
 # --- Transições ---------
+
 
 func _selecionar(marcador: MarcadorUnidade) -> void:
 	selecionado = marcador
@@ -64,25 +109,36 @@ func _selecionar(marcador: MarcadorUnidade) -> void:
 	mapa.cursor.ativo = false
 	_abrir_menu()
 
+
 func _ao_escolher_acao(acao: StringName) -> void:
 	match acao:
 		&"mover":
 			_comecar_movimento()
+		&"ataque":
+			_abrir_habilidades("Ataques", selecionado.dado().ataques_padroes)
+		&"flor":
+			_abrir_habilidades("Flores", GameManager.flores_do_membro(selecionado.dado()))
 		_:
 			print("%s escolheu: %s" % [_nome_do_aliado(selecionado), acao])
 			_voltar_para_navegacao()
 
+
 func _voltar_para_navegacao() -> void:
 	menu_acoes.fechar()
+	menu_habilidades.fechar()
 	mapa.tabuleiro.limpar_destaques()
 	alcance = null
+	habilidade = null
+	casas_alvo.clear()
 	selecionado = null
 	estado = Estado.NAVEGANDO
 	mapa.cursor.ativo = true
 
+
 func _nome_do_aliado(marcador: MarcadorUnidade) -> String:
 	var dado := marcador.dado()
 	return dado.nome if dado != null else "Aliado %d" % marcador.indice_equipe
+
 
 func _comecar_movimento() -> void:
 	alcance = mapa.tabuleiro.calcular_alcance(selecionado, selecionado.dado().movimento)
@@ -91,6 +147,7 @@ func _comecar_movimento() -> void:
 	estado = Estado.ESCOLHENDO_DESTINO
 	mapa.cursor.ativo = true
 
+
 func _cancelar_movimento() -> void:
 	mapa.tabuleiro.limpar_destaques()
 	alcance = null
@@ -98,6 +155,7 @@ func _cancelar_movimento() -> void:
 	mapa.cursor.ativo = false
 	estado = Estado.MENU_ACOES
 	_abrir_menu()
+
 
 func _mover_para(destino: Vector2i) -> void:
 	var caminho := alcance.caminho_ate(destino)
@@ -109,17 +167,111 @@ func _mover_para(destino: Vector2i) -> void:
 	selecionado.passo_dado.connect(mapa.cursor.ir_para) # cursor (e câmera) acompanham
 	await selecionado.andar(caminho)
 	selecionado.passo_dado.disconnect(mapa.cursor.ir_para)
-	
+
 	_verificar_fim_da_fase()
-	if estado == Estado.MOVENDO: # a fase não acabou: volta ao menu do personagem
-		estado = Estado.MENU_ACOES
-		_abrir_menu()
+	if estado == Estado.MOVENDO:
+		_depois_da_acao()
+
 
 func _abrir_menu() -> void:
 	var bloqueadas: Array[StringName] = []
 	if selecionado.ja_moveu:
 		bloqueadas.append(&"mover")
+	if selecionado.ja_agiu:
+		bloqueadas.append_array([&"ataque", &"flor", &"item"])
 	menu_acoes.abrir(_nome_do_aliado(selecionado), bloqueadas)
+
+
+func _abrir_habilidades(titulo: String, lista: Array) -> void:
+	var habilidades: Array[DadoHabilidade] = []
+	habilidades.assign(lista)
+	var dado := selecionado.dado()
+	menu_acoes.fechar()
+	estado = Estado.ESCOLHENDO_HABILIDADE
+	menu_habilidades.abrir(
+		"%s  ·  Flora %d/%d" % [titulo, selecionado.flora_atual, dado.flora],
+		habilidades,
+		selecionado.flora_atual,
+	)
+
+
+func _ao_escolher_habilidade(escolhida: DadoHabilidade) -> void:
+	if escolhida.alvo != DadoHabilidade.Alvo.INIMIGO:
+		print("Alvo '%s' ainda não implementado." % escolhida.nome_alvo())
+		return
+	habilidade = escolhida
+	menu_habilidades.fechar()
+	casas_alvo = mapa.tabuleiro.casas_no_alcance(
+		selecionado.celula,
+		habilidade.alcance_min,
+		habilidade.alcance_max,
+	)
+	mapa.tabuleiro.destacar(casas_alvo, Tabuleiro.COR_ATAQUE)
+	estado = Estado.ESCOLHENDO_ALVO
+	mapa.cursor.ativo = true
+
+
+func _cancelar_alvo() -> void:
+	mapa.tabuleiro.limpar_destaques()
+	casas_alvo.clear()
+	habilidade = null
+	mapa.cursor.ir_para(selecionado.celula)
+	mapa.cursor.ativo = false
+	estado = Estado.ESCOLHENDO_HABILIDADE
+	menu_habilidades.show()
+
+
+func _executar_ataque(alvo: MarcadorUnidade) -> void:
+	var atacante := selecionado.dado()
+	var defensor := alvo.dado()
+	var mult := Combate.multiplicador(habilidade, defensor)
+	var dano := Combate.calcular_dano(habilidade, atacante, defensor)
+
+	selecionado.flora_atual -= habilidade.custo_flora
+	selecionado.ja_agiu = true
+	print(
+		"%s usou %s (%s, x%.1f) em %s: %d de dano. Vida: %d → %d/%d"
+		% [
+			atacante.nome,
+			habilidade.nome,
+			Elementos.nome(habilidade.elemento),
+			mult,
+			defensor.nome,
+			dano,
+			alvo.vida_atual,
+			maxi(alvo.vida_atual - dano, 0),
+			defensor.vida,
+		]
+	)
+	alvo.receber_dano(dano)
+
+	mapa.tabuleiro.limpar_destaques()
+	casas_alvo.clear()
+	habilidade = null
+
+	if mapa.tabuleiro.marcadores_unidade(MarcadorUnidade.Lado.INIMIGO).is_empty():
+		_vencer()
+		return
+
+	mapa.cursor.ir_para(selecionado.celula)
+	mapa.cursor.ativo = false
+	_depois_da_acao()
+
+
+func _depois_da_acao() -> void:
+	if selecionado.ja_moveu and selecionado.ja_agiu:
+		_voltar_para_navegacao()
+	else:
+		estado = Estado.MENU_ACOES
+		_abrir_menu()
+
+
+func _vencer() -> void:
+	estado = Estado.FIM
+	mapa.cursor.ativo = false
+	print("--- Vitória! ---")
+	(get_parent() as Batalha2D).mostrar_resultado(true)
+
 
 ## PROVISÓRIO: quando todos os aliados já andaram, começa uma nova rodada.
 ## Quando existir o turno dos inimigos, é aqui que ele vai entrar.
@@ -131,4 +283,5 @@ func _verificar_fim_da_fase() -> void:
 	print("--- Todos os aliados se moveram: nova rodada ---")
 	for aliado in aliados:
 		aliado.ja_moveu = false
+		aliado.ja_agiu = false
 	_voltar_para_navegacao()

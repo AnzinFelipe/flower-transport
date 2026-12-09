@@ -1,24 +1,2 @@
 class_name DadoFlor
-extends Resource
-
-enum Alvo {
-	INIMIGO,
-	ALIADO,
-	AREA,
-}
-
-const NOMES_ALVO := ["Inimigo", "Aliado", "Área"]
-
-@export var nome: String = "Flor padrão"
-
-@export_group("Batalha")
-@export var alvo: Alvo = Alvo.INIMIGO
-@export var dano: int = 1
-@export var custo_flora: int = 1
-@export var elemento: Elementos.Tipo = Elementos.Tipo.NEUTRO
-@export_multiline var descricao: String = ""
-# Depois adicionar espaço na grid, efeito etc
-
-
-func nome_alvo() -> String:
-	return NOMES_ALVO[alvo]
+extends DadoHabilidade

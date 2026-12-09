@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d4cafteuqlppb"]
+
+[ext_resource type="Script" uid="uid://bgkop0jrb0stu" path="res://main/ui/batalha/menu_habilidades.gd" id="1_fuhel"]
+
+[node name="MenuHabilidades" type="PanelContainer" unique_id=1582893579]
+custom_minimum_size = Vector2(320, 0)
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -22.0
+offset_right = -200.0
+offset_bottom = 22.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("1_fuhel")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=493517909]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Lista" type="VBoxContainer" parent="MarginContainer" unique_id=2032806252]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="MarginContainer/Lista" unique_id=374196851]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"NomeDialogo"
+text = "Personagem"
+
+[node name="Opcoes" type="VBoxContainer" parent="MarginContainer/Lista" unique_id=2027885409]
+unique_name_in_owner = true
+layout_mode = 2
