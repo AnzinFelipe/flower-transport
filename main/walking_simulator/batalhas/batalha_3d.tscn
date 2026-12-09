@@ -60,10 +60,9 @@ billboard = 1
 text = "Aperte E para entrar na batalha"
 
 [node name="Decal" type="Decal" parent="." unique_id=1126762296]
-size = Vector3(1.2, 1, 1.2)
+size = Vector3(2, 1, 2)
 texture_albedo = SubResource("GradientTexture2D_g4v7s")
 texture_emission = SubResource("GradientTexture2D_wsfrj")
-emission_energy = 1.2
 modulate = Color(1, 1, 0, 1)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

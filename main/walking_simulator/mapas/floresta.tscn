@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://ta16ddkdbxwt"]
+
+[ext_resource type="PackedScene" uid="uid://c2o655ohxosvi" path="res://main/walking_simulator/mapas/terrenos/terreno_floresta.scn" id="1_igv3k"]
+[ext_resource type="PackedScene" uid="uid://dg3v4bu3m7fam" path="res://main/walking_simulator/personagens/npc.tscn" id="2_eyom8"]
+[ext_resource type="Resource" uid="uid://dwge3k7grlyma" path="res://main/dialogos/resgate_tulipa.dialogue" id="3_ift0y"]
+[ext_resource type="Resource" uid="uid://dy3dy25v1arl5" path="res://main/walking_simulator/missoes/dados/resgate_tulipa.tres" id="4_eltwj"]
+[ext_resource type="PackedScene" uid="uid://wtwdkmphcpvq" path="res://main/walking_simulator/batalhas/batalha_3d.tscn" id="5_7b3s7"]
+[ext_resource type="Resource" uid="uid://cqekgl7pmkl8u" path="res://main/rpg_tatico/batalhas/ilha_teste/dados/dado_batalha_teste.res" id="6_5wtiv"]
+[ext_resource type="PackedScene" uid="uid://hx015wjhos2a" path="res://main/walking_simulator/personagens/player.tscn" id="7_lwswe"]
+[ext_resource type="PackedScene" uid="uid://2ttct8b16oka" path="res://main/ui/menus/menu_pausa.tscn" id="8_ltvga"]
+[ext_resource type="Script" uid="uid://ddsvdymxqh6gw" path="res://main/walking_simulator/mapas/borda_neblina.gd" id="9_7dney"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eeq0j"]
+sky_top_color = Color(0.06903166, 0.32621044, 0.5305869, 1)
+sky_horizon_color = Color(0.4392157, 0.5529412, 0.827451, 1)
+ground_bottom_color = Color(0.4392157, 0.5529412, 0.827451, 1)
+ground_horizon_color = Color(0.4392157, 0.5529412, 0.827451, 1)
+
+[sub_resource type="Sky" id="Sky_57qmd"]
+sky_material = SubResource("ProceduralSkyMaterial_eeq0j")
+
+[sub_resource type="Environment" id="Environment_qjqdg"]
+background_mode = 2
+sky = SubResource("Sky_57qmd")
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.05
+glow_blend_mode = 0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.4272769, 0.5443503, 0.8073209, 1)
+fog_density = 1.0
+fog_sky_affect = 0.5
+fog_depth_begin = 30.0
+fog_depth_end = 80.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_albedo = Color(0.4392157, 0.5529412, 0.827451, 1)
+volumetric_fog_length = 80.0
+volumetric_fog_sky_affect = 0.5
+
+[node name="Floresta" type="Node3D" unique_id=201800746]
+
+[node name="Terreno" parent="." unique_id=1997345239 instance=ExtResource("1_igv3k")]
+
+[node name="Magnolia" parent="." unique_id=600437360 instance=ExtResource("2_eyom8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.522253, 0.97033834, 6.4065437)
+id = &"magnolia"
+dialogo = ExtResource("3_ift0y")
+missao = ExtResource("4_eltwj")
+
+[node name="Batalha3D" parent="." unique_id=495070088 instance=ExtResource("5_7b3s7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.565544, -0.07466793, -23.447569)
+batalha = ExtResource("6_5wtiv")
+
+[node name="Player" parent="." unique_id=1574198351 instance=ExtResource("7_lwswe")]
+transform = Transform3D(0.48049355, 0, -0.87699836, 0, 1, 0, 0.87699836, 0, 0.48049355, -45.307896, -0.19989109, 28.610722)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=789279715]
+transform = Transform3D(1, 0, 0, 0, 0.77609503, -0.630616, 0, 0.630616, 0.77609503, 0, 115.403824, 92.50141)
+light_color = Color(0.8288673, 0.9830468, 0.98705035, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1022973665]
+environment = SubResource("Environment_qjqdg")
+
+[node name="MenuPausa" parent="." unique_id=1872378648 instance=ExtResource("8_ltvga")]
+caminho_inicio = "uid://btq3altn7r2ud"
+
+[node name="BordaNeblina" type="Node3D" parent="." unique_id=1814120488]
+script = ExtResource("9_7dney")
+altura = 25.0
+cor = Color(0.4392157, 0.5568628, 0.827451, 1)
+brilho = Color(0.2879551, 0.40300003, 0.68085533, 1)
+suavidade_bordas = 1.5
+queda_com_altura = 0.08
