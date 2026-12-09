@@ -37,7 +37,7 @@ const TEMPO_POR_CASA := 0.12 # segundos para atravessar uma casa
 
 var ja_moveu := false: # só existe durante a batalha (não é @export)
 	set(valor):
-		ja_moveu = valor
+		vez_encerrada = valor
 		if is_node_ready():
 			_atualizar_visual()
 
@@ -75,7 +75,7 @@ func _atualizar_visual() -> void:
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = CORES[lado].darkened(0.5) if ja_moveu else CORES[lado]
+	mat.albedo_color = CORES[lado].darkened(0.5) if vez_encerrada else CORES[lado]
 	material_override = mat
 
 ## Esconde do Inspector o campo que não faz sentido para o lado escolhido.

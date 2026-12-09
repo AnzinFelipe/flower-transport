@@ -121,14 +121,14 @@ func _abrir_menu() -> void:
 		bloqueadas.append(&"mover")
 	menu_acoes.abrir(_nome_do_aliado(selecionado), bloqueadas)
 
-## PROVISÓRIO: quando todos os aliados já andaram, começa uma nova rodada.
+## PROVISÓRIO: quando todos os aliados encerraram a vez, começa uma nova rodada.
 ## Quando existir o turno dos inimigos, é aqui que ele vai entrar.
 func _verificar_fim_da_fase() -> void:
 	var aliados := mapa.tabuleiro.marcadores_unidade(MarcadorUnidade.Lado.ALIADO)
 	for aliado in aliados:
-		if not aliado.ja_moveu:
+		if not aliado.vez_encerrada:
 			return
-	print("--- Todos os aliados se moveram: nova rodada ---")
+	print("--- Todos os aliados encerraram suas ações: nova rodada ---")
 	for aliado in aliados:
 		aliado.ja_moveu = false
 	_voltar_para_navegacao()
