@@ -54,7 +54,7 @@ func _processar_navegacao() -> void:
 	var marcador := mapa.tabuleiro.marcador_em(mapa.cursor.celula)
 	if (
 		marcador != null and marcador.lado == MarcadorUnidade.Lado.ALIADO
-		and not (marcador.ja_moveu and marcador.ja_agiu)
+		and not _terminou(marcador)
 	):
 		_selecionar(marcador)
 
@@ -175,12 +175,7 @@ func _mover_para(destino: Vector2i) -> void:
 
 
 func _abrir_menu() -> void:
-	var bloqueadas: Array[StringName] = []
-	if selecionado.ja_moveu:
-		bloqueadas.append(&"mover")
-	if selecionado.ja_agiu:
-		bloqueadas.append_array([&"ataque", &"flor", &"item"])
-	menu_acoes.abrir(_nome_do_aliado(selecionado), bloqueadas)
+	menu_acoes.abrir(_nome_do_aliado(selecionado), _acoes_bloqueadas(selecionado))
 
 
 func _abrir_habilidades(titulo: String, lista: Array) -> void:
@@ -284,6 +279,20 @@ func _aplicar_dano(usuario: DadoUnidade, alvo: MarcadorUnidade) -> void:
 			defensor.vida,
 		]
 	)
+	var texto := "%d" % dano
+	var cor := Color.WHITE
+	var escala := 1.0
+	if mult == 0.0:
+		texto = "Imune"
+		cor = Color(0.7, 0.7, 0.7)
+	elif mult > 1.0:
+		texto += "!"
+		cor = Color(1.0, 0.85, 0.3)
+		escala = 1.3
+	elif mult < 1.0:
+		cor = Color(0.75, 0.75, 0.85)
+		escala = 0.85
+	_mostrar_numero(alvo, texto, cor, escala)
 	alvo.receber_dano(dano)
 
 
@@ -291,10 +300,15 @@ func _aplicar_cura(alvo: MarcadorUnidade) -> void:
 	var cura := Combate.calcular_cura(habilidade)
 	var antes := alvo.vida_atual
 	alvo.curar(cura)
+	_mostrar_numero(alvo, "+%d" % (alvo.vida_atual - antes), Color(0.45, 1.0, 0.5))
 	print(
 		"  → %s: +%d de vida. Vida: %d → %d/%d"
 		% [alvo.dado().nome, alvo.vida_atual - antes, antes, alvo.vida_atual, alvo.dado().vida]
 	)
+
+
+func _mostrar_numero(alvo: MarcadorUnidade, texto: String, cor: Color, escala := 1.0) -> void:
+	NumeroFlutuante.mostrar(mapa, alvo.global_position + Vector3.UP * 0.6, texto, cor, escala)
 
 
 func _alvos_em(casa: Vector2i) -> Array[MarcadorUnidade]:
@@ -317,11 +331,27 @@ func _alvos_em(casa: Vector2i) -> Array[MarcadorUnidade]:
 
 
 func _depois_da_acao() -> void:
-	if selecionado.ja_moveu and selecionado.ja_agiu:
+	if _terminou(selecionado):
 		_voltar_para_navegacao()
 	else:
 		estado = Estado.MENU_ACOES
 		_abrir_menu()
+
+
+func _acoes_bloqueadas(marcador: MarcadorUnidade) -> Array[StringName]:
+	var dado := marcador.dado()
+	var bloqueadas: Array[StringName] = [&"item"]
+	if marcador.ja_moveu:
+		bloqueadas.append(&"mover")
+	if marcador.ja_agiu or dado.ataques_padroes.is_empty():
+		bloqueadas.append(&"ataque")
+	if marcador.ja_agiu or GameManager.flores_do_membro(dado).is_empty():
+		bloqueadas.append(&"flor")
+	return bloqueadas
+
+
+func _terminou(marcador: MarcadorUnidade) -> bool:
+	return _acoes_bloqueadas(marcador).size() == MenuAcoes.ACOES.size()
 
 
 func _vencer() -> void:
