@@ -56,7 +56,7 @@ func _processar_navegacao() -> void:
 	var marcador := mapa.tabuleiro.marcador_em(mapa.cursor.celula)
 	if (
 		marcador != null and marcador.lado == MarcadorUnidade.Lado.ALIADO
-		and not _terminou(marcador)
+		and not marcador.vez_encerrada
 	):
 		_selecionar(marcador)
 
@@ -131,6 +131,8 @@ func _ao_escolher_acao(acao: StringName) -> void:
 			_abrir_habilidades("Ataques", selecionado.dado().ataques_padroes)
 		&"flor":
 			_abrir_habilidades("Flores", GameManager.flores_do_membro(selecionado.dado()))
+		&"esperar":
+			_encerrar_vez()
 		_:
 			print("%s escolheu: %s" % [_nome_do_aliado(selecionado), acao])
 			_voltar_para_navegacao()
@@ -181,10 +183,7 @@ func _mover_para(destino: Vector2i) -> void:
 	await selecionado.andar(caminho)
 	selecionado.passo_dado.disconnect(mapa.cursor.ir_para)
 
-	_verificar_fim_da_fase()
-	if estado == Estado.MOVENDO:
-		_depois_da_acao()
-
+	_depois_da_acao()
 
 func _abrir_menu() -> void:
 	menu_acoes.abrir(_nome_do_aliado(selecionado), _acoes_bloqueadas(selecionado))
@@ -346,7 +345,7 @@ func _alvos_em(casa: Vector2i) -> Array[MarcadorUnidade]:
 
 func _depois_da_acao() -> void:
 	if _terminou(selecionado):
-		_voltar_para_navegacao()
+		_encerrar_vez()
 	else:
 		estado = Estado.MENU_ACOES
 		_abrir_menu()
@@ -364,9 +363,19 @@ func _acoes_bloqueadas(marcador: MarcadorUnidade) -> Array[StringName]:
 	return bloqueadas
 
 
+## A vez acabou quando não sobra nenhuma ação de verdade (mover, atacar ou usar flor).
 func _terminou(marcador: MarcadorUnidade) -> bool:
-	return _acoes_bloqueadas(marcador).size() == MenuAcoes.ACOES.size()
+	var bloqueadas := _acoes_bloqueadas(marcador)
+	for acao: StringName in [&"mover", &"ataque", &"flor"]:
+		if acao not in bloqueadas:
+			return false
+	return true
 
+## Encerra a vez do personagem selecionado e confere se o turno acabou.
+func _encerrar_vez() -> void:
+	selecionado.vez_encerrada = true
+	_voltar_para_navegacao()
+	_verificar_fim_da_fase()
 
 func _vencer() -> void:
 	estado = Estado.FIM
@@ -382,8 +391,8 @@ func _verificar_fim_da_fase() -> void:
 	for aliado in aliados:
 		if not aliado.vez_encerrada:
 			return
-	print("--- Todos os aliados encerraram suas ações: nova rodada ---")
+	print("--- Todos os aliados encerraram a vez: nova rodada ---")
 	for aliado in aliados:
 		aliado.ja_moveu = false
 		aliado.ja_agiu = false
-	_voltar_para_navegacao()
+		aliado.vez_encerrada = false
