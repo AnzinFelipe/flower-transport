@@ -151,6 +151,7 @@ material_override = SubResource("StandardMaterial3D_nhtex")
 mesh = SubResource("PlaneMesh_ax8iy")
 script = ExtResource("6_petmw")
 celula = Vector2i(2, 2)
+visivel_no_jogo = true
 metadata/_custom_type_script = "uid://bbsh16mu13ou1"
 
 [node name="Parede2" type="MeshInstance3D" parent="Tabuleiro/Obstaculos" unique_id=319612407]
@@ -159,6 +160,7 @@ material_override = SubResource("StandardMaterial3D_03pfu")
 mesh = SubResource("PlaneMesh_ax8iy")
 script = ExtResource("6_petmw")
 celula = Vector2i(3, 2)
+visivel_no_jogo = true
 metadata/_custom_type_script = "uid://bbsh16mu13ou1"
 
 [node name="Cursor" type="MeshInstance3D" parent="Tabuleiro" unique_id=1534533750 node_paths=PackedStringArray("inicio")]

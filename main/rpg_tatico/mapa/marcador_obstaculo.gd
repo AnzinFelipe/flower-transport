@@ -14,5 +14,5 @@ func _ready() -> void:
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = Color(0.4, 0.4, 0.4, 0.8)
+	mat.albedo_color = Color(0.63, 0.63, 0.63, 0.8)
 	material_override = mat

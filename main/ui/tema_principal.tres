@@ -1,5 +1,17 @@
 [gd_resource type="Theme" format=3 uid="uid://dwcmn13bbv2dv"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aba_disabled"]
+content_margin_left = 26.0
+content_margin_top = 8.0
+content_margin_right = 26.0
+content_margin_bottom = 8.0
+bg_color = Color(0.29, 0.267, 0.345, 0.75)
+border_width_left = 6
+border_color = Color(0.227, 0.227, 0.29, 0.9)
+corner_radius_top_right = 6
+corner_radius_bottom_right = 28
+corner_detail = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aba_focus"]
 bg_color = Color(1, 0.851, 0.541, 0.1)
 border_width_left = 6
@@ -61,18 +73,6 @@ corner_detail = 10
 shadow_color = Color(0.043, 0.082, 0.188, 0.5)
 shadow_size = 1
 shadow_offset = Vector2(0, 4)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aba_disabled"]
-content_margin_left = 26.0
-content_margin_top = 8.0
-content_margin_right = 26.0
-content_margin_bottom = 8.0
-bg_color = Color(0.29, 0.267, 0.345, 0.75)
-border_width_left = 6
-border_color = Color(0.227, 0.227, 0.29, 0.9)
-corner_radius_top_right = 6
-corner_radius_bottom_right = 28
-corner_detail = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
 bg_color = Color(0.878, 0.376, 0.494, 1)
@@ -670,11 +670,11 @@ AbaMenu/colors/font_outline_color = Color(0.039, 0.165, 0.2, 1)
 AbaMenu/colors/font_pressed_color = Color(1, 0.851, 0.541, 1)
 AbaMenu/constants/outline_size = 4
 AbaMenu/font_sizes/font_size = 28
+AbaMenu/styles/disabled = SubResource("StyleBoxFlat_aba_disabled")
 AbaMenu/styles/focus = SubResource("StyleBoxFlat_aba_focus")
 AbaMenu/styles/hover = SubResource("StyleBoxFlat_aba_hover")
 AbaMenu/styles/normal = SubResource("StyleBoxFlat_aba_normal")
 AbaMenu/styles/pressed = SubResource("StyleBoxFlat_aba_hover")
-AbaMenu/styles/disabled = SubResource("StyleBoxFlat_aba_disabled")
 AbaMenuAtiva/base_type = &"AbaMenu"
 AbaMenuAtiva/colors/font_color = Color(1, 1, 1, 1)
 AbaMenuAtiva/colors/font_outline_color = Color(0.106, 0.082, 0.188, 1)
