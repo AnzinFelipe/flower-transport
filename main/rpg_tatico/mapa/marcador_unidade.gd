@@ -92,7 +92,12 @@ func receber_dano(valor: int) -> void:
 
 func curar(valor: int) -> void:
 	vida_atual = mini(vida_atual + valor, dado().vida)
+	
 
+func recuperar_flora(valor: int) -> int:
+	var antes := flora_atual
+	flora_atual = mini(flora_atual + valor, dado().flora)
+	return flora_atual - antes
 
 func ser_derrotado() -> void:
 	print("%s foi derrotado!" % dado().nome)
