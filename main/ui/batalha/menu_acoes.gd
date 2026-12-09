@@ -6,12 +6,12 @@ extends PanelContainer
 
 signal acao_escolhida(acao: StringName)
 
-const ACOES: Array[StringName] = [&"mover", &"ataque", &"flor", &"item", &"esperar"]
+const ACOES: Array[StringName] = [&"mover", &"ataque", &"flor", &"item", &"descansar"]
 
 var indice := 0
 
 @onready var titulo: Label = %Titulo
-@onready var botoes: Array[Button] = [%Mover, %Ataque, %Flor, %Item, %Esperar]
+@onready var botoes: Array[Button] = [%Mover, %Ataque, %Flor, %Item, %Descansar]
 
 func _ready() -> void:
 	hide()

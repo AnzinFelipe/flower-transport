@@ -23,7 +23,7 @@ var selecionado: MarcadorUnidade
 var alcance: Tabuleiro.Alcance
 var habilidade: DadoHabilidade
 var casas_alvo: Array[Vector2i] = []
-
+const FLORA_AO_DESCANSAR := 3 # quanto de flora o personagem recupera ao escolher Esperar
 
 func _ready() -> void:
 	menu_acoes.acao_escolhida.connect(_ao_escolher_acao)
@@ -131,8 +131,8 @@ func _ao_escolher_acao(acao: StringName) -> void:
 			_abrir_habilidades("Ataques", selecionado.dado().ataques_padroes)
 		&"flor":
 			_abrir_habilidades("Flores", GameManager.flores_do_membro(selecionado.dado()))
-		&"esperar":
-			_encerrar_vez()
+		&"descansar":
+			_descansar()
 		_:
 			print("%s escolheu: %s" % [_nome_do_aliado(selecionado), acao])
 			_voltar_para_navegacao()
@@ -318,6 +318,15 @@ func _aplicar_cura(alvo: MarcadorUnidade) -> void:
 		"  → %s: +%d de vida. Vida: %d → %d/%d"
 		% [alvo.dado().nome, alvo.vida_atual - antes, antes, alvo.vida_atual, alvo.dado().vida]
 	)
+
+func _descansar() -> void:
+	var recuperada := selecionado.recuperar_flora(FLORA_AO_DESCANSAR)
+	_mostrar_numero(selecionado, "+%d flora" % recuperada, PainelUnidade.COR_FLORA)
+	print("%s descansou e recuperou %d de flora (%d/%d)" % [
+		_nome_do_aliado(selecionado), recuperada, selecionado.flora_atual, selecionado.dado().flora,
+	])
+	_encerrar_vez()
+	_atualizar_painel()
 
 
 func _mostrar_numero(alvo: MarcadorUnidade, texto: String, cor: Color, escala := 1.0) -> void:
