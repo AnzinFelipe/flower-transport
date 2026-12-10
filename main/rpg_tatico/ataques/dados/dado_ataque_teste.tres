@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_fr8qo")
 nome = "Ataque de teste"
-dano = 10
+dano = 15
 elemento = 6
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

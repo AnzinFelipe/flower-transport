@@ -10,6 +10,7 @@ enum Estado {
 	MOVENDO,
 	ESCOLHENDO_HABILIDADE,
 	ESCOLHENDO_ALVO,
+	FASE_INIMIGA,
 	FIM,
 }
 
@@ -25,10 +26,16 @@ var habilidade: DadoHabilidade
 var casas_alvo: Array[Vector2i] = []
 const FLORA_AO_DESCANSAR := 3 # quanto de flora o personagem recupera ao escolher Esperar
 
+var ia: IAInimiga
+
 func _ready() -> void:
 	menu_acoes.acao_escolhida.connect(_ao_escolher_acao)
 	menu_habilidades.habilidade_escolhida.connect(_ao_escolher_habilidade)
 	mapa.cursor.celula_mudou.connect(_ao_mover_cursor)
+	ia = IAInimiga.new()
+	add_child(ia)
+	ia.controle = self
+	ia.mapa = mapa
 	_atualizar_painel()
 
 
@@ -97,7 +104,7 @@ func _processar_habilidades() -> void:
 func _processar_alvo() -> void:
 	if Input.is_action_just_pressed(&"confirmar"):
 		var casa := mapa.cursor.celula
-		var alvos := _alvos_em(casa)
+		var alvos := alvos_em(selecionado, habilidade, casa)
 		if casa in casas_alvo and not alvos.is_empty():
 			_usar_habilidade(alvos)
 	elif Input.is_action_just_pressed(&"cancelar"):
@@ -252,35 +259,56 @@ func _area_em(centro: Vector2i) -> Array[Vector2i]:
 
 
 func _usar_habilidade(alvos: Array[MarcadorUnidade]) -> void:
-	var usuario := selecionado.dado()
-	selecionado.flora_atual -= habilidade.custo_flora
-	selecionado.ja_agiu = true
-	print("%s usou %s (%s)" % [usuario.nome, habilidade.nome, Elementos.nome(habilidade.elemento)])
-
-	for alvo in alvos:
-		if habilidade.alvo == DadoHabilidade.Alvo.ALIADO:
-			_aplicar_cura(alvo)
-		else:
-			_aplicar_dano(usuario, alvo)
-	_atualizar_painel()
-
-	mapa.tabuleiro.limpar_destaques()
-	casas_alvo.clear()
-	habilidade = null
-
-	if mapa.tabuleiro.marcadores_unidade(MarcadorUnidade.Lado.INIMIGO).is_empty():
-		_vencer()
+	var usuario := selecionado
+	executar_habilidade(usuario, habilidade, alvos)
+	if estado == Estado.FIM:
 		return
 
-	mapa.cursor.ir_para(selecionado.celula)
+	mapa.cursor.ir_para(usuario.celula)
 	mapa.cursor.ativo = false
 	_depois_da_acao()
 
 
-func _aplicar_dano(usuario: DadoUnidade, alvo: MarcadorUnidade) -> void:
+## Executa uma habilidade de qualquer unidade (aliada ou inimiga).
+## É o ponto de entrada usado tanto pelo jogador quanto pela IA.
+func executar_habilidade(
+	usuario: MarcadorUnidade,
+	hab: DadoHabilidade,
+	alvos: Array[MarcadorUnidade],
+) -> void:
+	if not is_instance_valid(usuario):
+		return
+
+	var dado_usuario := usuario.dado()
+	usuario.flora_atual = maxi(usuario.flora_atual - hab.custo_flora, 0)
+	usuario.ja_agiu = true
+	print("%s usou %s (%s)" % [dado_usuario.nome, hab.nome, Elementos.nome(hab.elemento)])
+
+	for alvo in alvos:
+		if not is_instance_valid(alvo) or alvo.vida_atual <= 0:
+			continue
+		if hab.alvo == DadoHabilidade.Alvo.ALIADO:
+			_aplicar_cura(hab, alvo)
+		else:
+			_aplicar_dano(hab, dado_usuario, alvo)
+	_atualizar_painel()
+
+	mapa.tabuleiro.limpar_destaques()
+	casas_alvo.clear()
+	if habilidade == hab:
+		habilidade = null
+
+	if mapa.tabuleiro.marcadores_unidade(MarcadorUnidade.Lado.INIMIGO).is_empty():
+		_vencer()
+		return
+	if mapa.tabuleiro.marcadores_unidade(MarcadorUnidade.Lado.ALIADO).is_empty():
+		_derrota()
+
+
+func _aplicar_dano(hab: DadoHabilidade, usuario: DadoUnidade, alvo: MarcadorUnidade) -> void:
 	var defensor := alvo.dado()
-	var mult := Combate.multiplicador(habilidade, defensor)
-	var dano := Combate.calcular_dano(habilidade, usuario, defensor)
+	var mult := Combate.multiplicador(hab, defensor)
+	var dano := Combate.calcular_dano(hab, usuario, defensor)
 	print(
 		"  → %s: %d de dano (x%.1f). Vida: %d → %d/%d"
 		% [
@@ -309,8 +337,8 @@ func _aplicar_dano(usuario: DadoUnidade, alvo: MarcadorUnidade) -> void:
 	alvo.receber_dano(dano)
 
 
-func _aplicar_cura(alvo: MarcadorUnidade) -> void:
-	var cura := Combate.calcular_cura(habilidade)
+func _aplicar_cura(hab: DadoHabilidade, alvo: MarcadorUnidade) -> void:
+	var cura := Combate.calcular_cura(hab)
 	var antes := alvo.vida_atual
 	alvo.curar(cura)
 	_mostrar_numero(alvo, "+%d" % (alvo.vida_atual - antes), Color(0.45, 1.0, 0.5))
@@ -333,22 +361,40 @@ func _mostrar_numero(alvo: MarcadorUnidade, texto: String, cor: Color, escala :=
 	NumeroFlutuante.mostrar(mapa, alvo.global_position + Vector3.UP * 0.6, texto, cor, escala)
 
 
-func _alvos_em(casa: Vector2i) -> Array[MarcadorUnidade]:
+## Mostra um aviso no topo da tela (quem desenha é a Batalha2D).
+func avisar(texto: String, cor := Color(1.0, 0.9, 0.7)) -> void:
+	var batalha := get_parent() as Batalha2D
+	if batalha != null:
+		batalha.mostrar_aviso(texto, cor)
+
+
+## Quem a habilidade atinge ao ser centrada em `casa`.
+## Habilidades de dano (INIMIGO/AREA) atingem o lado oposto ao usuário;
+## habilidades de cura (ALIADO) atingem o próprio lado.
+func alvos_em(
+	usuario: MarcadorUnidade,
+	hab: DadoHabilidade,
+	casa: Vector2i,
+) -> Array[MarcadorUnidade]:
 	var alvos: Array[MarcadorUnidade] = []
-	match habilidade.alvo:
-		DadoHabilidade.Alvo.INIMIGO:
-			var marcador := mapa.tabuleiro.marcador_em(casa)
-			if marcador != null and marcador.lado == MarcadorUnidade.Lado.INIMIGO:
-				alvos.append(marcador)
-		DadoHabilidade.Alvo.ALIADO:
-			var marcador := mapa.tabuleiro.marcador_em(casa)
-			if marcador != null and marcador.lado == MarcadorUnidade.Lado.ALIADO:
-				alvos.append(marcador)
+	var lado_alvo := usuario.lado
+	if hab.alvo != DadoHabilidade.Alvo.ALIADO:
+		lado_alvo = (
+			MarcadorUnidade.Lado.INIMIGO
+			if usuario.lado == MarcadorUnidade.Lado.ALIADO
+			else MarcadorUnidade.Lado.ALIADO
+		)
+
+	match hab.alvo:
 		DadoHabilidade.Alvo.AREA:
-			for casa_area in _area_em(casa):
+			for casa_area in mapa.tabuleiro.casas_no_alcance(casa, 0, hab.raio_area):
 				var marcador := mapa.tabuleiro.marcador_em(casa_area)
-				if marcador != null and marcador.lado == MarcadorUnidade.Lado.INIMIGO:
+				if marcador != null and marcador.lado == lado_alvo:
 					alvos.append(marcador)
+		_:
+			var marcador := mapa.tabuleiro.marcador_em(casa)
+			if marcador != null and marcador.lado == lado_alvo:
+				alvos.append(marcador)
 	return alvos
 
 
@@ -396,20 +442,93 @@ func encerrar() -> void:
 	menu_habilidades.fechar()
 	painel_unidade.hide()
 
+
 func _vencer() -> void:
+	if estado == Estado.FIM:
+		return
 	print("--- Vitória! ---")
 	(get_parent() as Batalha2D).mostrar_resultado(true)
 
 
-## PROVISÓRIO: quando todos os aliados encerraram a vez, começa uma nova rodada.
-## Quando existir o turno dos inimigos, é aqui que ele vai entrar.
+func _derrota() -> void:
+	if estado == Estado.FIM:
+		return
+	estado = Estado.FIM
+	mapa.cursor.ativo = false
+	menu_acoes.fechar()
+	menu_habilidades.fechar()
+	print("--- Derrota... ---")
+	(get_parent() as Batalha2D).mostrar_resultado(false)
+
+
+## Quando todos os aliados encerraram a vez, começa a fase dos inimigos.
 func _verificar_fim_da_fase() -> void:
+	if estado == Estado.FIM or estado == Estado.FASE_INIMIGA:
+		return
+
 	var aliados := mapa.tabuleiro.marcadores_unidade(MarcadorUnidade.Lado.ALIADO)
+	if aliados.is_empty():
+		_derrota()
+		return
 	for aliado in aliados:
 		if not aliado.vez_encerrada:
 			return
-	print("--- Todos os aliados encerraram a vez: nova rodada ---")
+	_iniciar_fase_inimiga()
+
+
+## Cada inimigo age uma vez: move em direção aos aliados e ataca quando pode.
+func _iniciar_fase_inimiga() -> void:
+	estado = Estado.FASE_INIMIGA
+	selecionado = null
+	alcance = null
+	habilidade = null
+	casas_alvo.clear()
+	menu_acoes.fechar()
+	menu_habilidades.fechar()
+	mapa.tabuleiro.limpar_destaques()
+	mapa.cursor.ativo = false
+	print("--- Fase dos inimigos ---")
+	avisar("Fase dos inimigos", Color(1.0, 0.62, 0.6))
+	await get_tree().create_timer(0.5).timeout
+
+	var inimigos := mapa.tabuleiro.marcadores_unidade(MarcadorUnidade.Lado.INIMIGO)
+	for inimigo in inimigos:
+		if estado == Estado.FIM:
+			return
+		if not is_instance_valid(inimigo):
+			continue
+
+		inimigo.ja_moveu = false
+		inimigo.ja_agiu = false
+		inimigo.vez_encerrada = false
+		await ia.executar_turno(inimigo)
+
+		if estado == Estado.FIM:
+			return
+		if is_instance_valid(inimigo):
+			inimigo.vez_encerrada = true
+		if mapa.tabuleiro.marcadores_unidade(MarcadorUnidade.Lado.ALIADO).is_empty():
+			_derrota()
+			return
+
+	_comecar_nova_rodada()
+
+
+## Devolve a vez aos aliados e reinicia as flags de todo mundo.
+func _comecar_nova_rodada() -> void:
+	print("--- Nova rodada ---")
+	avisar("Sua vez", Color(0.72, 0.86, 1.0))
+	var aliados := mapa.tabuleiro.marcadores_unidade(MarcadorUnidade.Lado.ALIADO)
 	for aliado in aliados:
 		aliado.ja_moveu = false
 		aliado.ja_agiu = false
 		aliado.vez_encerrada = false
+	for inimigo in mapa.tabuleiro.marcadores_unidade(MarcadorUnidade.Lado.INIMIGO):
+		inimigo.vez_encerrada = false
+
+	estado = Estado.NAVEGANDO
+	selecionado = null
+	mapa.cursor.ativo = true
+	if not aliados.is_empty():
+		mapa.cursor.ir_para(aliados[0].celula)
+	_atualizar_painel()

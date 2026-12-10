@@ -61,13 +61,14 @@ func dado() -> DadoUnidade:
 
 ## Anda pelo caminho, uma casa por vez, e só termina quando chegar.
 ## Quem chama pode esperar com: await marcador.andar(caminho)
-func andar(caminho: Array[Vector2i]) -> void:
+## `tempo_por_casa` permite deixar a caminhada mais lenta (usado pela IA).
+func andar(caminho: Array[Vector2i], tempo_por_casa := TEMPO_POR_CASA) -> void:
 	var tabuleiro := _tabuleiro()
 	for casa in caminho:
 		passo_dado.emit(casa)
 		var alvo := tabuleiro.celula_para_mundo(casa) + tabuleiro.global_basis.y * 0.005
 		var tween := create_tween()
-		tween.tween_property(self, "global_position", alvo, TEMPO_POR_CASA)
+		tween.tween_property(self, "global_position", alvo, tempo_por_casa)
 		await tween.finished
 	celula = caminho.back() # atualiza a casa lógica só no fim
 	ja_moveu = true
