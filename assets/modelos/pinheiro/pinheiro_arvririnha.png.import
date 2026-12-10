@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cea6jdena2wak"
-path.s3tc="res://.godot/imported/arvririnha.png-b9172f0ed2533d0578cbdc0b78398728.s3tc.ctex"
+uid="uid://cs1q3p8r6elvk"
+path.s3tc="res://.godot/imported/pinheiro_arvririnha.png-d364522fb9e1370d8d63a19fb8198210.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "09b39ac60a997ec795eabba921407376"
+}
 
 [deps]
 
-source_file="res://assets/modelos/textures/arvririnha.png"
-dest_files=["res://.godot/imported/arvririnha.png-b9172f0ed2533d0578cbdc0b78398728.s3tc.ctex"]
+source_file="res://assets/modelos/pinheiro/pinheiro_arvririnha.png"
+dest_files=["res://.godot/imported/pinheiro_arvririnha.png-d364522fb9e1370d8d63a19fb8198210.s3tc.ctex"]
 
 [params]
 
