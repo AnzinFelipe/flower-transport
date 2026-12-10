@@ -1,34 +1,34 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://b7afn5magoj0w"]
 
-[ext_resource type="Script" path="res://main/ui/menus/menu_configuracoes.gd" id="1_cfg"]
+[ext_resource type="Script" uid="uid://fioi7lji23x5" path="res://main/ui/menus/menu_configuracoes.gd" id="1_cfg"]
 
-[node name="MenuConfiguracoes" type="PanelContainer"]
+[node name="MenuConfiguracoes" type="PanelContainer" unique_id=2058734386]
 custom_minimum_size = Vector2(620, 0)
 size_flags_horizontal = 4
 script = ExtResource("1_cfg")
 
-[node name="VBox" type="VBoxContainer" parent="."]
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1255437223]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Titulo" type="Label" parent="VBox"]
+[node name="Titulo" type="Label" parent="VBox" unique_id=498600156]
 layout_mode = 2
 theme_type_variation = &"TituloPainel"
 text = "Configurações"
 
-[node name="HSeparator" type="HSeparator" parent="VBox"]
+[node name="HSeparator" type="HSeparator" parent="VBox" unique_id=1883349630]
 layout_mode = 2
 
-[node name="LinhaVolume" type="HBoxContainer" parent="VBox"]
+[node name="LinhaVolume" type="HBoxContainer" parent="VBox" unique_id=856065649]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Rotulo" type="Label" parent="VBox/LinhaVolume"]
+[node name="Rotulo" type="Label" parent="VBox/LinhaVolume" unique_id=368589201]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 text = "Volume geral"
 
-[node name="Volume" type="HSlider" parent="VBox/LinhaVolume"]
+[node name="Volume" type="HSlider" parent="VBox/LinhaVolume" unique_id=391273346]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -36,7 +36,7 @@ size_flags_vertical = 4
 step = 5.0
 value = 100.0
 
-[node name="ValorVolume" type="Label" parent="VBox/LinhaVolume"]
+[node name="ValorVolume" type="Label" parent="VBox/LinhaVolume" unique_id=143876219]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 0)
 layout_mode = 2
@@ -44,12 +44,12 @@ theme_type_variation = &"TextoPainel"
 text = "100%"
 horizontal_alignment = 2
 
-[node name="TelaCheia" type="CheckButton" parent="VBox"]
+[node name="TelaCheia" type="CheckButton" parent="VBox" unique_id=359591877]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Tela cheia"
 
-[node name="Voltar" type="Button" parent="VBox"]
+[node name="Voltar" type="Button" parent="VBox" unique_id=1030517262]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8

@@ -214,7 +214,6 @@ physics_interpolation_mode = 1
 top_level = true
 position = Vector2(203.5, -123.494)
 zoom = Vector2(1.309, 1.309)
-process_callback = 0
 position_smoothing_speed = 8.0
 editor_draw_limits = true
 

@@ -329,3 +329,4 @@ caminho_inicio = "uid://btq3altn7r2ud"
 stream = ExtResource("10_k3sfm")
 volume_db = -3.0
 autoplay = true
+parameters/looping = true

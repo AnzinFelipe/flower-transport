@@ -2,6 +2,30 @@
 
 [ext_resource type="Script" uid="uid://d0k2wndjj0ifm" path="res://addons/dialogue_manager/components/cue_list.gd" id="1_5qqmd"]
 
+[sub_resource type="DPITexture" id="DPITexture_g2sxj"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#ff5d5d\" d=\"M2 1v8.586l1.293-1.293a1 1 0 0 1 1.414 0L7 10.587l2.293-2.293a1 1 0 0 1 1.414 0L13 10.586l1-1V6H9V1H2zm8 0v4h4zm-6 9.414-2 2V15h12v-2.586l-.293.293a1 1 0 0 1-1.414 0L10 10.414l-2.293 2.293a1 1 0 0 1-1.414 0L4 10.414z\"/></svg>
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+bg_color = Color(0.047, 0.243, 0.282, 0.85)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.106, 0.416, 0.451, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 8
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 8
+corner_detail = 10
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 14
+shadow_offset = Vector2(0, 6)
+
 [node name="CueList" type="VBoxContainer" unique_id=1743153913]
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,15 +45,18 @@ layout_mode = 2
 size_flags_horizontal = 3
 placeholder_text = "Filter cues"
 clear_button_enabled = true
+right_icon = SubResource("DPITexture_g2sxj")
 
 [node name="MenuButton" type="MenuButton" parent="Toolbar" unique_id=118120877]
 unique_name_in_owner = true
 layout_mode = 2
+icon = SubResource("DPITexture_g2sxj")
 
 [node name="List" type="ItemList" parent="." unique_id=647368384]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 allow_reselect = true
 
 [connection signal="theme_changed" from="." to="." method="_on_theme_changed"]
