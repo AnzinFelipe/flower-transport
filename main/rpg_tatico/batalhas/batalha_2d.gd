@@ -10,9 +10,13 @@ var venceu := false
 var resultado_mostrado := false
 
 @onready var info: Label = %Info
+@onready var aviso: Label = %Aviso
+@onready var mapa: MapaBatalha = $Fundo3d/SubViewportContainer/SubViewport/MapaBatalha
 @onready var botao_vitoria: Button = %Vitoria
 @onready var botao_derrota: Button = %Derrota
 @onready var botao_continuar: Button = %Continuar
+
+var _tween_aviso: Tween
 
 
 func setup(novo_dado: DadoBatalha, nova_equipe: Array[DadoUnidade]) -> void:
@@ -22,8 +26,25 @@ func setup(novo_dado: DadoBatalha, nova_equipe: Array[DadoUnidade]) -> void:
 
 func _ready() -> void:
 	botao_continuar.visible = false
+	aviso.modulate.a = 0.0
 	info.text = montar_texto_inicial()
 	botao_vitoria.grab_focus.call_deferred()
+
+
+## Mostra uma mensagem curta no topo da tela (usada pela IA dos inimigos).
+func mostrar_aviso(
+	texto: String,
+	cor := Color(1.0, 0.9, 0.7),
+	duracao := 1.6,
+) -> void:
+	aviso.text = texto
+	aviso.add_theme_color_override("font_color", cor)
+	aviso.modulate.a = 1.0
+	if _tween_aviso != null and _tween_aviso.is_valid():
+		_tween_aviso.kill()
+	_tween_aviso = create_tween()
+	_tween_aviso.tween_interval(duracao)
+	_tween_aviso.tween_property(aviso, "modulate:a", 0.0, 0.45)
 
 
 func montar_texto_inicial() -> String:
@@ -33,9 +54,20 @@ func montar_texto_inicial() -> String:
 		linhas.append("      Flores: %s" % nomes_das_flores(GameManager.flores_do_membro(membro)))
 	linhas.append("")
 	linhas.append("Inimigos:")
-	for inimigo in dado.inimigos:
-		linhas.append("  - %s (HP %d)" % [inimigo.nome, inimigo.vida])
-		linhas.append("      Flores: %s" % nomes_das_flores(inimigo.flores))
+	# O tabuleiro é a fonte da verdade: lista os inimigos que realmente estão nele.
+	# `dado.inimigos` fica só como reserva para cenas sem marcadores.
+	var inimigos := mapa.tabuleiro.marcadores_unidade(MarcadorUnidade.Lado.INIMIGO)
+	if inimigos.is_empty():
+		for inimigo in dado.inimigos:
+			linhas.append("  - %s (HP %d)" % [inimigo.nome, inimigo.vida])
+			linhas.append("      Flores: %s" % nomes_das_flores(inimigo.flores))
+	else:
+		for marcador in inimigos:
+			var inimigo := marcador.dado()
+			if inimigo == null:
+				continue
+			linhas.append("  - %s (HP %d)" % [inimigo.nome, marcador.vida_atual])
+			linhas.append("      Flores: %s" % nomes_das_flores(inimigo.flores))
 	return "\n".join(linhas)
 
 
