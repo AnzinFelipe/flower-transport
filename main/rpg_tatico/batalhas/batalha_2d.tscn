@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c1el1uuni2g0w" path="res://main/rpg_tatico/batalhas/batalha_2d.gd" id="1_7ub3w"]
 [ext_resource type="PackedScene" uid="uid://cmdo1qe1tieie" path="res://main/ui/menus/menu_batalha.tscn" id="2_bj6ap"]
 [ext_resource type="PackedScene" uid="uid://djle5khqofiob" path="res://main/rpg_tatico/mapa/mapa_batalha.tscn" id="2_wc3er"]
+[ext_resource type="PackedScene" uid="uid://bm5ku1uepi6fu" path="res://main/ui/batalha/painel_resultado.tscn" id="3_hi40u"]
 [ext_resource type="PackedScene" uid="uid://db1w0d24u26j7" path="res://main/ui/batalha/menu_acoes.tscn" id="3_v0rag"]
 [ext_resource type="Script" uid="uid://cyaddbi4l0imt" path="res://main/rpg_tatico/batalhas/controle_batalha.gd" id="4_drl2o"]
 [ext_resource type="PackedScene" uid="uid://d4cafteuqlppb" path="res://main/ui/batalha/menu_habilidades.tscn" id="4_sx2ax"]
@@ -62,10 +63,6 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Info" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1540231861]
-unique_name_in_owner = true
-layout_mode = 2
-
 [node name="Vitoria" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1837237988]
 unique_name_in_owner = true
 visible = false
@@ -78,10 +75,9 @@ visible = false
 layout_mode = 2
 text = "Perder"
 
-[node name="Continuar" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1161857207]
+[node name="PainelResultado" parent="CanvasLayer/VBoxContainer" unique_id=76761896 instance=ExtResource("3_hi40u")]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Continuar"
 
 [node name="MenuAcoes" parent="CanvasLayer" unique_id=1582893579 instance=ExtResource("3_v0rag")]
 
@@ -101,4 +97,3 @@ visible = false
 
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Vitoria" to="." method="_on_vitoria_pressed"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Derrota" to="." method="_on_derrota_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/Continuar" to="." method="_on_continuar_pressed"]

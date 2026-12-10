@@ -432,13 +432,20 @@ func _encerrar_vez() -> void:
 	_voltar_para_navegacao()
 	_verificar_fim_da_fase()
 
+## Fim da batalha: trava os controles e esconde toda a interface da luta.
+func encerrar() -> void:
+	estado = Estado.FIM
+	mapa.cursor.ativo = false
+	mapa.cursor.visible = false
+	mapa.tabuleiro.limpar_destaques()
+	menu_acoes.fechar()
+	menu_habilidades.fechar()
+	painel_unidade.hide()
+
+
 func _vencer() -> void:
 	if estado == Estado.FIM:
 		return
-	estado = Estado.FIM
-	mapa.cursor.ativo = false
-	menu_acoes.fechar()
-	menu_habilidades.fechar()
 	print("--- Vitória! ---")
 	(get_parent() as Batalha2D).mostrar_resultado(true)
 

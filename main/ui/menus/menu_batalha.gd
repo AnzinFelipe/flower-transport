@@ -30,7 +30,29 @@ func pode_abrir() -> bool:
 
 
 func ao_abrir() -> void:
-	texto_membros.text = batalha.montar_texto_inicial()
+	texto_membros.text = _montar_texto_equipe()
+
+
+func _montar_texto_equipe() -> String:
+	var linhas: PackedStringArray = ["Batalha: %s" % batalha.dado.nome, "", "Equipe:"]
+	for membro in batalha.equipe:
+		linhas.append("  - %s (HP %d)" % [membro.nome, membro.vida])
+		linhas.append("      Flores: %s" % _nomes_das_flores(GameManager.flores_do_membro(membro)))
+	linhas.append("")
+	linhas.append("Inimigos:")
+	for inimigo in batalha.dado.inimigos:
+		linhas.append("  - %s (HP %d)" % [inimigo.nome, inimigo.vida])
+		linhas.append("      Flores: %s" % _nomes_das_flores(inimigo.flores))
+	return "\n".join(linhas)
+
+
+func _nomes_das_flores(lista: Array[DadoFlor]) -> String:
+	if lista.is_empty():
+		return "nenhuma"
+	var nomes: PackedStringArray = []
+	for flor in lista:
+		nomes.append(flor.nome)
+	return ", ".join(nomes)
 
 
 func reiniciar() -> void:
