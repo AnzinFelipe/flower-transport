@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b4pjcofbjil0t"
-path="res://.godot/imported/pinheiro.blend-aeb5fd0827fa5b4ed2689848d8d654be.scn"
+uid="uid://buxo3qo70eih"
+path="res://.godot/imported/pedrinha.blend-1a4ac059ab76867bf1b90dad5f26c43a.scn"
 
 [deps]
 
-source_file="res://assets/modelos/pinheiro.blend"
-dest_files=["res://.godot/imported/pinheiro.blend-aeb5fd0827fa5b4ed2689848d8d654be.scn"]
+source_file="res://assets/imagens/pedrinha.blend"
+dest_files=["res://.godot/imported/pedrinha.blend-1a4ac059ab76867bf1b90dad5f26c43a.scn"]
 
 [params]
 
@@ -42,8 +42,8 @@ materials/extract_path=""
 _subresources={}
 blender/nodes/visible=0
 blender/nodes/active_collection_only=false
-blender/nodes/punctual_lights=false
-blender/nodes/cameras=false
+blender/nodes/punctual_lights=true
+blender/nodes/cameras=true
 blender/nodes/custom_properties=true
 blender/nodes/modifiers=1
 blender/meshes/vertex_colors=1

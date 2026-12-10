@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cm5d0uj5418u0"]
 
-[ext_resource type="PackedScene" uid="uid://b4pjcofbjil0t" path="res://assets/modelos/pinheiro.blend" id="1_thbi5"]
+[ext_resource type="PackedScene" uid="uid://c26ol122jxl2h" path="res://assets/modelos/pinheiro/pinheiro.glb" id="1_thbi5"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_g4v7s"]
 height = 17.20581

@@ -2,17 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bjfo7uruq76rt"
-path.s3tc="res://.godot/imported/pranta no pimbas.png-bf79293d4137489d325338dc8c4f80ee.s3tc.ctex"
+uid="uid://dixggg5kbfvub"
+path.s3tc="res://.godot/imported/pinheiro_pranta no pimbas.png-67e200001c6c856925cbca72a566a6ec.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
+generator_parameters={
+"md5": "750766e5bdbb200e388a184c9f7d3adb"
+}
 
 [deps]
 
-source_file="res://assets/modelos/textures/pranta no pimbas.png"
-dest_files=["res://.godot/imported/pranta no pimbas.png-bf79293d4137489d325338dc8c4f80ee.s3tc.ctex"]
+source_file="res://assets/modelos/pinheiro/pinheiro_pranta no pimbas.png"
+dest_files=["res://.godot/imported/pinheiro_pranta no pimbas.png-67e200001c6c856925cbca72a566a6ec.s3tc.ctex"]
 
 [params]
 
