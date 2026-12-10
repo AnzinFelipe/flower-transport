@@ -3,7 +3,7 @@ extends Area3D
 
 @export var batalha: DadoBatalha
 
-@export var dica: String = "Aperte {interagir} para entrar na batalha"
+@export var dica: String = "Aperte {interagir} para interagir"
 
 @onready var texto: Label3D = %Texto
 @onready var luz: OmniLight3D = %Luz

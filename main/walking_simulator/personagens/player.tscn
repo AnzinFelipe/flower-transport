@@ -34,6 +34,7 @@ priority = 5
 follow_mode = 6
 follow_target = NodePath("../Pivo")
 tween_resource = SubResource("Resource_pu4q6")
+tween_on_load = false
 follow_damping = true
 follow_distance = 5.0
 spring_length = 5.0

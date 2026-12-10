@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx46ufpvells4"
-path="res://.godot/imported/Edoras.png-0064db70458a17c7cb52ce62e5699297.ctex"
+uid="uid://b8fkq550yseii"
+path="res://.godot/imported/Roderick.png-828f3d3fdd9f83cd80ca75795dccff85.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/equipe/retratos/Edoras.png"
-dest_files=["res://.godot/imported/Edoras.png-0064db70458a17c7cb52ce62e5699297.ctex"]
+source_file="res://assets/imagens/equipe/retratos/Roderick.png"
+dest_files=["res://.godot/imported/Roderick.png-828f3d3fdd9f83cd80ca75795dccff85.ctex"]
 
 [params]
 

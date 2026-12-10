@@ -1,0 +1,290 @@
+[gd_scene format=3 uid="uid://ta16ddkdbxwt"]
+
+[ext_resource type="PackedScene" uid="uid://c2o655ohxosvi" path="res://main/walking_simulator/mapas/terrenos/terreno_floresta.scn" id="1_igv3k"]
+[ext_resource type="PackedScene" uid="uid://dg3v4bu3m7fam" path="res://main/walking_simulator/personagens/npc.tscn" id="2_eyom8"]
+[ext_resource type="Resource" uid="uid://dwge3k7grlyma" path="res://main/dialogos/resgate_tulipa.dialogue" id="3_ift0y"]
+[ext_resource type="Resource" uid="uid://dy3dy25v1arl5" path="res://main/walking_simulator/missoes/dados/resgate_tulipa.tres" id="4_eltwj"]
+[ext_resource type="PackedScene" uid="uid://wtwdkmphcpvq" path="res://main/walking_simulator/batalhas/batalha_3d.tscn" id="5_7b3s7"]
+[ext_resource type="Resource" uid="uid://cqekgl7pmkl8u" path="res://main/rpg_tatico/batalhas/ilha_teste/dados/dado_batalha_teste.res" id="6_5wtiv"]
+[ext_resource type="PackedScene" uid="uid://hx015wjhos2a" path="res://main/walking_simulator/personagens/player.tscn" id="7_lwswe"]
+[ext_resource type="PackedScene" uid="uid://2ttct8b16oka" path="res://main/ui/menus/menu_pausa.tscn" id="8_ltvga"]
+[ext_resource type="Script" uid="uid://ddsvdymxqh6gw" path="res://main/walking_simulator/mapas/borda_neblina.gd" id="9_7dney"]
+[ext_resource type="AudioStream" uid="uid://bs6mb6veh3pqh" path="res://assets/musicas/back-to-you.mp3" id="10_k3sfm"]
+[ext_resource type="PackedScene" uid="uid://cm5d0uj5418u0" path="res://main/walking_simulator/objetos/pinheiro.tscn" id="11_lcfwl"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eeq0j"]
+sky_top_color = Color(0.13730884, 0.17023095, 0.5018392, 1)
+sky_horizon_color = Color(0.4392157, 0.5529412, 0.827451, 1)
+ground_bottom_color = Color(0.4392157, 0.5529412, 0.827451, 1)
+ground_horizon_color = Color(0.4392157, 0.5529412, 0.827451, 1)
+
+[sub_resource type="Sky" id="Sky_57qmd"]
+sky_material = SubResource("ProceduralSkyMaterial_eeq0j")
+
+[sub_resource type="Environment" id="Environment_qjqdg"]
+background_mode = 2
+sky = SubResource("Sky_57qmd")
+glow_enabled = true
+glow_intensity = 0.8
+glow_bloom = 0.05
+glow_blend_mode = 0
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.4272769, 0.5443503, 0.8073209, 1)
+fog_density = 1.0
+fog_sky_affect = 0.5
+fog_depth_begin = 30.0
+fog_depth_end = 80.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_albedo = Color(0.4392157, 0.5529412, 0.827451, 1)
+volumetric_fog_length = 80.0
+volumetric_fog_sky_affect = 0.5
+
+[node name="Floresta" type="Node3D" unique_id=201800746]
+
+[node name="Fundo3d" type="CanvasLayer" parent="." unique_id=954646916]
+layer = -1
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Fundo3d" unique_id=1407327763]
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+stretch_shrink = 4
+
+[node name="SubViewport" type="SubViewport" parent="Fundo3d/SubViewportContainer" unique_id=1713536465]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(480, 270)
+render_target_update_mode = 4
+
+[node name="Terreno" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1997345239 instance=ExtResource("1_igv3k")]
+
+[node name="Magnolia" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=600437360 instance=ExtResource("2_eyom8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.522253, 0.97033834, 6.4065437)
+id = &"magnolia"
+dialogo = ExtResource("3_ift0y")
+missao = ExtResource("4_eltwj")
+
+[node name="Batalha3D" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=495070088 instance=ExtResource("5_7b3s7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.565544, -0.07466793, -23.447569)
+batalha = ExtResource("6_5wtiv")
+
+[node name="Player" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1574198351 instance=ExtResource("7_lwswe")]
+transform = Transform3D(0.48049355, 0, -0.87699836, 0, 1, 0, 0.87699836, 0, 0.48049355, -45.307896, -0.19989109, 28.610722)
+
+[node name="Pinheiros" type="Node3D" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1905940604]
+
+[node name="Pinheiro" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=947734642 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, -1.8136172, 40)
+
+[node name="Pinheiro39" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=2030191677 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 0.9886882, -0.1499855, 0, 0.1499855, 0.9886882, -39, -1.8136172, 52.830574)
+
+[node name="Pinheiro25" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=802641200 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.206686, -1.8136172, 33.77362)
+
+[node name="Pinheiro13" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1802105149 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.38777, -1.8136172, 9.7112465)
+
+[node name="Pinheiro14" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=487053797 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.345783, -1.8136172, 9.7112465)
+
+[node name="Pinheiro15" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1359488735 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.00584, -1.8136172, -2.1092224)
+
+[node name="Pinheiro16" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=344621103 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.297778, -1.8136172, -2.1092224)
+
+[node name="Pinheiro17" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1954274006 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.297778, -1.8136172, 32.658455)
+
+[node name="Pinheiro18" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=261453454 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.791546, -1.8136172, 40.904835)
+
+[node name="Pinheiro19" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=2032475682 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.418827, -1.8136172, 52.694344)
+
+[node name="Pinheiro20" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=643296198 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.696135, -1.4286454, 52.694344)
+
+[node name="Pinheiro21" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=244424421 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.086187, -1.8136172, 47.391106)
+
+[node name="Pinheiro36" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1227041586 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72719574, -1.8136172, 47.391106)
+
+[node name="Pinheiro37" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=834553279 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72719574, -1.8136172, 32.040024)
+
+[node name="Pinheiro38" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1366888507 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.593164, -1.8136172, 35.144997)
+
+[node name="Pinheiro22" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1401401492 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8740692, -1.8136172, -10.803137)
+
+[node name="Pinheiro26" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=2100932413 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7609415, -1.8136172, 7.232729)
+
+[node name="Pinheiro27" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=449803957 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.586734, -1.8136172, 4.114111)
+
+[node name="Pinheiro28" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=2127015481 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.170628, -1.8136172, 4.114111)
+
+[node name="Pinheiro43" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1511900134 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.8671, -1.8136172, -7.554656)
+
+[node name="Pinheiro44" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1950894146 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.40408, -1.8136172, -7.554656)
+
+[node name="Pinheiro45" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1234779480 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70.20445, -1.8136172, -7.554656)
+
+[node name="Pinheiro46" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=699639467 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.266663, -1.8136172, -17.550228)
+
+[node name="Pinheiro49" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1356007965 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 0.9873614, 0.15848497, 0, -0.15848497, 0.9873614, 72.5911, -1.8136172, -17.550228)
+
+[node name="Pinheiro47" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=585940793 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 74.854866, -1.8136172, -27.066957)
+
+[node name="Pinheiro48" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1376057703 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 0.9964503, -0.084183365, 0, 0.084183365, 0.9964503, 68.168015, -1.8136172, -34.261036)
+
+[node name="Pinheiro50" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=516919941 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 0.9964503, -0.084183365, 0, 0.084183365, 0.9964503, 68.168015, -1.8136172, -45.39785)
+
+[node name="Pinheiro51" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1329581637 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 0.9964503, -0.084183365, 0, 0.084183365, 0.9964503, 74.66663, -1.8136172, -52.973316)
+
+[node name="Pinheiro54" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=916264503 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 0.9964503, -0.084183365, 0, 0.084183365, 0.9964503, 36.934586, -1.8136172, -52.973316)
+
+[node name="Pinheiro55" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=219774883 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 0.9964503, -0.084183365, 0, 0.084183365, 0.9964503, 36.934586, -1.8136172, -43.785263)
+
+[node name="Pinheiro64" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=2009343142 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(0.97307706, 0.22966199, -0.019402592, -0.23048012, 0.9696229, -0.0819169, 0, 0.084183365, 0.9964503, 18.091526, 4.893563, -43.785263)
+
+[node name="Pinheiro63" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=2037555258 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 0.9964503, -0.084183365, 0, 0.084183365, 0.9964503, 39.488712, -1.8136172, -34.337605)
+
+[node name="Pinheiro56" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=458494277 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(0.99277246, -0.11958562, 0.010102982, 0.12001162, 0.9892484, -0.08357493, 0, 0.084183365, 0.9964503, 29.314709, -1.8136172, -31.124119)
+
+[node name="Pinheiro57" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=842880552 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(0.99504614, 0.09483064, 0.029837975, -0.0936997, 0.99490315, -0.037260294, -0.03321931, 0.034279883, 0.99886024, 13.045082, 4.066544, -31.124119)
+
+[node name="Pinheiro58" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=600390371 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(0.99504614, 0.09483064, 0.029837975, -0.0936997, 0.99490315, -0.037260294, -0.03321931, 0.034279883, 0.99886024, 3.0295162, 8.461128, -31.124119)
+
+[node name="Pinheiro59" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1777089553 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(0.99504614, 0.09483064, 0.029837975, -0.0936997, 0.99490315, -0.037260294, -0.03321931, 0.034279883, 0.99886024, 3.0295162, 14.025, -47.413857)
+
+[node name="Pinheiro60" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=2045912835 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(0.99504614, 0.09483064, 0.029837975, -0.0936997, 0.99490315, -0.037260294, -0.03321931, 0.034279883, 0.99886024, 12.655777, -3.7337284, -19.158533)
+
+[node name="Pinheiro61" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=616615839 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(0.99504614, 0.09483064, 0.029837975, -0.0936997, 0.99490315, -0.037260294, -0.03321931, 0.034279883, 0.99886024, 18.112724, -3.7337284, -23.928265)
+
+[node name="Pinheiro62" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1346818392 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(0.99504614, 0.09483064, 0.029837975, -0.0936997, 0.99490315, -0.037260294, -0.03321931, 0.034279883, 0.99886024, 18.112724, -3.7337284, -11.174846)
+
+[node name="Pinheiro42" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=738163200 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 0.9976248, 0.06888178, 0, -0.06888178, 0.9976248, 56.191105, -1.8136172, 3.1186237)
+
+[node name="Pinheiro41" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=2140030763 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(0.2910781, 0.95669925, 0, -0.95669925, 0.2910781, 0, 0, 0, 1, 45.170628, -4.0445867, 13.442036)
+
+[node name="Pinheiro29" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1899764292 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.890625, -1.8136172, 15.574455)
+
+[node name="Pinheiro30" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=283453814 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.90002, -1.8136172, 24.388744)
+
+[node name="Pinheiro31" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1837452057 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.993835, -0.48141575, 31.400314)
+
+[node name="Pinheiro32" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1130000565 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.993835, -1.0867863, 17.684965)
+
+[node name="Pinheiro33" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=2025032642 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 0.9761796, -0.21696399, 0, 0.21696399, 0.9761796, 32.01976, -4.647752, 35.51349)
+
+[node name="Pinheiro34" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=2008092499 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(0.83158743, 0.12050046, 0.5421641, 0, 0.9761796, -0.21696399, -0.5553938, 0.18042453, 0.81177866, 38.964317, -3.7016687, 25.044224)
+
+[node name="Pinheiro35" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1672306237 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(0.83158743, 0.12050046, 0.5421641, 0, 0.9761796, -0.21696399, -0.5553938, 0.18042453, 0.81177866, 11.289326, -3.7016687, 43.449978)
+
+[node name="Pinheiro23" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=82696993 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.520792, -1.8136172, -4.5937357)
+
+[node name="Pinheiro7" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=532793505 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.741726, -1.131454, 47.285336)
+
+[node name="Pinheiro8" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=866347642 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.029472, -1.8136172, 47.285336)
+
+[node name="Pinheiro40" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=2111504750 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(0.8368424, -0.07075173, -0.54285276, -0.053414136, 0.97632945, -0.20958947, 0.5448319, 0.20438932, 0.81325465, -53.00027, -1.8136172, 54.493862)
+
+[node name="Pinheiro9" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1027141214 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.41364, -1.8136172, 47.285336)
+
+[node name="Pinheiro10" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=365713184 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -74.48753, -1.8136172, 47.285336)
+
+[node name="Pinheiro11" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1545118015 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.03814, 0.22101927, 40.49735)
+
+[node name="Pinheiro12" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1121294361 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.03814, -0.80737257, 22.410597)
+
+[node name="Pinheiro2" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=547067669 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, -1.8136172, 9.4283905)
+
+[node name="Pinheiro3" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1409286062 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.828617, -1.8136172, 17.399874)
+
+[node name="Pinheiro4" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1547040024 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.16007, 2.3414397, 7.605282)
+
+[node name="Pinheiro5" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=135239947 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.94322, 4.052856, 7.605282)
+
+[node name="Pinheiro24" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=1175392944 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.191666, 1.952353, 11.242422)
+
+[node name="Pinheiro6" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=880415168 instance=ExtResource("11_lcfwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.490932, 6.258884, -1.0910826)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1022973665]
+environment = SubResource("Environment_qjqdg")
+
+[node name="BordaNeblina" type="Node3D" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1814120488]
+script = ExtResource("9_7dney")
+cor = Color(0.4392157, 0.5568628, 0.827451, 1)
+brilho = Color(0.2879551, 0.40300003, 0.68085533, 1)
+suavidade_bordas = 1.5
+queda_com_altura = 0.08
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1786806129]
+transform = Transform3D(0.99854034, 0.044491008, 0.030622516, -0.053296678, 0.90356386, 0.42512575, -0.008755129, -0.4261373, 0.9046161, 0, 65.660965, 0)
+light_color = Color(0.22352941, 0.22352941, 0.6392157, 1)
+shadow_enabled = true
+
+[node name="MenuPausa" parent="." unique_id=1872378648 instance=ExtResource("8_ltvga")]
+visible = false
+caminho_inicio = "uid://btq3altn7r2ud"
+
+[node name="Musica" type="AudioStreamPlayer" parent="." unique_id=1376294462]
+stream = ExtResource("10_k3sfm")
+volume_db = -3.0
+autoplay = true

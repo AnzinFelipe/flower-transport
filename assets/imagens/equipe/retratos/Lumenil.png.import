@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddavtwf8n0pf0"
-path="res://.godot/imported/Narciso.png-bd814fe9b2375aa6de10b5b79fa9d2d0.ctex"
+uid="uid://dch70uttf2300"
+path="res://.godot/imported/Lumenil.png-69a2c1687ebd778a52b149fd55f39755.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/equipe/retratos/Narciso.png"
-dest_files=["res://.godot/imported/Narciso.png-bd814fe9b2375aa6de10b5b79fa9d2d0.ctex"]
+source_file="res://assets/imagens/equipe/retratos/Lumenil.png"
+dest_files=["res://.godot/imported/Lumenil.png-69a2c1687ebd778a52b149fd55f39755.ctex"]
 
 [params]
 

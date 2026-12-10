@@ -53,17 +53,18 @@ layout_mode = 2
 
 [node name="Vitoria" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1837237988]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 text = "Vencer"
 
 [node name="Derrota" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1115383277]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 text = "Perder"
 
 [node name="Continuar" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1161857207]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 text = "Continuar"
 
