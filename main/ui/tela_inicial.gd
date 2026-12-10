@@ -39,9 +39,8 @@ func _on_iniciar_pressed() -> void:
 		push_error("tela_inicial: o caminho para o jogo está vazio")
 		return
 	carregando = true
-	await Transicoes.escurecer()
-	get_tree().change_scene_to_file(caminho_jogo)
-	Transicoes.clarear()
+	GameManager.novo_jogo()
+	Transicoes.trocar_cena(caminho_jogo)
 
 
 func _on_configs_pressed() -> void:

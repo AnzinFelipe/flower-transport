@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dch70uttf2300"
-path="res://.godot/imported/Lumenil.png-a5b1bc4079c1d6f92f9774bb0e82aa2c.ctex"
+uid="uid://4bf4cbjfbpxh"
+path="res://.godot/imported/flatten.svg-2d2dd6ad82d9dabbf1a75e74591ce2cc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/equipe/retratos/Lumenil.png"
-dest_files=["res://.godot/imported/Lumenil.png-a5b1bc4079c1d6f92f9774bb0e82aa2c.ctex"]
+source_file="res://addons/lowpolyterrain/icons/flatten.svg"
+dest_files=["res://.godot/imported/flatten.svg-2d2dd6ad82d9dabbf1a75e74591ce2cc.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false
