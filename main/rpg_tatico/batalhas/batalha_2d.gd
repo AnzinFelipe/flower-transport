@@ -17,11 +17,6 @@ var resultado_mostrado := false # o menu de pausa usa isto para não abrir na te
 
 var _tween_aviso: Tween
 
-@onready var botao_vitoria: Button = %Vitoria
-@onready var botao_derrota: Button = %Derrota
-@onready var painel_resultado: PainelResultado = %PainelResultado
-@onready var controle: ControleBatalha = $ControleBatalha
-
 
 func setup(novo_dado: DadoBatalha, nova_equipe: Array[DadoUnidade]) -> void:
 	dado = novo_dado
@@ -29,7 +24,7 @@ func setup(novo_dado: DadoBatalha, nova_equipe: Array[DadoUnidade]) -> void:
 
 
 func _ready() -> void:
-		aviso.modulate.a = 0.0
+	aviso.modulate.a = 0.0
 	painel_resultado.continuar.connect(_on_continuar_pressed)
 
 
