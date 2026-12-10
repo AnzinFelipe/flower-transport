@@ -10,7 +10,10 @@
 [ext_resource type="PackedScene" uid="uid://2ttct8b16oka" path="res://main/ui/menus/menu_pausa.tscn" id="8_ltvga"]
 [ext_resource type="Script" uid="uid://ddsvdymxqh6gw" path="res://main/walking_simulator/mapas/borda_neblina.gd" id="9_7dney"]
 [ext_resource type="AudioStream" uid="uid://bs6mb6veh3pqh" path="res://assets/musicas/back-to-you.mp3" id="10_k3sfm"]
+[ext_resource type="PackedScene" uid="uid://x7uq76724ary" path="res://main/walking_simulator/objetos/pedrinha.tscn" id="11_i15x2"]
 [ext_resource type="PackedScene" uid="uid://cm5d0uj5418u0" path="res://main/walking_simulator/objetos/pinheiro.tscn" id="11_lcfwl"]
+[ext_resource type="PackedScene" uid="uid://otgo5jtf5fpp" path="res://main/walking_simulator/objetos/tronco_deitado.tscn" id="13_qiwmf"]
+[ext_resource type="PackedScene" uid="uid://lmllc40iofqv" path="res://main/walking_simulator/objetos/fogueira.tscn" id="14_qiwmf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eeq0j"]
 sky_top_color = Color(0.13730884, 0.17023095, 0.5018392, 1)
@@ -65,7 +68,7 @@ render_target_update_mode = 4
 [node name="Terreno" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1997345239 instance=ExtResource("1_igv3k")]
 
 [node name="Magnolia" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=600437360 instance=ExtResource("2_eyom8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.522253, 0.97033834, 6.4065437)
+transform = Transform3D(0.422309, 0, -0.90645194, 0, 1, 0, 0.90645194, 0, 0.422309, -16.522253, 0.97033834, 6.4065437)
 id = &"magnolia"
 dialogo = ExtResource("3_ift0y")
 missao = ExtResource("4_eltwj")
@@ -265,6 +268,42 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.191666, 1.952353, 11.2424
 [node name="Pinheiro6" parent="Fundo3d/SubViewportContainer/SubViewport/Pinheiros" unique_id=880415168 instance=ExtResource("11_lcfwl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.490932, 6.258884, -1.0910826)
 
+[node name="Pedrinhas" type="Node3D" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=218843112]
+transform = Transform3D(1, 0, 3.7252903e-09, 2.7939677e-09, 1, 2.9802322e-08, 0, 0, 1, 0, 0, 0)
+
+[node name="Pedrinha" parent="Fundo3d/SubViewportContainer/SubViewport/Pedrinhas" unique_id=1328655328 instance=ExtResource("11_i15x2")]
+transform = Transform3D(0.6, 1.6763807e-09, 0, -1.6763807e-09, 0.6, 0, -4.9960038e-17, -1.3958673e-25, 0.6, -17.375473, 0.3321341, 1.6903763)
+
+[node name="Pedrinha7" parent="Fundo3d/SubViewportContainer/SubViewport/Pedrinhas" unique_id=239719921 instance=ExtResource("11_i15x2")]
+transform = Transform3D(0.4, 1.1175871e-09, 0, -1.1175871e-09, 0.4, 0, -3.3306692e-17, -9.305782e-26, 0.4, -19.780304, -1.090549, 31.914856)
+
+[node name="Pedrinha6" parent="Fundo3d/SubViewportContainer/SubViewport/Pedrinhas" unique_id=1193045728 instance=ExtResource("11_i15x2")]
+transform = Transform3D(1, 0, -3.7252903e-09, -2.7939677e-09, 1, -2.9802322e-08, 0, 0, 1, -51.12788, -1.417139, 42.036915)
+
+[node name="Pedrinha2" parent="Fundo3d/SubViewportContainer/SubViewport/Pedrinhas" unique_id=1479602782 instance=ExtResource("11_i15x2")]
+transform = Transform3D(1, 0, -3.7252903e-09, -2.7939677e-09, 1, -2.9802322e-08, 0, 0, 1, -5.6188755, 0.5900166, 9.139687)
+
+[node name="Pedrinha3" parent="Fundo3d/SubViewportContainer/SubViewport/Pedrinhas" unique_id=1334833874 instance=ExtResource("11_i15x2")]
+transform = Transform3D(1, 0, -3.7252903e-09, -2.7939677e-09, 1, -2.9802322e-08, 0, 0, 1, 18.117752, -0.121456236, 25.131989)
+
+[node name="Pedrinha4" parent="Fundo3d/SubViewportContainer/SubViewport/Pedrinhas" unique_id=1181856236 instance=ExtResource("11_i15x2")]
+transform = Transform3D(1, 0, -3.7252903e-09, -2.7939677e-09, 1, -2.9802322e-08, 0, 0, 1, 40.5064, -0.7665744, 6.8418236)
+
+[node name="Pedrinha5" parent="Fundo3d/SubViewportContainer/SubViewport/Pedrinhas" unique_id=273251240 instance=ExtResource("11_i15x2")]
+transform = Transform3D(1, 0, -3.7252903e-09, -2.7939677e-09, 1, -2.9802322e-08, 0, 0, 1, 56.302944, -0.7797, -19.87018)
+
+[node name="Troncos" type="Node3D" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1585864583]
+transform = Transform3D(1, 0, 3.7252903e-09, 2.7939677e-09, 1, 2.9802322e-08, 0, 0, 1, 0, 0, 0)
+
+[node name="TroncoDeitado" parent="Fundo3d/SubViewportContainer/SubViewport/Troncos" unique_id=1032145543 instance=ExtResource("13_qiwmf")]
+transform = Transform3D(-0.5013366, -0.013873426, 0.3293465, 0.004457645, 0.5991281, 0.032023188, -0.32960844, 0.029204205, -0.50050515, -25.410559, -0.42662394, 6.260087)
+
+[node name="TroncoDeitado3" parent="Fundo3d/SubViewportContainer/SubViewport/Troncos" unique_id=43795397 instance=ExtResource("13_qiwmf")]
+transform = Transform3D(0.58650225, -0.009610979, 0.12618569, 0.012755988, 0.5997098, -0.013611843, -0.1259066, 0.015988296, 0.5864229, -25.277649, -0.5503281, 11.778967)
+
+[node name="TroncoDeitado2" parent="Fundo3d/SubViewportContainer/SubViewport/Troncos" unique_id=595124289 instance=ExtResource("13_qiwmf")]
+transform = Transform3D(-0.14628413, -0.06854734, 0.57784265, 0.1324625, 0.5762561, 0.1018928, -0.56661665, 0.15241297, -0.1253621, -20.483738, 0.28772932, 3.7326527)
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1022973665]
 environment = SubResource("Environment_qjqdg")
 
@@ -276,12 +315,14 @@ suavidade_bordas = 1.5
 queda_com_altura = 0.08
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1786806129]
-transform = Transform3D(0.99854034, 0.044491008, 0.030622516, -0.053296678, 0.90356386, 0.42512575, -0.008755129, -0.4261373, 0.9046161, 0, 65.660965, 0)
+transform = Transform3D(0.99854034, 0.044491008, 0.030622518, -0.053296678, 0.90356386, 0.42512572, -0.008755129, -0.4261373, 0.9046161, 0, 65.660965, 0)
 light_color = Color(0.22352941, 0.22352941, 0.6392157, 1)
 shadow_enabled = true
 
+[node name="Fogueira" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=892252450 instance=ExtResource("14_qiwmf")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, -20.790852, -1.0405838, 10.840531)
+
 [node name="MenuPausa" parent="." unique_id=1872378648 instance=ExtResource("8_ltvga")]
-visible = false
 caminho_inicio = "uid://btq3altn7r2ud"
 
 [node name="Musica" type="AudioStreamPlayer" parent="." unique_id=1376294462]

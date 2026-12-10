@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://x7uq76724ary"]
+
+[ext_resource type="PackedScene" uid="uid://5ax12gtdd7e8" path="res://assets/modelos/pedrinha/palabinha.glb" id="1_sqqg4"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_57qmd"]
+height = 1.1
+radius = 0.8
+
+[node name="Pedrinha" type="StaticBody3D" unique_id=1328655328]
+
+[node name="palabinha" parent="." unique_id=454397219 instance=ExtResource("1_sqqg4")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=319047289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5623822, 0.096)
+shape = SubResource("CylinderShape3D_57qmd")
