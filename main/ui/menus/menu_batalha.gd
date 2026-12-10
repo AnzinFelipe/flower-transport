@@ -35,14 +35,38 @@ func ao_abrir() -> void:
 
 func _montar_texto_equipe() -> String:
 	var linhas: PackedStringArray = ["Batalha: %s" % batalha.dado.nome, "", "Equipe:"]
-	for membro in batalha.equipe:
-		linhas.append("  - %s (HP %d)" % [membro.nome, membro.vida])
-		linhas.append("      Flores: %s" % _nomes_das_flores(GameManager.flores_do_membro(membro)))
+
+	# O tabuleiro é a fonte da verdade: mostra quem está na luta, com a vida atual.
+	# Se a cena não tiver marcadores, usa os dados fixos como reserva.
+	var tabuleiro := batalha.controle.mapa.tabuleiro
+	var aliados := tabuleiro.marcadores_unidade(MarcadorUnidade.Lado.ALIADO)
+	if aliados.is_empty():
+		for membro in batalha.equipe:
+			linhas.append("  - %s (HP %d)" % [membro.nome, membro.vida])
+			linhas.append("      Flores: %s" % _nomes_das_flores(GameManager.flores_do_membro(membro)))
+	else:
+		for marcador in aliados:
+			var membro := marcador.dado()
+			if membro == null:
+				continue
+			linhas.append("  - %s (HP %d/%d)" % [membro.nome, marcador.vida_atual, membro.vida])
+			linhas.append("      Flores: %s" % _nomes_das_flores(GameManager.flores_do_membro(membro)))
+
 	linhas.append("")
 	linhas.append("Inimigos:")
-	for inimigo in batalha.dado.inimigos:
-		linhas.append("  - %s (HP %d)" % [inimigo.nome, inimigo.vida])
-		linhas.append("      Flores: %s" % _nomes_das_flores(inimigo.flores))
+	var inimigos := tabuleiro.marcadores_unidade(MarcadorUnidade.Lado.INIMIGO)
+	if inimigos.is_empty():
+		for inimigo in batalha.dado.inimigos:
+			linhas.append("  - %s (HP %d)" % [inimigo.nome, inimigo.vida])
+			linhas.append("      Flores: %s" % _nomes_das_flores(inimigo.flores))
+	else:
+		for marcador in inimigos:
+			var inimigo := marcador.dado()
+			if inimigo == null:
+				continue
+			linhas.append("  - %s (HP %d/%d)" % [inimigo.nome, marcador.vida_atual, inimigo.vida])
+			linhas.append("      Flores: %s" % _nomes_das_flores(inimigo.flores))
+
 	return "\n".join(linhas)
 
 
