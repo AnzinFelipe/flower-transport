@@ -12,6 +12,8 @@ const NOMES := {
 	&"aba_proxima": ["E", "RB"],
 	&"confirmar": ["J", "A"],
 	&"cancelar": ["K", "B"],
+	&"girar_camera_esquerda": ["Q", "LB"],
+	&"girar_camera_direita": ["E", "RB"],
 }
 
 const LIMITE_ANALOGICO := 0.5
