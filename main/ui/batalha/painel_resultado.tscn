@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bm5ku1uepi6fu"]
+
+[ext_resource type="Script" uid="uid://dpg6n0sf3xjq4" path="res://main/ui/batalha/painel_resultado.gd" id="1_76avf"]
+
+[node name="PainelResultado" type="Control" unique_id=642052570]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_76avf")
+
+[node name="Escurecer" type="ColorRect" parent="." unique_id=123571021]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="PainelFimLuta" type="PanelContainer" parent="." unique_id=1217623555]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -56.0
+offset_top = -76.0
+offset_right = 56.0
+offset_bottom = 76.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Lista" type="VBoxContainer" parent="PainelFimLuta" unique_id=1582144267]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Titulo" type="Label" parent="PainelFimLuta/Lista" unique_id=1483530381]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Titulo"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="PainelFimLuta/Lista" unique_id=800668429]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TituloPainel"
+horizontal_alignment = 1
+
+[node name="Recompensas" type="RichTextLabel" parent="PainelFimLuta/Lista" unique_id=1785326824]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="Continuar" type="Button" parent="PainelFimLuta/Lista" unique_id=1493142337]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"FlatButton"
+text = "Continuar"
