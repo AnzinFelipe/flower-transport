@@ -5,6 +5,9 @@
 [resource]
 script = ExtResource("1_8bfm5")
 nome = "Mergulho noturno"
+dano = 8
+custo_flora = 5
 elemento = 8
+alcance_max = 3
 descricao = "Mergulha em direção ao seu alvo penetrando a noite"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

@@ -5,6 +5,9 @@
 [resource]
 script = ExtResource("1_u0mcu")
 nome = "Cinerária azul"
+dano = 8
+custo_flora = 5
 elemento = 3
+alcance_max = 4
 descricao = "Flores azuis pequenas com folhas prateadas e aveludadas. Uma bola de gelo é lançada ao extrair seu poder"
 metadata/_custom_type_script = "uid://dqinpie0uwric"

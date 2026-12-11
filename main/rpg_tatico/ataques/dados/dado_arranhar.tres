@@ -5,5 +5,7 @@
 [resource]
 script = ExtResource("1_ylyxq")
 nome = "Arranhar"
+dano = 8
+custo_flora = 4
 descricao = "Usa suas unhas par arranhar o inimigo"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

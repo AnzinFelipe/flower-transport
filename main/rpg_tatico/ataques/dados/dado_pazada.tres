@@ -5,6 +5,8 @@
 [resource]
 script = ExtResource("1_i1ix5")
 nome = "Pazada"
+dano = 15
+custo_flora = 5
 elemento = 6
 descricao = "Utiliza sua pá de jardinagem para dar um golpe avassalador no inimigo"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

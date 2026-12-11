@@ -6,6 +6,11 @@
 script = ExtResource("1_64pnc")
 nome = "Fumaça venenosa"
 alvo = 2
+dano = 5
+custo_flora = 5
 elemento = 7
+alcance_min = 0
+alcance_max = 0
+raio_area = 3
 descricao = "Esquenta a substância venenosa armazenada em suas ombreiras para formar uma área com fumaça ao redor"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

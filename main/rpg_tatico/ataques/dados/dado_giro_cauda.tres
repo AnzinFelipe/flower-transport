@@ -6,6 +6,11 @@
 script = ExtResource("1_rqnea")
 nome = "Giro com a cauda"
 alvo = 2
+dano = 15
+custo_flora = 8
 elemento = 6
+alcance_min = 0
+alcance_max = 0
+raio_area = 2
 descricao = "Gira sua cauda quebrando tudo ao seu redor"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

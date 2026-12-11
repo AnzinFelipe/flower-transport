@@ -5,6 +5,9 @@
 [resource]
 script = ExtResource("1_2lhv2")
 nome = "Chute em espiral"
+dano = 15
+custo_flora = 10
 elemento = 8
+alcance_max = 4
 descricao = "Junta seus dedos para formar uma lança com a perna, avança até o inimigo com um chute penetrante"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

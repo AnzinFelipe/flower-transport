@@ -5,6 +5,10 @@
 [resource]
 script = ExtResource("1_56n25")
 nome = "Flor-de-lótus"
+dano = 8
+custo_flora = 4
 elemento = 2
+alcance_min = 3
+alcance_max = 5
 descricao = "Flor cheirosa que repele a água. Faz bolhas de água voarem até o inimigo"
 metadata/_custom_type_script = "uid://dqinpie0uwric"

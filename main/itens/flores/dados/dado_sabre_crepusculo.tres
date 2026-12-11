@@ -5,6 +5,8 @@
 [resource]
 script = ExtResource("1_pxe0m")
 nome = "Sabre-do-crepúsculo"
+dano = 15
+custo_flora = 10
 elemento = 6
 descricao = "Flor com formato de lâmina em cor do crepúsculo. Sabres temporários são criados com o seu poder"
 metadata/_custom_type_script = "uid://dqinpie0uwric"
