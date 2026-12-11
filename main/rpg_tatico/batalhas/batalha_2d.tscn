@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://cyaddbi4l0imt" path="res://main/rpg_tatico/batalhas/controle_batalha.gd" id="4_drl2o"]
 [ext_resource type="PackedScene" uid="uid://d4cafteuqlppb" path="res://main/ui/batalha/menu_habilidades.tscn" id="4_sx2ax"]
 [ext_resource type="PackedScene" uid="uid://1hewswt13dae" path="res://main/ui/batalha/painel_unidade.tscn" id="5_sx2ax"]
+[ext_resource type="AudioStream" uid="uid://deh4axmgm60xg" path="res://assets/musicas/girl-like-me.mp3" id="9_mcsok"]
 
 [node name="Batalha2D" type="Node2D" unique_id=1503658999]
 script = ExtResource("1_7ub3w")
@@ -94,6 +95,12 @@ painel_unidade = NodePath("../CanvasLayer/PainelUnidade")
 
 [node name="MenuBatalha" parent="." unique_id=1872378648 instance=ExtResource("2_bj6ap")]
 visible = false
+
+[node name="Musica" type="AudioStreamPlayer" parent="." unique_id=1224711704]
+stream = ExtResource("9_mcsok")
+volume_db = -1.0
+autoplay = true
+parameters/looping = true
 
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Vitoria" to="." method="_on_vitoria_pressed"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Derrota" to="." method="_on_derrota_pressed"]
