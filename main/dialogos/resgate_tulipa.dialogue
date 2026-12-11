@@ -5,7 +5,7 @@ elif pode_entregar()
 	Narciso: Conseguimos encontrar sua flor!
 	Magnólia: Muito obrigada! Eu nem sei como agradecer
 	Narciso: Não foi nada, é bom tomar cuidado ao andar nessa floresta, por algum motivo os animais andam um pouco mais agressivos recentemente
-	Magnólia: Não se preocupe eu vou tomar mais cuidado no caminho para casa, e vocês, aonde vão?
+	Magnólia: Não se preocupe, eu vou tomar mais cuidado no caminho para casa, e vocês, aonde vão?
 	Narciso: Nós precisamos ir até a Capital do continente entregar um pedido muito especial, vamos para a ilha mais próxima e de lá seguiremos para Sudoeste
 	Magnólia: Nossa, que coragem atravessarem a pé toda essa distância, a Capital é bem longe, espero que tenham uma boa caminhada
 	Magnólia: Eu já vou indo, talvez nos encontremos novamente. Até mais!
@@ -17,9 +17,9 @@ else
 		Magnólia: Eu estava voltando para minha casa quando eles me atacaram
 		Narciso: Tá tudo bem com você?
 		Magnólia: Tá sim, eu conseguir fugir rapidamente de lá, mas eu deixei cair uma coisa muito importante para mim
-		Magnólia: Minha mãe acabou de me dar uma Tulipa Amarela linda de presente, quando os animais apareceram eu deixei cair com o susto que tomei
+		Magnólia: Minha mãe acabou de me dar uma Tulipa Amarela linda de presente. Quando os animais apareceram eu deixei cair com o susto que tomei
 		Magnólia: Vocês por acaso vão tentar seguir a trilha?
-		Narciso: sim, precisamos chegar ao fim dessa floresta
+		Narciso: Sim, precisamos chegar ao fim dessa floresta
 		Magnólia: Por favor, se encontrarem minha flor trangam-na de volta pra mim
 		Narciso: Claro, vamos procurar por sua flor, se os animais selvagens estiverem por perto, vamos afunjentá-los
 		Magnólia: Obrigada, a minha Tulipa emite uma luz amarela, talvez seja fácil de encontrar no meio da floresta

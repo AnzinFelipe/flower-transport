@@ -1,6 +1,8 @@
 class_name BalaoDialogo
 extends CanvasLayer
 
+@export var cores_personagens: Dictionary[String, Color] = { }
+
 @export var dialogue_resource: DialogueResource
 @export var start_from_cue: String = ""
 @export var auto_start: bool = false
@@ -109,6 +111,8 @@ func apply_dialogue_line() -> void:
 	var personagem := tr(dialogue_line.character, "dialogue")
 	etiqueta_nome.visible = not personagem.is_empty()
 	character_label.text = personagem
+	if not personagem.is_empty():
+		pintar_etiqueta(personagem)
 
 	dialogue_label.hide()
 	dialogue_label.dialogue_line = dialogue_line
@@ -156,6 +160,19 @@ func apply_dialogue_line() -> void:
 
 func next(next_id: String) -> void:
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(next_id, temporary_game_states)
+
+
+func pintar_etiqueta(personagem: String) -> void:
+	var cor: Color = cores_personagens.get(personagem, cor_automatica(personagem))
+	var estilo := etiqueta_nome.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+	estilo.bg_color = cor
+	estilo.border_color = cor.darkened(0.55)
+	etiqueta_nome.add_theme_stylebox_override("panel", estilo)
+
+
+func cor_automatica(nome: String) -> Color:
+	var matiz := float(absi(nome.hash()) % 360) / 360.0
+	return Color.from_hsv(matiz, 0.45, 0.55)
 
 
 #region Animações

@@ -45,6 +45,10 @@ _data = {
 [node name="BalaoDialogo" type="CanvasLayer" unique_id=1692170840]
 layer = 90
 script = ExtResource("1_balao")
+cores_personagens = Dictionary[String, Color]({
+"Magnólia": Color(0.9490196, 0.99215686, 0.40392157, 1),
+"Narciso": Color(0.69411767, 0.5019608, 0.75686276, 1)
+})
 
 [node name="Balloon" type="Control" parent="." unique_id=737857116]
 unique_name_in_owner = true
@@ -122,6 +126,7 @@ theme_type_variation = &"EtiquetaNome"
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"NomeDialogo"
+theme_override_font_sizes/font_size = 34
 text = "Personagem"
 
 [node name="Painel" type="PanelContainer" parent="Balloon/Deslize/Caixa/VBox/Fala" unique_id=301043502]
