@@ -2,9 +2,88 @@
 
 [ext_resource type="PackedScene" uid="uid://x7uq76724ary" path="res://main/walking_simulator/objetos/pedrinha.tscn" id="1_pue47"]
 [ext_resource type="PackedScene" uid="uid://otgo5jtf5fpp" path="res://main/walking_simulator/objetos/tronco_deitado.tscn" id="2_o3k7q"]
+[ext_resource type="Texture2D" uid="uid://c005ti4me7l6r" path="res://assets/imagens/objetos/fogo_spritesheet.png" id="3_o3k7q"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(5, 4, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tnf05"]
+atlas = ExtResource("3_o3k7q")
+region = Rect2(0, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rg50h"]
+atlas = ExtResource("3_o3k7q")
+region = Rect2(500, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krely"]
+atlas = ExtResource("3_o3k7q")
+region = Rect2(1000, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btjm6"]
+atlas = ExtResource("3_o3k7q")
+region = Rect2(1500, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vgfpm"]
+atlas = ExtResource("3_o3k7q")
+region = Rect2(2000, 0, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qur1a"]
+atlas = ExtResource("3_o3k7q")
+region = Rect2(0, 500, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxofn"]
+atlas = ExtResource("3_o3k7q")
+region = Rect2(500, 500, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_53drx"]
+atlas = ExtResource("3_o3k7q")
+region = Rect2(1000, 500, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83lhx"]
+atlas = ExtResource("3_o3k7q")
+region = Rect2(1500, 500, 500, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhjn6"]
+atlas = ExtResource("3_o3k7q")
+region = Rect2(2000, 500, 500, 500)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4msfw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tnf05")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rg50h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_krely")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_btjm6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vgfpm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qur1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lxofn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_53drx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83lhx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yhjn6")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Fogueira" type="StaticBody3D" unique_id=892252450]
 
@@ -60,3 +139,17 @@ transform = Transform3D(0.66371495, -0.63653004, -0.39282495, 0.5264486, 0.02445
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=258870708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1194185149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.19964314, 6.305682, 0.63344574)
+pixel_size = 0.025
+billboard = 2
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_4msfw")
+autoplay = "default"
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1976576325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7995586, 0)
+light_color = Color(1, 0.52156866, 0, 1)
+light_energy = 10.0
+light_size = 1.0
