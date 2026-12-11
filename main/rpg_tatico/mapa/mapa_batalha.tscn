@@ -9,6 +9,7 @@
 [ext_resource type="Resource" uid="uid://cohmmc0hocdqa" path="res://main/rpg_tatico/unidades/inimigos/animais/dado_palabinho.res" id="5_xhcx7"]
 [ext_resource type="Script" uid="uid://bbsh16mu13ou1" path="res://main/rpg_tatico/mapa/marcador_obstaculo.gd" id="6_petmw"]
 [ext_resource type="Resource" uid="uid://1g7p0bm73naa" path="res://main/rpg_tatico/unidades/inimigos/animais/dado_urlumos.res" id="6_vw07x"]
+[ext_resource type="Script" uid="uid://rcp8d4wu2o2q" path="res://main/rpg_tatico/mapa/camera_pixel.gd" id="10_vw07x"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vkdpk"]
 transparency = 1
@@ -212,6 +213,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
 projection = 1
 size = 10.0
 far = 100.0
+script = ExtResource("10_vw07x")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=223964640]
 
