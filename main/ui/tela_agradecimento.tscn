@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://2mbs3oa2yr2s"]
+
+[ext_resource type="Script" uid="uid://dcc5mcbrhpbkr" path="res://main/ui/tela_agradecimento.gd" id="1_6hov4"]
+[ext_resource type="Resource" uid="uid://dy3dy25v1arl5" path="res://main/walking_simulator/missoes/dados/resgate_tulipa.tres" id="2_0j2mm"]
+
+[sub_resource type="Gradient" id="Gradient_fundo"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.69, 0.58, 0.84, 1, 0.53, 0.64, 0.83, 1, 0.2, 0.3, 0.55, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fundo"]
+gradient = SubResource("Gradient_fundo")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[node name="TelaAgradecimento" type="CanvasLayer" unique_id=1722761097]
+script = ExtResource("1_6hov4")
+missao = ExtResource("2_0j2mm")
+caminho_inicio = "uid://btq3altn7r2ud"
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=1884166478]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_fundo")
+expand_mode = 1
+
+[node name="Conteudo" type="CenterContainer" parent="." unique_id=166080815]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Conteudo" unique_id=2080407444]
+layout_mode = 2
+theme_override_constants/separation = 56
+
+[node name="Texto" type="Label" parent="Conteudo/VBoxContainer" unique_id=1642542399]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Titulo"
+theme_override_font_sizes/font_size = 60
+text = "Obrigado por testar nosso jogo!"
+horizontal_alignment = 1
+
+[node name="Botao" type="VBoxContainer" parent="Conteudo/VBoxContainer" unique_id=685347159]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
+
+[node name="Voltar" type="Button" parent="Conteudo/VBoxContainer/Botao" unique_id=1063265297]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Voltar ao menu inicial"

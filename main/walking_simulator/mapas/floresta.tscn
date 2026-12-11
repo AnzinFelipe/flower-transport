@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://cm5d0uj5418u0" path="res://main/walking_simulator/objetos/pinheiro.tscn" id="11_lcfwl"]
 [ext_resource type="PackedScene" uid="uid://otgo5jtf5fpp" path="res://main/walking_simulator/objetos/tronco_deitado.tscn" id="13_qiwmf"]
 [ext_resource type="PackedScene" uid="uid://lmllc40iofqv" path="res://main/walking_simulator/objetos/fogueira.tscn" id="14_qiwmf"]
+[ext_resource type="PackedScene" uid="uid://2mbs3oa2yr2s" path="res://main/ui/tela_agradecimento.tscn" id="15_sy7cs"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eeq0j"]
 sky_top_color = Color(0.13730884, 0.17023095, 0.5018392, 1)
@@ -330,3 +331,5 @@ stream = ExtResource("10_k3sfm")
 volume_db = -3.0
 autoplay = true
 parameters/looping = true
+
+[node name="TelaAgradecimento" parent="." unique_id=1722761097 instance=ExtResource("15_sy7cs")]

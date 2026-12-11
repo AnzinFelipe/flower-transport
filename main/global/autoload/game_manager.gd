@@ -4,6 +4,7 @@ signal inventario_mudou
 signal batalha_iniciou(dado: DadoBatalha)
 signal batalha_terminou(resultado: ResultadoBatalha)
 signal missao_mudou(missao: DadoMissao)
+signal missao_finalizada(missao: DadoMissao)
 signal equipe_mudou
 
 enum EstadoMissao {
@@ -302,6 +303,7 @@ func concluir_missao(missao: DadoMissao) -> void:
 	estado_missoes[missao.id] = EstadoMissao.CONCLUIDA
 	if missao_atual == missao:
 		tirar_missao()
+	missao_finalizada.emit(missao)
 
 
 func ja_conversou(id_npc: StringName) -> bool:

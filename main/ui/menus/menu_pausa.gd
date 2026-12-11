@@ -77,6 +77,5 @@ func ir_menu_inicial() -> void:
 		push_error("menu_pausa: o caminho para o menu inicial está vazio")
 		return
 	aberto = false
-	get_tree().paused = false
 	visible = false
 	Transicoes.trocar_cena(caminho_inicio)

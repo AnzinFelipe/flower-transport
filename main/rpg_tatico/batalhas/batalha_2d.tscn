@@ -98,7 +98,7 @@ visible = false
 
 [node name="Musica" type="AudioStreamPlayer" parent="." unique_id=1224711704]
 stream = ExtResource("9_mcsok")
-volume_db = -1.0
+volume_db = -2.0
 autoplay = true
 parameters/looping = true
 
