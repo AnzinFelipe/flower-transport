@@ -6,8 +6,9 @@
 [ext_resource type="Script" uid="uid://d7vcb44r4jsp" path="res://main/rpg_tatico/mapa/marcador_unidade.gd" id="3_7xwyq"]
 [ext_resource type="Script" uid="uid://71v5wrk2qm8v" path="res://main/rpg_tatico/mapa/cursor_grid.gd" id="3_y102d"]
 [ext_resource type="Script" uid="uid://c1cxql0aukplp" path="res://main/rpg_tatico/mapa/camera_batalha.gd" id="4_7xwyq"]
-[ext_resource type="Resource" uid="uid://bav2vittdf4q3" path="res://main/rpg_tatico/unidades/inimigos/inimigo_teste/dados/dado_inimigo_teste.res" id="4_whbsm"]
+[ext_resource type="Resource" uid="uid://cohmmc0hocdqa" path="res://main/rpg_tatico/unidades/inimigos/animais/dado_palabinho.res" id="5_xhcx7"]
 [ext_resource type="Script" uid="uid://bbsh16mu13ou1" path="res://main/rpg_tatico/mapa/marcador_obstaculo.gd" id="6_petmw"]
+[ext_resource type="Resource" uid="uid://1g7p0bm73naa" path="res://main/rpg_tatico/unidades/inimigos/animais/dado_urlumos.res" id="6_vw07x"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vkdpk"]
 transparency = 1
@@ -148,7 +149,7 @@ material_override = SubResource("StandardMaterial3D_1vjak")
 mesh = SubResource("PlaneMesh_03pfu")
 script = ExtResource("3_7xwyq")
 lado = 1
-unidade = ExtResource("4_whbsm")
+unidade = ExtResource("5_xhcx7")
 celula = Vector2i(1, 2)
 visivel_no_jogo = true
 metadata/_custom_type_script = "uid://d7vcb44r4jsp"
@@ -159,7 +160,7 @@ material_override = SubResource("StandardMaterial3D_nhtex")
 mesh = SubResource("PlaneMesh_03pfu")
 script = ExtResource("3_7xwyq")
 lado = 1
-unidade = ExtResource("4_whbsm")
+unidade = ExtResource("5_xhcx7")
 celula = Vector2i(0, 2)
 visivel_no_jogo = true
 metadata/_custom_type_script = "uid://d7vcb44r4jsp"
@@ -170,7 +171,7 @@ material_override = SubResource("StandardMaterial3D_03pfu")
 mesh = SubResource("PlaneMesh_03pfu")
 script = ExtResource("3_7xwyq")
 lado = 1
-unidade = ExtResource("4_whbsm")
+unidade = ExtResource("6_vw07x")
 celula = Vector2i(1, 3)
 visivel_no_jogo = true
 metadata/_custom_type_script = "uid://d7vcb44r4jsp"

@@ -35,6 +35,9 @@ const CORES := { Lado.ALIADO: Color(0.3, 0.6, 1.0, 0.7), Lado.INIMIGO: Color(1.0
 
 signal passo_dado(casa: Vector2i)
 
+const METROS_POR_PIXEL := 0.008 # tamanho do sprite: 240 px de imagem ≈ 1,2 m no mapa
+var sprite: Sprite3D
+
 const TEMPO_POR_CASA := 0.12 # segundos para atravessar uma casa
 
 var ja_moveu := false
@@ -83,6 +86,7 @@ func _ready() -> void:
 		if d != null:
 			vida_atual = d.vida
 			flora_atual = d.flora
+		_criar_sprite()
 
 
 func receber_dano(valor: int) -> void:
@@ -104,6 +108,28 @@ func ser_derrotado() -> void:
 	print("%s foi derrotado!" % dado().nome)
 	get_parent().remove_child(self)
 	queue_free()
+
+## Coloca a imagem do personagem em pé em cima da casa, sempre virada para a câmera.
+func _criar_sprite() -> void:
+	var d := dado()
+	if d == null or d.sprite_batalha == null:
+		return # sem imagem: fica só o quadrado colorido
+	sprite = Sprite3D.new()
+	sprite.texture = d.sprite_batalha
+	sprite.pixel_size = METROS_POR_PIXEL
+	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y # gira só no eixo vertical: fica em pé
+	sprite.offset.y = d.sprite_batalha.get_height() / 2.0 # pés no chão, não o meio da imagem
+	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD # fundo transparente recortado, sem erros de ordem
+	sprite.shaded = false # cores da arte como foram desenhadas
+	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	add_child(sprite)
+
+
+## Altura do personagem no mapa (usada para pôr coisas acima da cabeça).
+func altura_visual() -> float:
+	if sprite == null:
+		return 0.6
+	return sprite.texture.get_height() * sprite.pixel_size
 
 
 func _atualizar_visual() -> void:
