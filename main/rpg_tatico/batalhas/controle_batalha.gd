@@ -488,6 +488,9 @@ func _iniciar_fase_inimiga() -> void:
 	menu_habilidades.fechar()
 	mapa.tabuleiro.limpar_destaques()
 	mapa.cursor.ativo = false
+	# A IA dispensa o cursor amarelo: a câmera continua seguindo a ação,
+	# mas quem mostra o deslocamento são os quadrados destacados no tabuleiro.
+	mapa.cursor.visible = false
 	print("--- Fase dos inimigos ---")
 	avisar("Fase dos inimigos", Color(1.0, 0.62, 0.6))
 	await get_tree().create_timer(0.5).timeout
@@ -530,6 +533,7 @@ func _comecar_nova_rodada() -> void:
 	estado = Estado.NAVEGANDO
 	selecionado = null
 	mapa.cursor.ativo = true
+	mapa.cursor.visible = true
 	if not aliados.is_empty():
 		mapa.cursor.ir_para(aliados[0].celula)
 	_atualizar_painel()
