@@ -24,7 +24,7 @@ var selecionado: MarcadorUnidade
 var alcance: Tabuleiro.Alcance
 var habilidade: DadoHabilidade
 var casas_alvo: Array[Vector2i] = []
-const FLORA_AO_DESCANSAR := 3 # quanto de flora o personagem recupera ao escolher Esperar
+const FLORA_AO_DESCANSAR := 5 # quanto de flora o personagem recupera ao escolher Esperar
 
 var ia: IAInimiga
 
