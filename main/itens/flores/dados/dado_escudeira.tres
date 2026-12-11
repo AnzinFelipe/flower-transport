@@ -6,5 +6,10 @@
 script = ExtResource("1_80a02")
 nome = "Escudeira"
 alvo = 1
+dano = 10
+custo_flora = 5
 elemento = 6
+alcance_min = 0
+alcance_max = 0
+descricao = "Uma flor cinza em formato de escudo, garante uma leve cura a quem a carrega"
 metadata/_custom_type_script = "uid://dqinpie0uwric"

@@ -6,5 +6,9 @@
 script = ExtResource("1_rmpbk")
 nome = "Coração-sangrento"
 alvo = 1
+dano = 20
+custo_flora = 10
+alcance_min = 0
+alcance_max = 6
 descricao = "Flores em forma de coração. Cura um aliado que está em qualquer lugar do mapa"
 metadata/_custom_type_script = "uid://dqinpie0uwric"

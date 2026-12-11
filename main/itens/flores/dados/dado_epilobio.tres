@@ -5,6 +5,9 @@
 [resource]
 script = ExtResource("1_wqdlh")
 nome = "Epilóbio"
+dano = 8
+custo_flora = 5
 elemento = 1
+alcance_max = 4
 descricao = "Flores pequenas de tom rosado. Uma bola de fogo é jogada ao chão com o poder do seu calor interno"
 metadata/_custom_type_script = "uid://dqinpie0uwric"

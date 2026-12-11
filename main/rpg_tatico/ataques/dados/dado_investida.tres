@@ -5,5 +5,8 @@
 [resource]
 script = ExtResource("1_mhnrh")
 nome = "Investida"
+dano = 10
+custo_flora = 5
+alcance_max = 4
 descricao = "Corre até um inimigo para dar um empurrão"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

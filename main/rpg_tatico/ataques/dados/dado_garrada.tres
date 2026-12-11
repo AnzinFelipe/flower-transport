@@ -5,5 +5,7 @@
 [resource]
 script = ExtResource("1_vwxk8")
 nome = "Garrada"
+dano = 10
+custo_flora = 5
 descricao = "Usa suas garras enormes para rasgar o oponente"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

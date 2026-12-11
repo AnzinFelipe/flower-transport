@@ -5,6 +5,9 @@
 [resource]
 script = ExtResource("1_r5aqt")
 nome = "Giralua"
+dano = 15
+custo_flora = 15
 elemento = 8
+alcance_max = 4
 descricao = "Flor grande e escura que acompanha a luz do Lua. Pode canalizar a luz armazenada para atacar o inimigo"
 metadata/_custom_type_script = "uid://dqinpie0uwric"

@@ -6,6 +6,10 @@
 script = ExtResource("1_xo24y")
 nome = "Alecrim-do-brejo"
 alvo = 2
+dano = 5
+custo_flora = 3
 elemento = 7
+alcance_max = 3
+raio_area = 3
 descricao = "Flores pequenas em formas de sino rosa claro. Produz uma rajada de toxina"
 metadata/_custom_type_script = "uid://dqinpie0uwric"

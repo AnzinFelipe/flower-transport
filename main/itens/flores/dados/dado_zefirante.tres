@@ -5,6 +5,9 @@
 [resource]
 script = ExtResource("1_7ih2q")
 nome = "Zefirante"
+dano = 5
+custo_flora = 3
 elemento = 5
+alcance_max = 3
 descricao = "Flor delicada em formato de estrela branca. Ao girar suas pétalas uma brisa leve é soprada"
 metadata/_custom_type_script = "uid://dqinpie0uwric"

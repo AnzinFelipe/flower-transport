@@ -5,6 +5,9 @@
 [resource]
 script = ExtResource("1_olmua")
 nome = "Bater das asas"
+dano = 5
+custo_flora = 5
 elemento = 5
+alcance_max = 3
 descricao = "Bate suas asas muito rápido para formar um redemoinho"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

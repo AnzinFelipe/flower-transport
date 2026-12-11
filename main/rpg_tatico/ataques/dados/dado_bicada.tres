@@ -5,5 +5,7 @@
 [resource]
 script = ExtResource("1_ovxh5")
 nome = "Bicada"
+dano = 5
+custo_flora = 3
 descricao = "Bica seu oponente"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

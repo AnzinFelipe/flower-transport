@@ -5,6 +5,8 @@
 [resource]
 script = ExtResource("1_yh3ya")
 nome = "Chifrada"
+dano = 13
+custo_flora = 8
 elemento = 8
 descricao = "Usa seus chifres para avançar até o inimigo"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

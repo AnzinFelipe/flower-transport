@@ -5,6 +5,10 @@
 [resource]
 script = ExtResource("1_sku6u")
 nome = "Heléboro-hélice"
+dano = 10
+custo_flora = 8
 elemento = 5
+alcance_min = 2
+alcance_max = 5
 descricao = "Flor com formato de hélice que fica voltada para baixo. Um vento forte é feito com o girar de suas pétalas "
 metadata/_custom_type_script = "uid://dqinpie0uwric"

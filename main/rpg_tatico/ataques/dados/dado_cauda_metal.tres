@@ -5,6 +5,9 @@
 [resource]
 script = ExtResource("1_18s4y")
 nome = "Cauda de metal"
+dano = 20
+custo_flora = 10
 elemento = 6
+alcance_max = 2
 descricao = "Utiliza sua calda como porrete contra seu inimigo"
 metadata/_custom_type_script = "uid://qxgtx356bb8g"

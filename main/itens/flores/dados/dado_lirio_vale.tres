@@ -5,6 +5,9 @@
 [resource]
 script = ExtResource("1_h3x2p")
 nome = "Lírio-do-vale"
+dano = 8
+custo_flora = 6
 elemento = 7
+alcance_max = 2
 descricao = "Flores pequenas em forma de sino branco. Solta um perfume cheiroso, porém venenoso em um alvo próximo"
 metadata/_custom_type_script = "uid://dqinpie0uwric"
