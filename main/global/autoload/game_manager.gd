@@ -60,6 +60,12 @@ func criar_equipe() -> void:
 	equipe.append(preload("res://main/rpg_tatico/unidades/equipe/edoras/dados/dado_edoras.res"))
 	equipe.append(preload("res://main/rpg_tatico/unidades/equipe/lumenil/dados/dado_lumenil.res"))
 	equipe.append(preload("res://main/rpg_tatico/unidades/equipe/roderick/dados/dado_roderick.res"))
+	adicionar_flor_inv(preload("res://main/itens/flores/dados/dado_alecrim_brejo.tres"))
+	adicionar_flor_inv(preload("res://main/itens/flores/dados/dado_escudeira.tres"))
+	adicionar_flor_inv(preload("res://main/itens/flores/dados/dado_giralua.tres"))
+	adicionar_flor_inv(preload("res://main/itens/flores/dados/dado_lirio_vale.tres"))
+	adicionar_flor_inv(preload("res://main/itens/flores/dados/dado_sabre_crepusculo.tres"))
+	adicionar_flor_inv(preload("res://main/itens/flores/dados/dado_zefirante.tres"))
 	for membro in equipe:
 		slots_do_membro(membro)
 

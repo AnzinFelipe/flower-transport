@@ -5,7 +5,7 @@
 [ext_resource type="Resource" uid="uid://dwge3k7grlyma" path="res://main/dialogos/resgate_tulipa.dialogue" id="3_ift0y"]
 [ext_resource type="Resource" uid="uid://dy3dy25v1arl5" path="res://main/walking_simulator/missoes/dados/resgate_tulipa.tres" id="4_eltwj"]
 [ext_resource type="PackedScene" uid="uid://wtwdkmphcpvq" path="res://main/walking_simulator/batalhas/batalha_3d.tscn" id="5_7b3s7"]
-[ext_resource type="Resource" uid="uid://cqekgl7pmkl8u" path="res://main/rpg_tatico/batalhas/ilha_teste/dados/dado_batalha_teste.res" id="6_5wtiv"]
+[ext_resource type="Resource" uid="uid://cflymcw4bxodr" path="res://main/rpg_tatico/batalhas/floresta/dados/dado_floresta.tres" id="6_qiwmf"]
 [ext_resource type="PackedScene" uid="uid://hx015wjhos2a" path="res://main/walking_simulator/personagens/player.tscn" id="7_lwswe"]
 [ext_resource type="PackedScene" uid="uid://2ttct8b16oka" path="res://main/ui/menus/menu_pausa.tscn" id="8_ltvga"]
 [ext_resource type="Script" uid="uid://ddsvdymxqh6gw" path="res://main/walking_simulator/mapas/borda_neblina.gd" id="9_7dney"]
@@ -75,7 +75,7 @@ missao = ExtResource("4_eltwj")
 
 [node name="Batalha3D" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=495070088 instance=ExtResource("5_7b3s7")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.565544, -0.07466793, -23.447569)
-batalha = ExtResource("6_5wtiv")
+batalha = ExtResource("6_qiwmf")
 
 [node name="Player" parent="Fundo3d/SubViewportContainer/SubViewport" unique_id=1574198351 instance=ExtResource("7_lwswe")]
 transform = Transform3D(0.48049355, 0, -0.87699836, 0, 1, 0, 0.87699836, 0, 0.48049355, -45.307896, -0.19989109, 28.610722)

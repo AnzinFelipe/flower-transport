@@ -72,6 +72,7 @@ texto = "Continuar"
 
 [node name="AbaEquipe" parent="Control/MarginContainer/HBoxContainer/Abas" unique_id=1586964638 instance=ExtResource("2_13vnf")]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 texto = "Equipe"
 

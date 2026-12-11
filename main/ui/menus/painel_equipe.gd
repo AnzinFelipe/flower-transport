@@ -4,6 +4,7 @@ extends HBoxContainer
 @onready var membros: VBoxContainer = %Membros
 @onready var nome_unidade: Label = %Nome
 @onready var stats: RichTextLabel = %Stats
+@onready var retrato: TextureRect = %Retrato
 @onready var ataques: GridContainer = %Ataques
 @onready var detalhe: Control = %Detalhe
 @onready var pagina_slots: VBoxContainer = %PaginaSlots
@@ -73,6 +74,7 @@ func atualizar() -> void:
 	if GameManager.equipe.is_empty():
 		nome_unidade.text = "Nenhum membro na equipe."
 		stats.text = ""
+		retrato.visible = false
 		limpar(slots_container)
 		limpar(ataques)
 		return
@@ -102,6 +104,8 @@ func selecionar(unidade: DadoUnidade) -> void:
 	(membros.get_child(indice) as Button).set_pressed_no_signal(true)
 
 	nome_unidade.text = unidade.nome
+	retrato.texture = unidade.retrato
+	retrato.visible = unidade.retrato != null
 	stats.text = "%s\nVida: %d    Ataque: %d    Defesa: %d    Flora: %d" % [
 		TextoDados.elementos_unidade(unidade),
 		unidade.vida,

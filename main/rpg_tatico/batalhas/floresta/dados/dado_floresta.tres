@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DadoBatalha" format=3 uid="uid://cflymcw4bxodr"]
+
+[ext_resource type="Script" uid="uid://dqinpie0uwric" path="res://main/itens/flores/dado_flor.gd" id="1_jqjk4"]
+[ext_resource type="Script" uid="uid://xasl7vfp05eg" path="res://main/rpg_tatico/unidades/dado_unidade.gd" id="2_i4ut2"]
+[ext_resource type="Resource" uid="uid://b8ft3xcvtj5ue" path="res://main/itens/flores/dados/dado_girassol.tres" id="2_vktct"]
+[ext_resource type="Script" uid="uid://b0v04ljm2ubsl" path="res://main/itens/itens_chave/dado_item_chave.gd" id="3_1a1by"]
+[ext_resource type="Resource" uid="uid://1g7p0bm73naa" path="res://main/rpg_tatico/unidades/inimigos/animais/dado_urlumos.res" id="3_uk6pn"]
+[ext_resource type="Script" uid="uid://j8al3g3ub0xb" path="res://main/rpg_tatico/batalhas/dado_batalha.gd" id="4_uk6pn"]
+[ext_resource type="Resource" uid="uid://cohmmc0hocdqa" path="res://main/rpg_tatico/unidades/inimigos/animais/dado_palabinho.res" id="4_vktct"]
+[ext_resource type="Resource" uid="uid://rwiss5qmhj00" path="res://main/itens/itens_chave/dados/dado_tulipa_amarela.tres" id="6_ncqll"]
+
+[resource]
+script = ExtResource("4_uk6pn")
+id = &"floresta_00"
+nome = "Encontro na taiga"
+inimigos = Array[ExtResource("2_i4ut2")]([ExtResource("3_uk6pn"), ExtResource("4_vktct"), ExtResource("4_vktct")])
+flores_recompensa = Array[ExtResource("1_jqjk4")]([ExtResource("2_vktct")])
+itens_chave_recompensa = Array[ExtResource("3_1a1by")]([ExtResource("6_ncqll")])
+metadata/_custom_type_script = "uid://j8al3g3ub0xb"
