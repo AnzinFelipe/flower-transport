@@ -358,7 +358,8 @@ func _descansar() -> void:
 
 
 func _mostrar_numero(alvo: MarcadorUnidade, texto: String, cor: Color, escala := 1.0) -> void:
-	NumeroFlutuante.mostrar(mapa, alvo.global_position + Vector3.UP * 0.6, texto, cor, escala)
+	var altura := alvo.altura_visual() + 0.15
+	NumeroFlutuante.mostrar(mapa, alvo.global_position + Vector3.UP * altura, texto, cor, escala)
 
 
 ## Mostra um aviso no topo da tela (quem desenha é a Batalha2D).
