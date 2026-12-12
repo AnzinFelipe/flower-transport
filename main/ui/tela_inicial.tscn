@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://btq3altn7r2ud"]
 
 [ext_resource type="Script" uid="uid://rjo7ih6sh5xv" path="res://main/ui/tela_inicial.gd" id="1_ef4we"]
-[ext_resource type="PackedScene" path="res://main/ui/menus/menu_configuracoes.tscn" id="2_cfg"]
+[ext_resource type="PackedScene" uid="uid://b7afn5magoj0w" path="res://main/ui/menus/menu_configuracoes.tscn" id="2_cfg"]
 
 [sub_resource type="Gradient" id="Gradient_fundo"]
 offsets = PackedFloat32Array(0, 0.6, 1)
@@ -20,7 +20,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ef4we")
-caminho_jogo = "uid://ta16ddkdbxwt"
+caminho_jogo = "uid://drbxq1qcx7rp1"
 
 [node name="Fundo" type="TextureRect" parent="." unique_id=1884166478]
 layout_mode = 1

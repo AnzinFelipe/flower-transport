@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://drbxq1qcx7rp1"]
+
+[ext_resource type="Script" uid="uid://bi16lpvgqm0j" path="res://main/ui/tela_contexto.gd" id="1_c18m3"]
+[ext_resource type="Texture2D" uid="uid://dr747bxs56dh4" path="res://assets/imagens/equipe/Contexto.png" id="1_rtrgj"]
+
+[sub_resource type="Gradient" id="Gradient_fundo"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.69, 0.58, 0.84, 1, 0.53, 0.64, 0.83, 1, 0.2, 0.3, 0.55, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_n8esp"]
+gradient = SubResource("Gradient_fundo")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[node name="TelaContexto" type="Control" unique_id=11907619]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c18m3")
+caminho_jogo = "uid://ta16ddkdbxwt"
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=821513903]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_n8esp")
+expand_mode = 1
+
+[node name="Imagem" type="TextureRect" parent="." unique_id=635743769]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_rtrgj")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=639907291]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -600.0
+offset_right = 600.0
+offset_bottom = 326.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 100
+
+[node name="Contexto" type="Label" parent="MarginContainer" unique_id=1530042882]
+custom_maximum_size = Vector2(1200, -1)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "Em um mundo de flores mágicas e natureza mística, um grupo, formado por um transportador, uma exploradora, um semideus e um floricultor, está viajando o continente para levar um pedido especial para a capital.
+Neste momento, o grupo está caminhando na floresta boreal. Eles veem ao longe uma fogueira..."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Dica" type="Label" parent="." unique_id=6663830]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -276.0
+offset_top = -130.0
+offset_right = 276.0
+offset_bottom = -88.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 30
+text = "Aperte qualquer botão para continuar"

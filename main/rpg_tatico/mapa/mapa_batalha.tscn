@@ -11,6 +11,10 @@
 [ext_resource type="Resource" uid="uid://1g7p0bm73naa" path="res://main/rpg_tatico/unidades/inimigos/animais/dado_urlumos.res" id="6_vw07x"]
 [ext_resource type="Script" uid="uid://rcp8d4wu2o2q" path="res://main/rpg_tatico/mapa/camera_pixel.gd" id="10_vw07x"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c18m3"]
+shading_mode = 0
+albedo_color = Color(0.08443483, 0.24390194, 0.1168601, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vkdpk"]
 transparency = 1
 shading_mode = 0
@@ -122,6 +126,14 @@ transparency = 1
 shading_mode = 0
 albedo_color = Color(1, 1, 0.2509804, 1)
 
+[sub_resource type="Environment" id="Environment_n8esp"]
+background_mode = 1
+background_color = Color(0.54234725, 0.5330467, 0.88810503, 1)
+ambient_light_color = Color(0.5411765, 0.53333336, 0.8862745, 1)
+ambient_light_energy = 0.5
+fog_depth_begin = 30.0
+fog_depth_end = 200.0
+
 [node name="MapaBatalha" type="Node3D" unique_id=70640882]
 script = ExtResource("1_whbsm")
 
@@ -129,6 +141,7 @@ script = ExtResource("1_whbsm")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Cenario" unique_id=831933558]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, -0.5, 10)
+material_override = SubResource("StandardMaterial3D_c18m3")
 size = Vector3(20, 1, 20)
 
 [node name="Tabuleiro" type="Node3D" parent="." unique_id=1615194599]
@@ -331,3 +344,4 @@ script = ExtResource("10_vw07x")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=223964640]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1722591313]
+environment = SubResource("Environment_n8esp")
