@@ -24,8 +24,30 @@ var giro_vertical: float = 0.0
 var inverter_y_controle := false
 var segurando_pulo := false
 
+@export var modelo: PackedScene
+@export var escala_modelo := 0.58 # Narciso: 2,92 no Blender → 1,69 m
+
+const ANIM_PARADO := &"Pose_Parado"
+const ANIM_ANDAR := &"Anim_Andar"
+const ANIM_PULAR := &"Anim_Pular"
+const ANIM_CONVERSAR := &"Anim_Conversar"
+const ANIM_CONCORDAR := &"Anim_Concordar"
+const PULO_DECOLAGEM := 0.46 # s no Anim_Pular: momento em que o Narciso sai do chão
+const PULO_POUSO := 1.04 # s: momento em que ele toca o chão de novo
+const PULO_QUEDA := 0.88 # s: pose de descida, usada ao cair sem pular
+
+var _no_ar_anim := false # a animação de ar já está tocando
+
+var visual_animado: ModeloAnimado
+var _tempo_no_ar := 0.0
+
 
 func _ready() -> void:
+	if modelo != null:
+		visual_animado = ModeloAnimado.montar(
+			visual, modelo, escala_modelo, [ANIM_PARADO, ANIM_ANDAR, ANIM_CONVERSAR]
+		)
+		visual_animado.ignorar_altura_do_root(ANIM_PULAR)
 	atualizar_camera()
 	mudar_estado(Estado.LIVRE)
 	DialogueManager.dialogue_started.connect(
@@ -50,6 +72,9 @@ func mudar_estado(novo: Estado) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	if Input.is_action_just_pressed("pular") and is_on_floor() and not segurando_pulo:
+		velocity.y = JUMP_VELOCITY
+		_comecar_pulo()
 
 	var input_dir := Vector2.ZERO
 
@@ -75,13 +100,16 @@ func _physics_process(delta: float) -> void:
 		velocity.x = lerpf(velocity.x, direction.x * SPEED, ACELERACAO * delta)
 		velocity.z = lerpf(velocity.z, direction.z * SPEED, ACELERACAO * delta)
 
-		var angulo := atan2(-direction.x, -direction.z)
+		# A direção é do mundo, mas a rotação do visual é local ao Player (que pode estar girado no mapa).
+		var direcao_local := global_basis.inverse() * direction
+		var angulo := atan2(-direcao_local.x, -direcao_local.z)
 		visual.rotation.y = lerp_angle(visual.rotation.y, angulo, VELOCIDADE_GIRO * delta)
 	else:
 		velocity.x = lerpf(velocity.x, 0.0, RETARDO * delta)
 		velocity.z = lerpf(velocity.z, 0.0, RETARDO * delta)
 
 	move_and_slide()
+	_atualizar_animacao(delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -124,3 +152,49 @@ func virar_para(ponto: Vector3, duracao := 0.25) -> void:
 		destino,
 		duracao,
 	)
+
+func _comecar_pulo() -> void:
+	if visual_animado == null:
+		return
+	# Faz o trecho "no ar" da animação durar o mesmo que o voo da física.
+	var tempo_de_voo := 2.0 * JUMP_VELOCITY / get_gravity().length()
+	var velocidade := (PULO_POUSO - PULO_DECOLAGEM) / tempo_de_voo
+	visual_animado.tocar_trecho(ANIM_PULAR, PULO_DECOLAGEM, velocidade)
+	_no_ar_anim = true
+
+
+func _atualizar_animacao(delta: float) -> void:
+	if visual_animado == null:
+		return
+	_tempo_no_ar = 0.0 if is_on_floor() else _tempo_no_ar + delta
+	var movendo := Vector2(velocity.x, velocity.z).length() > 0.5
+
+	if estado == Estado.DIALOGO:
+		visual_animado.tocar(ANIM_CONVERSAR)
+		return
+
+	if _no_ar_anim:
+		if is_on_floor(): # tocou o chão
+			_no_ar_anim = false
+			if movendo:
+				visual_animado.tocar(ANIM_ANDAR)
+			else:
+				visual_animado.tocar_uma_vez(ANIM_PULAR, PULO_POUSO) # aterrissa e levanta
+		return
+
+	if _tempo_no_ar > 0.15: # caiu de um degrau sem pular
+		_no_ar_anim = true
+		visual_animado.tocar_trecho(ANIM_PULAR, PULO_QUEDA, 0.0) # congela na pose de descida
+		return
+
+	if movendo:
+		visual_animado.parar_especial() # andar interrompe a aterrissagem
+		visual_animado.tocar(ANIM_ANDAR)
+	else:
+		visual_animado.tocar(ANIM_PARADO)
+
+
+## Chamado pelos diálogos (através do NPC) para o Narciso concordar com a cabeça.
+func concordar() -> void:
+	if visual_animado != null:
+		visual_animado.tocar_uma_vez(ANIM_CONCORDAR)

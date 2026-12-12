@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://btudghgby44kt" path="res://main/walking_simulator/personagens/player.gd" id="1_twqdo"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_4ddmj"]
+[ext_resource type="PackedScene" uid="uid://2m8rwkibe1ed" path="res://assets/modelos/narciso/Narcisov5.glb" id="2_qdtdx"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_qdtdx"]
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="4_blp2m"]
 
@@ -14,6 +15,7 @@ script = ExtResource("3_qdtdx")
 
 [node name="Player" type="CharacterBody3D" unique_id=1574198351]
 script = ExtResource("1_twqdo")
+modelo = ExtResource("2_qdtdx")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1391365153]
 unique_name_in_owner = true
