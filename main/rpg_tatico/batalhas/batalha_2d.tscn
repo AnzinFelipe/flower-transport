@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://cyaddbi4l0imt" path="res://main/rpg_tatico/batalhas/controle_batalha.gd" id="4_drl2o"]
 [ext_resource type="PackedScene" uid="uid://d4cafteuqlppb" path="res://main/ui/batalha/menu_habilidades.tscn" id="4_sx2ax"]
 [ext_resource type="PackedScene" uid="uid://1hewswt13dae" path="res://main/ui/batalha/painel_unidade.tscn" id="5_sx2ax"]
+[ext_resource type="PackedScene" uid="uid://df4ddn20vr11o" path="res://main/ui/batalha/painel_inicio.tscn" id="7_qmqt3"]
 [ext_resource type="AudioStream" uid="uid://deh4axmgm60xg" path="res://assets/musicas/girl-like-me.mp3" id="9_mcsok"]
 
 [node name="Batalha2D" type="Node2D" unique_id=1503658999]
@@ -85,6 +86,9 @@ layout_mode = 2
 [node name="MenuHabilidades" parent="CanvasLayer" unique_id=732750558 instance=ExtResource("4_sx2ax")]
 
 [node name="PainelUnidade" parent="CanvasLayer" unique_id=307158345 instance=ExtResource("5_sx2ax")]
+
+[node name="PainelInicio" parent="CanvasLayer" unique_id=1214146745 instance=ExtResource("7_qmqt3")]
+unique_name_in_owner = true
 
 [node name="ControleBatalha" type="Node" parent="." unique_id=95833092 node_paths=PackedStringArray("mapa", "menu_acoes", "menu_habilidades", "painel_unidade")]
 script = ExtResource("4_drl2o")
