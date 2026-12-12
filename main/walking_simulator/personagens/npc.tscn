@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dg3v4bu3m7fam"]
 
 [ext_resource type="Script" uid="uid://b3d3cfdvkfrnq" path="res://main/walking_simulator/personagens/npc.gd" id="1_qguuw"]
+[ext_resource type="PackedScene" uid="uid://bc1ww5svw8kly" path="res://assets/modelos/magnolia/Magnoliav5.glb" id="2_k2qay"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="2_y37ye"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="3_k2qay"]
 
@@ -21,6 +22,7 @@ transition = 1
 
 [node name="Npc" type="StaticBody3D" unique_id=600437360]
 script = ExtResource("1_qguuw")
+modelo = ExtResource("2_k2qay")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=997384172]
 shape = SubResource("CapsuleShape3D_g4v7s")

@@ -20,12 +20,24 @@ var player_no_alcance := false
 var falando := false
 var rotacao_original := 0.0
 
+@export var modelo: PackedScene
+@export var escala_modelo := 0.64 # Magnolia: 2,78 no Blender → 1,78 m
+
+const ANIM_PARADO := &"Pose_Parado"
+const ANIM_CONVERSAR := &"Anim_Conversar"
+const ANIM_COMEMORAR := &"Anim_Comemorar"
+
+var visual_animado: ModeloAnimado
+
 
 func _ready() -> void:
 	texto.visible = false
 	atualizar_dica()
 	Controles.dispositivo_mudou.connect(atualizar_dica.unbind(1))
-
+	if modelo != null:
+		visual_animado = ModeloAnimado.montar(visual_npc, modelo, escala_modelo, [ANIM_PARADO, ANIM_CONVERSAR])
+		visual_animado.especial_terminou.connect(_atualizar_animacao)
+	_atualizar_animacao()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if player_no_alcance and not falando and event.is_action_pressed("interagir"):
@@ -36,6 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func iniciar_dialogo() -> void:
 	if dialogo != null:
 		falando = true
+		_atualizar_animacao()
 		texto.visible = false
 		ligar_camera_dialogo(true)
 		virar_um_pro_outro()
@@ -45,6 +58,7 @@ func iniciar_dialogo() -> void:
 		if virar_para_player and voltar_direcao_original:
 			girar_visual_npc(rotacao_original)
 		falando = false
+		_atualizar_animacao()
 		texto.visible = player_no_alcance
 
 
@@ -103,6 +117,23 @@ func aceitar_missao() -> void:
 
 func concluir_missao() -> void:
 	GameManager.concluir_missao(missao)
+	comemorar()
+
+
+func _atualizar_animacao() -> void:
+	if visual_animado != null:
+		visual_animado.tocar(ANIM_CONVERSAR if falando else ANIM_PARADO)
+
+
+## Podem ser chamadas pelos diálogos com "do comemorar()" e "do player_concordar()".
+func comemorar() -> void:
+	if visual_animado != null:
+		visual_animado.tocar_uma_vez(ANIM_COMEMORAR)
+
+
+func player_concordar() -> void:
+	if player != null:
+		player.concordar()
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
