@@ -4,6 +4,7 @@ extends Node
 ## Decide o que cada tecla faz em cada momento da batalha.
 
 enum Estado {
+	AGUARDANDO_INICIO,
 	NAVEGANDO,
 	MENU_ACOES,
 	ESCOLHENDO_DESTINO,
@@ -19,7 +20,7 @@ enum Estado {
 @export var menu_habilidades: MenuHabilidades
 @export var painel_unidade: PainelUnidade
 
-var estado := Estado.NAVEGANDO
+var estado := Estado.AGUARDANDO_INICIO
 var selecionado: MarcadorUnidade
 var alcance: Tabuleiro.Alcance
 var habilidade: DadoHabilidade
@@ -36,7 +37,8 @@ func _ready() -> void:
 	add_child(ia)
 	ia.controle = self
 	ia.mapa = mapa
-	_atualizar_painel()
+	mapa.cursor.ativo = false # só anda depois de "Iniciar"
+	painel_unidade.hide()
 
 
 func _process(_delta: float) -> void:
@@ -122,6 +124,11 @@ func _atualizar_painel() -> void:
 
 # --- Transições ---------
 
+## Chamada pela Batalha2D quando o jogador aperta "Iniciar".
+func comecar() -> void:
+	estado = Estado.NAVEGANDO
+	mapa.cursor.ativo = true
+	_atualizar_painel()
 
 func _selecionar(marcador: MarcadorUnidade) -> void:
 	selecionado = marcador

@@ -14,6 +14,9 @@ var resultado_mostrado := false # o menu de pausa usa isto para não abrir na te
 @onready var botao_derrota: Button = %Derrota
 @onready var painel_resultado: PainelResultado = %PainelResultado
 @onready var controle: ControleBatalha = $ControleBatalha
+@onready var painel_inicio: PainelInicio = %PainelInicio
+
+var batalha_iniciada := false
 
 var _tween_aviso: Tween
 
@@ -26,6 +29,13 @@ func setup(novo_dado: DadoBatalha, nova_equipe: Array[DadoUnidade]) -> void:
 func _ready() -> void:
 	aviso.modulate.a = 0.0
 	painel_resultado.continuar.connect(_on_continuar_pressed)
+	painel_inicio.iniciar.connect(_ao_iniciar)
+	painel_inicio.mostrar(dado.nome)
+
+
+func _ao_iniciar() -> void:
+	batalha_iniciada = true
+	controle.comecar()
 
 
 ## Mostra uma mensagem curta no topo da tela (usada pela IA dos inimigos).

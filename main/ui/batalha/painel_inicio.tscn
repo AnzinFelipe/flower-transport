@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://df4ddn20vr11o"]
+
+[ext_resource type="Script" uid="uid://dfltw7fxc7n4x" path="res://main/ui/batalha/painel_inicio.gd" id="1_7vks1"]
+
+[node name="PainelInicio" type="Control" unique_id=1214146745]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7vks1")
+
+[node name="Escurecer" type="ColorRect" parent="." unique_id=1807690128]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0.35000002)
+
+[node name="Faixa" type="PanelContainer" parent="." unique_id=938865956]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 240)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margem" type="MarginContainer" parent="Faixa" unique_id=672643186]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Conteudo" type="VBoxContainer" parent="Faixa/Margem" unique_id=1334938364]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 20
+
+[node name="Titulo" type="Label" parent="Faixa/Margem/Conteudo" unique_id=2121101498]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"Titulo"
+
+[node name="Botoes" type="HBoxContainer" parent="Faixa/Margem/Conteudo" unique_id=1289441715]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Iniciar" type="Button" parent="Faixa/Margem/Conteudo/Botoes" unique_id=846994919]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_type_variation = &"FlatButton"
+text = "Iniciar"
+
+[node name="Tutorial" type="Button" parent="Faixa/Margem/Conteudo/Botoes" unique_id=1436694828]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_type_variation = &"FlatButton"
+text = "Tutorial"
+
+[node name="PainelTutorial" type="PanelContainer" parent="." unique_id=102776438]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(820, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margem" type="MarginContainer" parent="PainelTutorial" unique_id=1412918719]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Lista" type="VBoxContainer" parent="PainelTutorial/Margem" unique_id=1382345570]
+layout_mode = 2
+
+[node name="Cabeçalho" type="Label" parent="PainelTutorial/Margem/Lista" unique_id=649037690]
+layout_mode = 2
+theme_type_variation = &"TituloPainel"
+text = "Controles"
+
+[node name="TextoTutorial" type="RichTextLabel" parent="PainelTutorial/Margem/Lista" unique_id=110787045]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(820, 0)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="Voltar" type="Button" parent="PainelTutorial/Margem/Lista" unique_id=1531920681]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"FlatButton"
+text = "Voltar"

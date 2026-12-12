@@ -26,7 +26,7 @@ func _exit_tree() -> void:
 
 
 func pode_abrir() -> bool:
-	return not batalha.resultado_mostrado
+	return batalha.batalha_iniciada and not batalha.resultado_mostrado
 
 
 func ao_abrir() -> void:
