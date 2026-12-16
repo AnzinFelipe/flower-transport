@@ -98,6 +98,9 @@ void fragment() {
 	// 1. Enforce crisp low-poly shading by calculating flat face normals via partial derivatives
 	// NOTE: Because of Godot's pipeline, VERTEX in fragment() is in View Space.
 	vec3 flat_normal_view = normalize(cross(dFdy(VERTEX), dFdx(VERTEX)));
+	if (dot(flat_normal_view, VERTEX) > 0.0) {
+		flat_normal_view = -flat_normal_view;
+	}
 	
 	// Transform the normal from View Space to World Space to isolate it from camera movement
 	vec3 flat_normal_world = mat3(INV_VIEW_MATRIX) * flat_normal_view;

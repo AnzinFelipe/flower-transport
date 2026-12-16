@@ -81,6 +81,10 @@ void vertex() {
 void fragment() {
 	// 1. Enforce crisp low-poly shading via screen-space partial derivatives
 	vec3 flat_normal_view = normalize(cross(dFdy(VERTEX), dFdx(VERTEX)));
+	if (dot(flat_normal_view, VERTEX) > 0.0) {
+		flat_normal_view = -flat_normal_view;
+	}
+	
 	vec3 flat_normal_world = mat3(INV_VIEW_MATRIX) * flat_normal_view;
 	NORMAL = flat_normal_view;
 	ROUGHNESS = cliff_roughness;

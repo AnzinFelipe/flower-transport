@@ -64,6 +64,9 @@ void fragment() {
 	// Flat per-face normal, matching what the terrain shaders do. Without it the overlay would
 	// be lit smoothly while the surface under it is faceted, and the seam would show.
 	vec3 flat_normal = normalize(cross(dFdy(VERTEX), dFdx(VERTEX)));
+	if (dot(flat_normal, VERTEX) > 0.0) {
+		flat_normal = -flat_normal;
+	}
 	NORMAL = flat_normal;
 
 	// The detail normal maps are defined against a projection from above, so the bending happens

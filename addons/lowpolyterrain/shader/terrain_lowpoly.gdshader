@@ -21,6 +21,9 @@ void vertex() {
 void fragment() {
 	// 1. Enforce crisp low-poly shading by calculating flat face normals via partial derivatives
 	vec3 flat_normal = normalize(cross(dFdy(VERTEX), dFdx(VERTEX)));
+	if (dot(flat_normal, VERTEX) > 0.0) {
+		flat_normal = -flat_normal;
+	}
 	NORMAL = flat_normal;
 	
 	// 2. FIX: Utilize the stable world_position coordinates instead of view-space VERTEX
