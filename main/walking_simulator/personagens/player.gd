@@ -45,7 +45,10 @@ var _tempo_no_ar := 0.0
 func _ready() -> void:
 	if modelo != null:
 		visual_animado = ModeloAnimado.montar(
-			visual, modelo, escala_modelo, [ANIM_PARADO, ANIM_ANDAR, ANIM_CONVERSAR]
+			visual,
+			modelo,
+			escala_modelo,
+			[ANIM_PARADO, ANIM_ANDAR, ANIM_CONVERSAR],
 		)
 		visual_animado.ignorar_altura_do_root(ANIM_PULAR)
 	atualizar_camera()
@@ -72,9 +75,6 @@ func mudar_estado(novo: Estado) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	if Input.is_action_just_pressed("pular") and is_on_floor() and not segurando_pulo:
-		velocity.y = JUMP_VELOCITY
-		_comecar_pulo()
 
 	var input_dir := Vector2.ZERO
 
@@ -83,6 +83,7 @@ func _physics_process(delta: float) -> void:
 			segurando_pulo = false
 		if Input.is_action_just_pressed("pular") and is_on_floor() and not segurando_pulo:
 			velocity.y = JUMP_VELOCITY
+			_comecar_pulo()
 
 		girar_camera_controle(delta)
 
@@ -152,6 +153,7 @@ func virar_para(ponto: Vector3, duracao := 0.25) -> void:
 		destino,
 		duracao,
 	)
+
 
 func _comecar_pulo() -> void:
 	if visual_animado == null:
